@@ -1,6 +1,6 @@
 {
- "name": "Read Easy - لنقرأ معًا بسهولة",
- "short_name": "Read Easy",
+ "name": "اقرأ معي",
+ "short_name": "اقرأ معي",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
