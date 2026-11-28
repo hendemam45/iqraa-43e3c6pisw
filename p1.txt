@@ -711,7 +711,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
     fam: '<div class="i3 bg"><span class="chart">♥</span></div>'
   };
   function head(title, sub, back) {
-    return `<header class="top">${back ? '<button class="back" data-go="#/home">‹ رجوع</button>' : ''}<small>${sub || ''}</small><h1>${title}</h1>${back ? '' : '<div class="pill">اقرأ معي</div>'}</header>`;
+    return `<header class="top">${back ? '<button class="back" data-go="#/home">‹ رجوع</button>' : ''}<small>${sub || ''}</small><h1>${title}</h1>${back ? '' : '<div class="pill">Read Easy</div>'}</header>`;
   }
   function navHtml(r) {
     const it = [['#/home', '⌂', 'الرئيسية', 'home'], ['#/exercises', '✎', 'تمارين', 'exercises'], ['#/progress', '★', 'إنجازات', 'progress'], ['#/parents', '♥', 'الأهل', 'parents']];
@@ -733,7 +733,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
     const tip = C.TIPS[new Date().getDate() % C.TIPS.length];
     const cont = s.lastRoute && s.lastRoute !== '#/home' ? s.lastRoute : '#/syllables';
     return `<header class="hero"><div class="hero-top"><span class="hico">☰</span><svg class="hico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></div>
-      <div class="hero-txt"><small>أهلًا بك</small><h1>اقرأ معي</h1><div class="pill">اقرأ معي</div></div>
+      <div class="hero-txt"><small>أهلًا بك</small><h1>اقرأ معي</h1><div class="pill">Read Easy</div></div>
       <svg class="heart" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>
       <div class="books"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div class="star">★</div>
       <svg class="plant" viewBox="0 0 60 110" width="60" height="110"><path d="M30 108V40" stroke="#5E8F66" stroke-width="3" fill="none"/><ellipse cx="30" cy="22" rx="11" ry="20" fill="#7FB487"/><ellipse cx="14" cy="55" rx="10" ry="18" fill="#6FA377" transform="rotate(-30 14 55)"/><ellipse cx="46" cy="62" rx="10" ry="18" fill="#8FBF96" transform="rotate(30 46 62)"/></svg></header>
@@ -1615,7 +1615,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
   // ---------- welcome ----------
   V.welcome = function () {
     const s = S();
-    return NOGEN(`<header class="top"><small>أهلًا بك في</small><h1>اقرأ معي</h1><div class="pill">اقرأ معي</div></header><main>
+    return NOGEN(`<header class="top"><small>أهلًا بك في</small><h1>اقرأ معي</h1><div class="pill">Read\u0020Easy</div></header><main>
     ${card(`<div style="text-align:center"><div style="font-size:56px">📚</div><b style="font-size:21px">لنبدأ بمعرفة صديقنا الصغير</b><p style="color:#666;font-size:16px">يساعد هذا على جعل الكلمات والرسائل مناسبة لطفلك. يمكن تغييرها لاحقًا من إعدادات الأهل.</p></div>`)}
     ${card(`<b>اسم الطفل (اختياري)</b><input type="text" id="wname" value="${esc(s.name || '')}" placeholder="مثال: ريم أو يوسف" data-xin="name">
       <p style="margin-top:12px"><b>الطفل</b></p><div class="seg"><button class="btn ${s.gender === 'm' ? '' : 'light'}" data-x="g:m">ولد</button><button class="btn ${s.gender === 'f' ? '' : 'light'}" data-x="g:f">بنت</button></div>
@@ -1692,231 +1692,4 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
     return A.head('شهادة الإنجاز', 'تستحق أن تُعلَّق على الحائط', true) + `<main>
     <div class="card flat noprint"><b>اسم الطفل</b><input type="text" id="cname2" value="${esc(s.name || '')}" placeholder="اكتب الاسم" data-xin="name2"><button class="btn peach" data-x="pcert">🖨️ طباعة الشهادة</button></div>
     <div class="cert pm-target on"><div class="cert-in"><div class="cert-star">★</div><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى ${isGirl() ? 'البطلة القارئة' : 'البطل القارئ'}</p><div class="cert-name" id="certName">${esc(nm)}</div>
-    <p>تقديرًا ${isGirl() ? 'لاجتهادها' : 'لاجتهاده'} في تعلّم القراءة مع تطبيق «اقرأ معي»</p><p><b>${AR(s.stars)}</b> نجمة · <b>${AR(L.badges(s).filter(b => b.earned).length)}</b> وسامًا · <b>${AR(L.streak(s.log))}</b> أيام متتالية · ${C.LEVELS[s.level].split(':')[0]}</p><p class="cert-d">${d}</p><p class="cert-sign">توقيع ولي الأمر: ______________</p></div></div></main>`;
-  };
-
-  // ---------- games 2 ----------
-  const G = { name: null, n: 0, ok: 0, token: 0, st: null };
-  const GAMES = { scr: ['🔤', 'رتّب الحروف', 'كوّن الكلمة من الحروف المبعثرة'], odd: ['🧩', 'الكلمة المختلفة', 'اعثر على الكلمة التي لا تنتمي إلى المجموعة'], rhy: ['🎵', 'صيد القوافي', 'اختر الكلمة التي تشبه نهايتها كلمة السؤال'], fla: ['⚡', 'كلمة خاطفة', 'شاهد الكلمة لحظة ثم اختر ما رأيت'] };
-  V.games2 = function () {
-    return A.head('ألعاب إضافية', 'أربع ألعاب جديدة للكلمات', true) + `<main><div class="note">الألعاب للتمرين والمتعة، وليست علاجًا. كل جولة عشر أسئلة.</div><div id="xg">${Object.keys(GAMES).map(k => `<div class="card flat"><b>${GAMES[k][0]} ${GAMES[k][1]}</b><span style="color:#666;font-size:15px">${GAMES[k][2]}</span><br><button class="btn peach" data-x="gs:${k}">ابدأ</button></div>`).join('')}</div></main>`;
-  };
-  const xg = () => document.getElementById('xg');
-  const stripSet = arr => new Set(arr.map(w => strip(w[0])));
-  function gStart(k) { G.name = k; G.n = 0; G.ok = 0; G.token++; gNext(); }
-  function gNext() {
-    const el = xg(); if (!el) return;
-    if (G.n >= 10) {
-      const msg = G.ok === 10 ? 'ممتاز! جولة كاملة 🏆' : G.ok >= 7 ? 'أداء رائع!' : G.ok >= 4 ? 'أحسنت، وسنتحسن أكثر مع التكرار.' : 'لا بأس، المحاولة هي الأهم. حاول مرة أخرى.';
-      el.innerHTML = `<div class="card flat" style="text-align:center"><div style="font-size:54px">${G.ok >= 7 ? '🏆' : '⭐'}</div><b style="font-size:24px">${AR(G.ok)} من ١٠</b><p>${msg}</p><button class="btn peach" data-x="gs:${G.name}">جولة جديدة</button><button class="btn light" data-go="#/games2">القائمة</button></div>`;
-      if (G.ok === 10) A.celebrate('جولة كاملة', 'أجبت عن الأسئلة العشرة كلها بشكل صحيح');
-      return;
-    }
-    G.n++; G.token++;
-    ({ scr: gScr, odd: gOdd, rhy: gRhy, fla: gFla })[G.name]();
-  }
-  const frame = (title, body) => { xg().innerHTML = `<div class="card flat"><small style="color:#888">السؤال ${AR(G.n)} من ١٠ · صحيح: ${AR(G.ok)}</small>${title ? `<p style="font-size:19px;margin:6px 0">${title}</p>` : ''}${body}<div id="gmsg"></div></div>`; };
-  function fin(ok, item, okMsg, badMsg) {
-    A.record('games', ok, item); if (ok) G.ok++;
-    const m = document.getElementById('gmsg'); if (m) m.innerHTML = `<p><b>${ok ? 'أحسنت! ⭐' : 'اقتربت! '}</b> ${ok ? (okMsg || '') : (badMsg || '')}</p><button class="btn" data-x="gn">التالي</button>`;
-    document.querySelectorAll('#xg .opt,#xg .chip').forEach(b => { b.disabled = true; });
-  }
-  // 1) scramble
-  function gScr() {
-    const lv = L.clampLevel(S().level), pool = wordsFor().filter(w => { const n = Array.from(strip(w[0])).length; return lv <= 1 ? n >= 3 && n <= 4 : lv === 2 ? n >= 3 && n <= 5 : n >= 4 && n <= 7; });
-    const w = pick(pool.length ? pool : wordsFor())[0], word = strip(w[0]), ch = Array.from(word);
-    let tiles = sh(ch.map((c, i) => ({ c, i, used: false }))), tries = 0;
-    while (tries++ < 6 && tiles.map(t => t.c).join('') === word) tiles = sh(tiles);
-    G.st = { word, ch, tiles, ans: [], emoji: w[1], shown: w[0] };
-    drawScr();
-  }
-  function drawScr() {
-    const s = G.st;
-    frame('كوّن الكلمة من الحروف:', `<div style="text-align:center;font-size:64px">${s.emoji}</div><div class="slots">${s.ch.map((c, i) => `<div class="slot">${s.ans[i] ? esc(s.ans[i].c) : ''}</div>`).join('')}</div><div class="chips">${s.tiles.map((t, i) => `<button class="chip" data-x="st:${i}" ${t.used ? 'disabled' : ''}>${esc(t.c)}</button>`).join('')}</div><button class="btn light" data-x="sclr">مسح</button><button class="btn light" data-say="${esc(s.word)}">🔊 اسمع</button>`);
-  }
-  function tapScr(i) {
-    const s = G.st, t = s.tiles[i]; if (!t || t.used || s.done) return;
-    t.used = true; s.ans.push(t);
-    if (s.ans.length < s.ch.length) { drawScr(); return; }
-    const ok = s.ans.map(a => a.c).join('') === s.word; s.done = true; drawScr();
-    if (ok) fin(true, 'كلمة:' + s.word, 'الكلمة: ' + s.shown);
-    else { fin(false, 'كلمة:' + s.word, 'الكلمة الصحيحة: ' + s.shown); }
-  }
-  // 2) odd one out
-  function gOdd() {
-    const cats = X.ALBUM.filter(c => c.words.length >= 5);
-    for (let tries = 0; tries < 30; tries++) {
-      const a = pick(cats)[0], b = pick(cats.filter(c => c !== a))[0], sa = stripSet(a.words), sb = stripSet(b.words);
-      const three = pick(a.words.filter(w => !sb.has(strip(w[0]))), 3), odd = pick(b.words.filter(w => !sa.has(strip(w[0]))))[0];
-      if (three.length < 3 || !odd) continue;
-      const opts = sh(three.concat([odd]));
-      G.st = { a, b, odd, opts };
-      frame('أي كلمة لا تنتمي إلى المجموعة؟', `<div class="opts" style="grid-template-columns:1fr 1fr">${opts.map((w, i) => `<button class="opt" style="font-size:22px" data-x="oo:${i}"><span style="font-size:36px;display:block">${w[1]}</span>${esc(w[0])}</button>`).join('')}</div>`);
-      return;
-    }
-  }
-  function ansOdd(i) {
-    const s = G.st, ok = s.opts[i] === s.odd;
-    fin(ok, 'مجموعة:' + s.a.name, 'الباقي كلها من «' + s.a.name + '».', 'المختلفة هي «' + s.odd[0] + '»، والباقي من «' + s.a.name + '».');
-  }
-  // 3) rhyme
-  const ending = w => { const t = Array.from(strip(w)); return t.slice(-2).join(''); };
-  function gRhy() {
-    const all = C.WORDS[1].concat(C.WORDS[2]).filter(w => Array.from(strip(w[0])).length >= 3), groups = {};
-    all.forEach(w => { const e = ending(w[0]); (groups[e] = groups[e] || []).push(w); });
-    const keys = Object.keys(groups).filter(k => groups[k].length >= 2);
-    if (!keys.length) { G.n--; return; }
-    const k = pick(keys)[0], two = pick(groups[k], 2), t = two[0], good = two[1];
-    const others = pick(all.filter(w => ending(w[0]) !== k && w[1] !== t[1]), 2), opts = sh([good].concat(others));
-    G.st = { t, good, opts, k };
-    frame(`أي كلمة تنتهي بنفس صوت كلمة «${esc(strip(t[0]))}»؟`, `<div style="text-align:center;font-size:56px">${t[1]}</div><p style="text-align:center;font-size:34px;color:#45704B">${esc(t[0])}</p><button class="btn light" data-say="${esc(strip(t[0]))}">🔊 اسمع</button><div class="opts" style="grid-template-columns:1fr">${opts.map((w, i) => `<button class="opt" style="font-size:24px" data-x="rr:${i}">${w[1]} ${esc(w[0])}</button>`).join('')}</div>`);
-  }
-  function ansRhy(i) { const s = G.st, ok = s.opts[i] === s.good; fin(ok, 'قافية:' + strip(s.t[0]), strip(s.t[0]) + ' و' + strip(s.good[0]) + ' تنتهيان بصوت متشابه.', 'الكلمة المناسبة: ' + strip(s.good[0])); }
-  // 4) flash word
-  function gFla() {
-    const lv = L.clampLevel(S().level), ms = [0, 2400, 1900, 1500, 1100][lv], pool = wordsFor(), w = pick(pool)[0], len = Array.from(strip(w[0])).length;
-    const sim = pick(pool.filter(x => x !== w && Math.abs(Array.from(strip(x[0])).length - len) <= 1), 2), opts = sh([w].concat(sim));
-    const tok = G.token, show = lv <= 2 ? w[0] : strip(w[0]), fmt = x => lv <= 2 ? x[0] : strip(x[0]);
-    G.st = { w, opts, fmt };
-    frame('انتبه! ستظهر كلمة لحظة قصيرة', `<div id="flb" class="big" style="font-size:54px;text-align:center;min-height:90px;color:#45704B">استعد...</div>`);
-    setTimeout(() => { if (tok !== G.token) return; const b = document.getElementById('flb'); if (b) b.textContent = show; }, window.__fast ? 0 : 700);
-    setTimeout(() => {
-      if (tok !== G.token) return; const b = document.getElementById('flb'); if (!b) return;
-      b.textContent = '؟'; b.insertAdjacentHTML('afterend', `<div class="opts" style="grid-template-columns:1fr">${opts.map((x, i) => `<button class="opt" style="font-size:26px" data-x="fl:${i}">${esc(fmt(x))}</button>`).join('')}</div>`);
-    }, window.__fast ? 0 : 700 + ms);
-  }
-  function ansFla(i) { const s = G.st, ok = s.opts[i] === s.w; fin(ok, 'كلمة:' + strip(s.w[0]), 'الكلمة: ' + s.fmt(s.w), 'الكلمة كانت: ' + s.fmt(s.w)); }
-
-  // ---------- wrappers ----------
-  const wrapHome = V.home;
-  V.home = function () {
-    const s = S();
-    let h = wrapHome();
-    if (s.name) h = h.replace('<small>أهلًا بك</small>', '<small>أهلًا ' + esc(s.name) + '</small>');
-    const nx = planNext(), pl = nx >= 60 ? 'أنهيت البرنامج 🎉' : `${X.WEEKS[X.PLANDAYS[nx].week][0]} · اليوم ${AR(X.PLANDAYS[nx].day + 1)}`;
-    const sl = C.STORIES.map((st, i) => [st, i]).filter(x => x[0].level <= s.level), sd = sl.length ? sl[dayIdx() % sl.length] : null;
-    const r = X.RHYMES[dayIdx() % X.RHYMES.length], act = X.ACT[dayIdx() % X.ACT.length];
-    const extra = `<div class="card flat"><b>📅 برنامج ١٢ أسبوعًا</b><span style="color:#666;font-size:15px">التالي: ${pl}</span><div class="bar2"><i style="width:${Math.round(Math.min(nx, 60) * 100 / 60)}%"></i></div><button class="btn peach" data-go="#/plan">تابع البرنامج</button></div>
-    ${sd ? `<div class="card flat"><b>📖 حكاية اليوم: ${esc(strip(sd[0].title))}</b><button class="btn" data-go="#/stories/${sd[1]}">اقرأ الحكاية</button></div>` : ''}
-    <div class="card flat"><b>🎵 أنشودة اليوم: ${esc(strip(r.t))}</b><button class="btn" data-go="#/rhymes/${r.id}">افتح الأنشودة</button></div>
-    <div class="card flat"><b>🧸 نشاط بلا شاشة: ${act[0]}</b><span style="color:#666;font-size:15px">${AR(act[2])} دقائق مع أحد الوالدين</span><br><button class="btn light" data-go="#/activities">كل الأنشطة</button></div>`;
-    h = h.replace('<div class="grid">', extra + '<div class="grid">');
-    const total = X.ALBUM.reduce((t, c) => t + c.words.length, 0);
-    const tiles = `<button class="tile t-gr" data-go="#/album">${icon('gr', '🧸')}ألبوم الكلمات<small>${AR(total)} كلمة مصورة</small></button>
-      <button class="tile t-pk" data-go="#/rhymes">${icon('pk', '🎵')}أناشيد وقوافٍ<small>${AR(X.RHYMES.length)} أناشيد</small></button>
-      <button class="tile t-bg" data-go="#/games2">${icon('bg', '🎮')}ألعاب إضافية<small>٤ ألعاب جديدة</small></button>
-      <button class="tile t-pk" data-go="#/plan">${icon('pk', '📅')}برنامج ١٢ أسبوعًا<small>يومًا بيوم</small></button>
-      <button class="tile t-gr" data-go="#/activities">${icon('gr', '🧸')}أنشطة بلا شاشة<small>${AR(X.ACT.length)} نشاطًا</small></button>
-      <button class="tile t-bg" data-go="#/guide">${icon('bg', '📘')}دليل الأهل<small>إرشادات وأسئلة</small></button>
-      <button class="tile t-gr" data-go="#/certificate">${icon('gr', '🏅')}شهادة الإنجاز<small>للطباعة</small></button>`;
-    return h.replace(/(<\/div>)(\s*<div class="note">💡)/, tiles + '$1$2');
-  };
-  const BGS = [['أبيض', '#ffffff'], ['كريمي', '#FFF6DF'], ['أصفر فاتح', '#FFF9B8'], ['أزرق فاتح', '#DDF0FF'], ['وردي فاتح', '#FFE6EF'], ['أخضر فاتح', '#E3F6E3']];
-  const wrapReader = V.reader;
-  V.reader = function () {
-    const s = S(), cur = s.rbg || '#ffffff';
-    document.documentElement.style.setProperty('--rbg', cur);
-    const opt = `<div class="card flat noprint"><b>لون خلفية القراءة</b><div class="chips" style="justify-content:flex-start">${BGS.map(b => `<button class="btn ${b[1] === cur ? '' : 'light'}" style="font-size:14px;padding:6px 12px;background-image:none;${b[1] === cur ? '' : 'background:' + b[1] + ';color:#2d3b2f'}" data-x="rbg:${b[1]}">${b[0]}</button>`).join('')}</div><span style="color:#666;font-size:14px">بعض الأطفال يقرؤون بسهولة أكبر على خلفية ملوّنة هادئة.</span></div>`;
-    return wrapReader().replace('<div id="rout"></div>', opt + '<div id="rout"></div>');
-  };
-  const wrapParents = V.parents;
-  V.parents = function () {
-    const h = wrapParents();
-    const links = `<div class="card flat"><b>الأدوات</b><button class="btn" data-go="#/guide">دليل الأهل</button><button class="btn" data-go="#/plan">برنامج ١٢ أسبوعًا</button><button class="btn light" data-go="#/activities">أنشطة بلا شاشة</button><button class="btn light" data-go="#/certificate">شهادة الإنجاز</button></div>`;
-    return NOGEN(h.replace('<main>', '<main>' + links));
-  };
-  ['dashboard', 'settings', 'privacy', 'screening'].forEach(k => { const o = V[k]; if (o) V[k] = function (a) { return NOGEN(o(a)); }; });
-  const wrapSettings = V.settings;
-  V.settings = function () {
-    const s = S(), h = wrapSettings();
-    const extra = `<div class="card flat"><b>الطفل</b><p>الاسم</p><input type="text" id="sname" value="${esc(s.name || '')}" placeholder="اسم الطفل" data-xin="name"><p>الطفل</p><div class="seg"><button class="btn ${s.gender === 'f' ? 'light' : ''}" data-x="g:m">ولد</button><button class="btn ${s.gender === 'f' ? '' : 'light'}" data-x="g:f">بنت</button></div><button class="btn light" data-go="#/welcome">إعادة شاشة الترحيب</button></div>`;
-    const vb = (k, val, lab) => `<button class="btn ${(S().vAr || 'eg') === val ? '' : 'light'}" data-e="set:vAr:${val}">${lab}</button>`;
-    const extra2 = `<div class="card flat"><b>اللغة</b><div class="seg"><button class="btn" data-e="lang:ar">العربية</button><button class="btn light" data-e="lang:en">English</button></div></div>
-    <div class="card flat"><b>صوت القراءة بالعربية</b><div class="seg">${vb('vAr', 'fusha', 'فصحى')}${vb('vAr', 'eg', 'مصري')}${vb('vAr', 'gulf', 'خليجي')}</div><button class="btn peach" data-say="مرحبًا بك، لنقرأ معًا.">🔊 جرّب</button><p style="font-size:15px;color:#555">يختار التطبيق الصوت العربي المناسب المثبّت على جهازك، وإن لم يجده فيستعمل صوتًا عربيًا آخر.</p></div>
-    <div class="note">الصور المرسومة في التطبيق من مجموعة Twemoji (حقوق النشر: Twitter وفريق jdecked، رخصة CC-BY 4.0).</div>`;
-    return h.replace('<main>', '<main>' + extra2 + extra);
-  };
-  const wrapProgress = V.progress;
-  V.progress = function () { return wrapProgress().replace('<button class="btn" data-go="#/parents">تقرير الأهل</button>', '<button class="btn" data-go="#/parents">تقرير الأهل</button><button class="btn peach" data-go="#/certificate">🏅 شهادة الإنجاز</button>'); };
-  const wrapPriv = V.privacy;
-  V.privacy = function () { return wrapPriv().replace('المحتوى الحالي عينة للمراجعة مع الدكتور، والفحص المبدئي للتوعية وليس تشخيصًا.', 'الفحص المبدئي للتوعية وليس تشخيصًا، ولا يغني عن تقييم الطبيب.'); };
-  const wrapEx = V.exercises;
-  V.exercises = function () { return wrapEx().replace('</div></main>', '<button class="btn" data-go="#/album">ألبوم الكلمات</button><button class="btn" data-go="#/rhymes">أناشيد</button><button class="btn" data-go="#/games2">ألعاب إضافية</button></div></main>'); };
-
-  // ---------- events ----------
-  document.addEventListener('input', e => {
-    const k = e.target.dataset && e.target.dataset.xin; if (!k) return;
-    const s = S(); s.name = e.target.value; persist();
-    const c = document.getElementById('certName'); if (c) c.textContent = e.target.value || '................';
-  });
-  document.addEventListener('click', e => {
-    const t = e.target.closest('[data-x]'); if (!t) return;
-    const [cmd, arg] = t.dataset.x.split(':'), s = S();
-    switch (cmd) {
-      case 'g': s.gender = arg; persist(); A.route(); break;
-      case 'age': s.age = +arg; persist(); A.route(); break;
-      case 'wgo': s.onboarded = true; persist(); location.hash = s.placed ? '#/home' : '#/placement'; break;
-      case 'pd': { const p = plan(); if (p.done[arg]) delete p.done[arg]; else { p.done[arg] = true; s.stars += 3; } persist(); A.route(); break; }
-      case 'ad': { s.xact = s.xact || {}; if (s.xact[arg]) delete s.xact[arg]; else { s.xact[arg] = true; s.stars += 2; } persist(); A.route(); break; }
-      case 'rbg': s.rbg = '#' + arg.replace('#', ''); persist(); A.route(); break;
-      case 'rsay': { const r = X.RHYMES.find(x => x.id === arg); A.speak(r.lines.map(strip).join('. ')); break; }
-      case 'rcol': s.rhColor = s.rhColor === false; persist(); A.route(); break;
-      case 'rdone': { s.xrh = s.xrh || {}; if (!s.xrh[arg]) { s.xrh[arg] = true; s.stars += 3; persist(); A.celebrate('حفظت الأنشودة!', 'ربحت ٣ نجوم'); } A.route(); break; }
-      case 'pcards': case 'pcert': case 'pplan': printMode(); break;
-      case 'gs': gStart(arg); break;
-      case 'gn': gNext(); break;
-      case 'st': tapScr(+arg); break;
-      case 'sclr': { const g = G.st; if (g && !g.done) { g.ans = []; g.tiles.forEach(x => { x.used = false; }); drawScr(); } break; }
-      case 'oo': ansOdd(+arg); break;
-      case 'rr': ansRhy(+arg); break;
-      case 'fl': ansFla(+arg); break;
-      default: break;
-    }
-  });
-  function after() {
-    const s = S(), name = ((location.hash || '#/home').replace('#/', '') || 'home').split('/')[0];
-    if (!s.onboarded && !window.__fast && name !== 'welcome' && !(s.log && s.log.length)) { location.hash = '#/welcome'; return; }
-    if (!s.onboarded && s.log && s.log.length) { s.onboarded = true; persist(); }
-    genNode(document.getElementById('app'));
-  }
-  window.addEventListener('hashchange', after);
-  window.__x = { G, plan, planNext, GAMES, gStart, gNext, tapScr, ansOdd, ansRhy, ansFla, genNode, GEN };
-  A.route(); after();
-})();
-</script><script>(function (root) {
-  'use strict';
-  const C = root.Content, X = C.X, strip = X.strip;
-  const NAMES = {
-    'قمر': 'moon', 'جمل': 'camel', 'كتاب': 'book', 'بيت': 'house', 'سمكة': 'fish', 'شمس': 'sun', 'قلم': 'pencil', 'كرة': 'ball', 'وردة': 'rose', 'نجمة': 'star',
-    'باب': 'door', 'بحر': 'sea', 'فيل': 'elephant', 'أسد': 'lion', 'قرد': 'monkey', 'عنب': 'grapes', 'موز': 'banana', 'خبز': 'bread', 'لبن': 'milk', 'علم': 'flag',
-    'قلب': 'heart', 'ماء': 'water', 'نار': 'fire', 'ثلج': 'snow', 'زهرة': 'flower', 'غيمة': 'cloud', 'مطر': 'rain', 'جزر': 'carrot', 'بيضة': 'egg', 'تاج': 'crown',
-    'طبل': 'drum', 'جرس': 'bell', 'كلب': 'dog', 'بقرة': 'cow', 'جبل': 'mountain', 'نخلة': 'palm tree', 'سهم': 'arrow', 'خاتم': 'ring', 'رسم': 'painting', 'صقر': 'falcon',
-    'نمل': 'ant', 'ذرة': 'corn', 'عسل': 'honey', 'جبن': 'cheese', 'فأر': 'mouse', 'حوت': 'whale', 'بوم': 'owl', 'قميص': 'shirt', 'خروف': 'sheep', 'خوخ': 'peach',
-    'دودة': 'worm', 'ليمون': 'lemon', 'حذاء': 'shoe', 'كعك': 'cookie', 'عين': 'eye', 'يد': 'hand', 'أذن': 'ear', 'أنف': 'nose', 'ورقة': 'leaf', 'رمل': 'sand',
-    'نهر': 'river', 'ملح': 'salt', 'شمع': 'candle', 'سلة': 'basket', 'خيط': 'thread', 'بصل': 'onion', 'ثوم': 'garlic', 'خيار': 'cucumber', 'فلفل': 'pepper', 'كرز': 'cherry',
-    'جورب': 'sock', 'ذئب': 'wolf', 'نمر': 'tiger', 'قرش': 'shark', 'قصر': 'castle', 'جسر': 'bridge', 'حقل': 'field', 'برق': 'lightning', 'ريح': 'wind', 'بركان': 'volcano',
-    'مدرسة': 'school', 'سيارة': 'car', 'طائرة': 'plane', 'شجرة': 'tree', 'فراشة': 'butterfly', 'بطة': 'duck', 'قطة': 'cat', 'حصان': 'horse', 'تفاحة': 'apple', 'ساعة': 'clock',
-    'مفتاح': 'key', 'حقيبة': 'bag', 'دراجة': 'bicycle', 'سفينة': 'ship', 'برتقالة': 'orange', 'فراولة': 'strawberry', 'بطيخة': 'watermelon', 'دجاجة': 'hen', 'سلحفاة': 'turtle', 'عصفور': 'bird',
-    'ضفدع': 'frog', 'أرنب': 'rabbit', 'نحلة': 'bee', 'قطار': 'train', 'مظلة': 'umbrella', 'مصباح': 'lamp', 'هاتف': 'phone', 'خيمة': 'tent', 'بالون': 'balloon', 'هدية': 'gift',
-    'سرير': 'bed', 'زرافة': 'giraffe', 'ثعلب': 'fox', 'دب': 'bear', 'كنغر': 'kangaroo', 'تمساح': 'crocodile', 'عقرب': 'scorpion', 'أناناس': 'pineapple', 'كمثرى': 'pear', 'مكنسة': 'broom',
-    'طاووس': 'peacock', 'ببغاء': 'parrot', 'دلفين': 'dolphin', 'أخطبوط': 'octopus', 'سرطان': 'crab', 'حلزون': 'snail', 'خفاش': 'bat', 'تلسكوب': 'telescope', 'صاروخ': 'rocket', 'حافلة': 'bus',
-    'شاحنة': 'truck', 'مطرقة': 'hammer', 'كعكة': 'cake', 'بطارية': 'battery', 'ثعبان': 'snake', 'قنفذ': 'hedgehog', 'حمامة': 'dove', 'فنجان': 'cup', 'طماطم': 'tomato', 'بطاطس': 'potato',
-    'قبعة': 'hat', 'نظارة': 'glasses', 'قارب': 'boat', 'غيتار': 'guitar', 'مجهر': 'microscope', 'بوصلة': 'compass', 'خريطة': 'map', 'عصير': 'juice', 'حلوى': 'candy', 'معطف': 'coat',
-    'مسجد': 'mosque', 'مدينة': 'city', 'غابة': 'forest', 'مقلاة': 'pan', 'شطيرة': 'sandwich', 'صابون': 'soap', 'جزيرة': 'island'
-  };
-  const CATN = ['Animals', 'Birds, bugs and reptiles', 'The sea', 'Fruits', 'Food and vegetables', 'The body', 'Home and tools', 'Clothes', 'Transport', 'Nature and weather', 'Places', 'Toys and fun things', 'Tools and discovery'];
-  const ALLW = C.WORDS[1].concat(C.WORDS[2]);
-  const ENW = {};
-  ALLW.forEach(w => { const k = strip(w[0]); if (NAMES[k]) ENW[k] = { w: NAMES[k], e: w[1] }; });
-  const ALBUM = X.ALBUM.map((c, i) => {
-    if (i < CATN.length) return { name: CATN[i], icon: c.icon, words: c.words.map(w => ENW[strip(w[0])]).filter(Boolean) };
-    return null;
-  }).filter(Boolean);
-  ALBUM.push(
-    { name: 'Colors', icon: '🎨', words: [['red', '🔴'], ['blue', '🔵'], ['green', '🟢'], ['yellow', '🟡'], ['orange', '🟠'], ['purple', '🟣'], ['black', '⚫'], ['white', '⚪'], ['brown', '🟤']].map(a => ({ w: a[0], e: a[1] })) },
-    { name: 'Numbers', icon: '🔢', words: [['one', '1️⃣'], ['two', '2️⃣'], ['three', '3️⃣'], ['four', '4️⃣'], ['five', '5️⃣'], ['six', '6️⃣'], ['seven', '7️⃣'], ['eight', '8️⃣'], ['nine', '9️⃣'], ['ten', '🔟']].map(a => ({ w: a[0], e: a[1] })) },
-    { name: 'Days of the week', icon: '📅', words: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(w => ({ w, e: '📅' })) },
-    { name: 'Things we do', icon: '💬', words: [['eat', '🍽️'], ['drink', '🥤'], ['sleep', '🛏️'], ['read', '📖'], ['write', '✏️'], ['draw', '🎨'], ['sing', '🎵'], ['fly', '🕊️'], ['swim', '🐟'], ['jump', '🐸']].map(a => ({ w: a[0], e: a[1] })) },
-    { name: 'Seasons', icon: '🍂', words: [['spring', '🌸'], ['summer', '☀️'], ['autumn', '🍂'], ['winter', '❄️']].map(a => ({ w: a[0], e: a[1] })) }
-  );
-  const SENT = ['The cat drinks milk.', 'The plane flies in the sky.', 'The car is red and big.', 'The butterfly flies over the flower.', 'The sun comes up in the morning.', 'The fish swims in the sea.
+    <p>تقديرًا ${isGirl() ? 'لاجتهادها' : 'لاجتهاده'} في تعلّم القراءة مع تطبيق «اقرأ معي»</p><p><b>${AR(
