@@ -165,6 +165,13 @@ body.en .reader,body.en .reader .w,body.en #enout,body.en #enout .w{letter-spaci
 body.en #enout .w,body.en .reader .w{margin:0 2px}
 img.emj{height:1.15em;width:1.15em;vertical-align:-.18em;display:inline-block;margin:0 .05em}
 .opt img.emj{height:1.1em;width:1.1em}
+/* v9: never clip diacritics */
+body{line-height:1.9}
+h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.big,.top h1,.hero h1,.tile small,button{line-height:1.95!important;overflow:visible!important}
+.btn,.tile,.opt,.pill{padding-top:.28em;padding-bottom:.28em}
+.top h1,.hero h1{padding-top:.2em;margin-top:0}
+.big{padding:.15em 0}
+.mascot,.hero-top .hico,.hero .heart{cursor:pointer}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#6FA377"></head><body><div id="app"></div><script>(function (root) {
   'use strict';
   const MARK_RE = /[\u064B-\u0652\u0670]/;
@@ -1884,4 +1891,11 @@ img.emj{height:1.15em;width:1.15em;vertical-align:-.18em;display:inline-block;ma
     'مدرسة': 'school', 'سيارة': 'car', 'طائرة': 'plane', 'شجرة': 'tree', 'فراشة': 'butterfly', 'بطة': 'duck', 'قطة': 'cat', 'حصان': 'horse', 'تفاحة': 'apple', 'ساعة': 'clock',
     'مفتاح': 'key', 'حقيبة': 'bag', 'دراجة': 'bicycle', 'سفينة': 'ship', 'برتقالة': 'orange', 'فراولة': 'strawberry', 'بطيخة': 'watermelon', 'دجاجة': 'hen', 'سلحفاة': 'turtle', 'عصفور': 'bird',
     'ضفدع': 'frog', 'أرنب': 'rabbit', 'نحلة': 'bee', 'قطار': 'train', 'مظلة': 'umbrella', 'مصباح': 'lamp', 'هاتف': 'phone', 'خيمة': 'tent', 'بالون': 'balloon', 'هدية': 'gift',
-    'سرير': 'bed', 'زرافة': 'giraffe', 'ثعلب': 'fox', 'دب': 'bear', 'كنغر': 'kangaroo', 'تمساح':
+    'سرير': 'bed', 'زرافة': 'giraffe', 'ثعلب': 'fox', 'دب': 'bear', 'كنغر': 'kangaroo', 'تمساح': 'crocodile', 'عقرب': 'scorpion', 'أناناس': 'pineapple', 'كمثرى': 'pear', 'مكنسة': 'broom',
+    'طاووس': 'peacock', 'ببغاء': 'parrot', 'دلفين': 'dolphin', 'أخطبوط': 'octopus', 'سرطان': 'crab', 'حلزون': 'snail', 'خفاش': 'bat', 'تلسكوب': 'telescope', 'صاروخ': 'rocket', 'حافلة': 'bus',
+    'شاحنة': 'truck', 'مطرقة': 'hammer', 'كعكة': 'cake', 'بطارية': 'battery', 'ثعبان': 'snake', 'قنفذ': 'hedgehog', 'حمامة': 'dove', 'فنجان': 'cup', 'طماطم': 'tomato', 'بطاطس': 'potato',
+    'قبعة': 'hat', 'نظارة': 'glasses', 'قارب': 'boat', 'غيتار': 'guitar', 'مجهر': 'microscope', 'بوصلة': 'compass', 'خريطة': 'map', 'عصير': 'juice', 'حلوى': 'candy', 'معطف': 'coat',
+    'مسجد': 'mosque', 'مدينة': 'city', 'غابة': 'forest', 'مقلاة': 'pan', 'شطيرة': 'sandwich', 'صابون': 'soap', 'جزيرة': 'island'
+  };
+  const CATN = ['Animals', 'Birds, bugs and reptiles', 'The sea', 'Fruits', 'Food and vegetables', 'The body', 'Home and tools', 'Clothes', 'Transport', 'Nature and weather', 'Places', 'Toys and fun things', 'Tools and discovery'];
+  cons
