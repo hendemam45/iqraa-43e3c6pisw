@@ -680,7 +680,8 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
 
   // ---------- helpers ----------
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  function speak(text, onend) {
+  function speak(text, onend) { if (window.__clip && window.__clip(text, onend, 'ar', function () { speak_phone(text, onend); })) return true; return speak_phone(text, onend); }
+  function speak_phone(text, onend) {
     // Android app wrapper exposes a native text-to-speech bridge (WebView has no speechSynthesis)
     if (window.AndroidTTS) {
       try { window.__ttsDone = onend || null; if (window.AndroidTTS.setRate) window.AndroidTTS.setRate(load().pref.rate); window.AndroidTTS.speak(String(text)); return window.AndroidTTS.hasArabic(); } catch (e) { if (onend) onend(); return false; }
@@ -1310,7 +1311,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
       <p>${C.LEVELS[s.level]}${s.placed ? ' (نتيجة التقييم: ' + s.placed.level + ')' : ''}</p>
       <p>تغيير المستوى يدويًا (للأهل):</p>${[1, 2, 3, 4].map(n => `<button class="btn ${n === s.level ? '' : 'light'}" data-lvl="${n}">${n}</button>`).join('')}<br>
       <button class="btn peach" data-go="#/placement">إعادة تقييم المستوى</button>
-      <h2>الأوسمة 🏅 (${L.badges(s).filter(b => b.earned).length}/${L.badges(s).length}) · أيام متتالية: ${L.streak(s.log)}</h2>
+      <h2>نجوم إنجازاتي ⭐ (${L.badges(s).filter(b => b.earned).length}/${L.badges(s).length}) · أيام متتالية: ${L.streak(s.log)}</h2>
       <div class="medals">${L.badges(s).map(b => `<div class="medal ${b.earned ? 'on' : ''}"><div class="mdl">${b.earned ? '🏅' : '🔒'}</div><small><b>${esc(b.name)}</b><br>${esc(b.desc)}</small></div>`).join('')}</div>
       <button class="btn" data-go="#/parents">تقرير الأهل</button></div></main>`;
   };
@@ -1692,4 +1693,20 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
     return A.head('شهادة الإنجاز', 'تستحق أن تُعلَّق على الحائط', true) + `<main>
     <div class="card flat noprint"><b>اسم الطفل</b><input type="text" id="cname2" value="${esc(s.name || '')}" placeholder="اكتب الاسم" data-xin="name2"><button class="btn peach" data-x="pcert">🖨️ طباعة الشهادة</button></div>
     <div class="cert pm-target on"><div class="cert-in"><div class="cert-star">★</div><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى ${isGirl() ? 'البطلة القارئة' : 'البطل القارئ'}</p><div class="cert-name" id="certName">${esc(nm)}</div>
-    <p>تقديرًا ${isGirl() ? 'لاجتهادها' : 'لاجتهاده'} في تعلّم القراءة مع تطبيق «اقرأ معي»</p><p><b>${AR(
+    <p>تقديرًا ${isGirl() ? 'لاجتهادها' : 'لاجتهاده'} في تعلّم القراءة مع تطبيق «اقرأ معي»</p><p><b>${AR(s.stars)}</b> نجمة · <b>${AR(L.badges(s).filter(b => b.earned).length)}</b> وسامًا · <b>${AR(L.streak(s.log))}</b> أيام متتالية · ${C.LEVELS[s.level].split(':')[0]}</p><p class="cert-d">${d}</p><p class="cert-sign">توقيع ولي الأمر: ______________</p></div></div></main>`;
+  };
+
+  // ---------- games 2 ----------
+  const G = { name: null, n: 0, ok: 0, token: 0, st: null };
+  const GAMES = { scr: ['🔤', 'رتّب الحروف', 'كوّن الكلمة من الحروف المبعثرة'], odd: ['🧩', 'الكلمة المختلفة', 'اعثر على الكلمة التي لا تنتمي إلى المجموعة'], rhy: ['🎵', 'صيد القوافي', 'اختر الكلمة التي تشبه نهايتها كلمة السؤال'], fla: ['⚡', 'كلمة خاطفة', 'شاهد الكلمة لحظة ثم اختر ما رأيت'] };
+  V.games2 = function () {
+    return A.head('ألعاب إضافية', 'أربع ألعاب جديدة للكلمات', true) + `<main><div class="note">الألعاب للتمرين والمتعة، وليست علاجًا. كل جولة عشر أسئلة.</div><div id="xg">${Object.keys(GAMES).map(k => `<div class="card flat"><b>${GAMES[k][0]} ${GAMES[k][1]}</b><span style="color:#666;font-size:15px">${GAMES[k][2]}</span><br><button class="btn peach" data-x="gs:${k}">ابدأ</button></div>`).join('')}</div></main>`;
+  };
+  const xg = () => document.getElementById('xg');
+  const stripSet = arr => new Set(arr.map(w => strip(w[0])));
+  function gStart(k) { G.name = k; G.n = 0; G.ok = 0; G.token++; gNext(); }
+  function gNext() {
+    const el = xg(); if (!el) return;
+    if (G.n >= 10) {
+      const msg = G.ok === 10 ? 'ممتاز! جولة كاملة 🏆' : G.ok >= 7 ? 'أداء رائع!' : G.ok >= 4 ? 'أحسنت، وسنتحسن أكثر مع التكرار.' : 'لا بأس، المحاولة هي الأهم. حاول مرة أخرى.';
+      el.innerHTML = `<div class="card flat" style="text-align:center"><div style="font-size:54px">${G.ok >= 7 ? '🏆' : '⭐'}</div><b style="font-size:24px">${AR(G.ok)} من ١٠</b><p>${msg}</p><button class="btn peach" data-x="gs:${G.name}">جولة جديدة</button><button class="btn light" data-go="
