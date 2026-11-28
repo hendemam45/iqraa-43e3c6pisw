@@ -172,6 +172,13 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
 .top h1,.hero h1{padding-top:.2em;margin-top:0}
 .big{padding:.15em 0}
 .mascot,.hero-top .hico,.hero .heart{cursor:pointer}
+#langpill{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60;display:flex;background:#ffffffcc;border-radius:20px;box-shadow:0 2px 8px #0003;overflow:hidden;direction:ltr}
+#langpill button{border:0;background:transparent;padding:4px 14px;font-weight:700;font-size:14px;color:#45704B;line-height:1.4!important}
+#langpill button.on{background:#45704B;color:#fff}
+#langbtn{display:none!important}
+.medal{opacity:1!important;background:#f4efe6!important;box-shadow:none!important;border:1px solid #e6dccb}
+.medal.on{background:linear-gradient(#FFFBF0,#FFF0D6)!important;border-color:#F0D49C;box-shadow:0 4px 10px #c8903a33!important}
+.medal:not(.on) small{opacity:.6}.mdl svg{display:block;margin:0 auto}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#6FA377"></head><body><div id="app"></div><script>(function (root) {
   'use strict';
   const MARK_RE = /[\u064B-\u0652\u0670]/;
@@ -726,7 +733,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
     const tip = C.TIPS[new Date().getDate() % C.TIPS.length];
     const cont = s.lastRoute && s.lastRoute !== '#/home' ? s.lastRoute : '#/syllables';
     return `<header class="hero"><div class="hero-top"><span class="hico">☰</span><svg class="hico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></div>
-      <div class="hero-txt"><small>أهلًا بك</small><h1>اقرأ معي</h1><div class="pill">لنقرأ معًا</div></div>
+      <div class="hero-txt"><small>أهلًا بك</small><h1>اقرأ معي</h1><div class="pill">اقرأ معي</div></div>
       <svg class="heart" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>
       <div class="books"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div class="star">★</div>
       <svg class="plant" viewBox="0 0 60 110" width="60" height="110"><path d="M30 108V40" stroke="#5E8F66" stroke-width="3" fill="none"/><ellipse cx="30" cy="22" rx="11" ry="20" fill="#7FB487"/><ellipse cx="14" cy="55" rx="10" ry="18" fill="#6FA377" transform="rotate(-30 14 55)"/><ellipse cx="46" cy="62" rx="10" ry="18" fill="#8FBF96" transform="rotate(30 46 62)"/></svg></header>
@@ -1608,7 +1615,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
   // ---------- welcome ----------
   V.welcome = function () {
     const s = S();
-    return NOGEN(`<header class="top"><small>أهلًا بك في</small><h1>اقرأ معي</h1><div class="pill">لنقرأ معًا</div></header><main>
+    return NOGEN(`<header class="top"><small>أهلًا بك في</small><h1>اقرأ معي</h1><div class="pill">اقرأ معي</div></header><main>
     ${card(`<div style="text-align:center"><div style="font-size:56px">📚</div><b style="font-size:21px">لنبدأ بمعرفة صديقنا الصغير</b><p style="color:#666;font-size:16px">يساعد هذا على جعل الكلمات والرسائل مناسبة لطفلك. يمكن تغييرها لاحقًا من إعدادات الأهل.</p></div>`)}
     ${card(`<b>اسم الطفل (اختياري)</b><input type="text" id="wname" value="${esc(s.name || '')}" placeholder="مثال: ريم أو يوسف" data-xin="name">
       <p style="margin-top:12px"><b>الطفل</b></p><div class="seg"><button class="btn ${s.gender === 'm' ? '' : 'light'}" data-x="g:m">ولد</button><button class="btn ${s.gender === 'f' ? '' : 'light'}" data-x="g:f">بنت</button></div>
@@ -1898,4 +1905,18 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
     'مسجد': 'mosque', 'مدينة': 'city', 'غابة': 'forest', 'مقلاة': 'pan', 'شطيرة': 'sandwich', 'صابون': 'soap', 'جزيرة': 'island'
   };
   const CATN = ['Animals', 'Birds, bugs and reptiles', 'The sea', 'Fruits', 'Food and vegetables', 'The body', 'Home and tools', 'Clothes', 'Transport', 'Nature and weather', 'Places', 'Toys and fun things', 'Tools and discovery'];
-  cons
+  const ALLW = C.WORDS[1].concat(C.WORDS[2]);
+  const ENW = {};
+  ALLW.forEach(w => { const k = strip(w[0]); if (NAMES[k]) ENW[k] = { w: NAMES[k], e: w[1] }; });
+  const ALBUM = X.ALBUM.map((c, i) => {
+    if (i < CATN.length) return { name: CATN[i], icon: c.icon, words: c.words.map(w => ENW[strip(w[0])]).filter(Boolean) };
+    return null;
+  }).filter(Boolean);
+  ALBUM.push(
+    { name: 'Colors', icon: '🎨', words: [['red', '🔴'], ['blue', '🔵'], ['green', '🟢'], ['yellow', '🟡'], ['orange', '🟠'], ['purple', '🟣'], ['black', '⚫'], ['white', '⚪'], ['brown', '🟤']].map(a => ({ w: a[0], e: a[1] })) },
+    { name: 'Numbers', icon: '🔢', words: [['one', '1️⃣'], ['two', '2️⃣'], ['three', '3️⃣'], ['four', '4️⃣'], ['five', '5️⃣'], ['six', '6️⃣'], ['seven', '7️⃣'], ['eight', '8️⃣'], ['nine', '9️⃣'], ['ten', '🔟']].map(a => ({ w: a[0], e: a[1] })) },
+    { name: 'Days of the week', icon: '📅', words: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(w => ({ w, e: '📅' })) },
+    { name: 'Things we do', icon: '💬', words: [['eat', '🍽️'], ['drink', '🥤'], ['sleep', '🛏️'], ['read', '📖'], ['write', '✏️'], ['draw', '🎨'], ['sing', '🎵'], ['fly', '🕊️'], ['swim', '🐟'], ['jump', '🐸']].map(a => ({ w: a[0], e: a[1] })) },
+    { name: 'Seasons', icon: '🍂', words: [['spring', '🌸'], ['summer', '☀️'], ['autumn', '🍂'], ['winter', '❄️']].map(a => ({ w: a[0], e: a[1] })) }
+  );
+  const SENT = ['The cat drinks milk.', 'The plane flies in the sky.', 'The car is red and big.', 'The butterfly flies over the flower.', 'The sun comes up in the morning.', 'The fish swims in the sea.
