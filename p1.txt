@@ -1707,7 +1707,7 @@ header.top:not(.hero){padding-top:50px!important}
 
   // ---------- certificate ----------
   V.certificate = function () {
-    const s = S(), w = L.weeklyReport(s.log, Date.now(), s.name), nm = s.name || '................';
+    const s = S(), w = L.weeklyReport(s.log, Date.now(), s.name), nm = s.name || ' ';
     const d = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
     return A.head('شهادة الإنجاز', 'تستحق أن تُعلَّق على الحائط', true) + `<main>
     <div class="card flat noprint"><b>اسم الطفل</b><input type="text" id="cname2" value="${esc(s.name || '')}" placeholder="اكتب الاسم" data-xin="name2"><button class="btn peach" data-x="pcert">🖨️ طباعة الشهادة</button></div>
