@@ -310,7 +310,7 @@ header.top:not(.hero){padding-top:50px!important}
     return { isolated: ch, initial: ch + '\u200D', medial: '\u200D' + ch + '\u200D', final: '\u200D' + ch };
   }
   function clampLevel(n) { n = Math.round(+n) || 1; return Math.max(1, Math.min(4, n)); }
-  function unlockedStages(level) { return Math.min(5, clampLevel(level) + 1); }
+  function unlockedStages(level) { return 5; }
   function maxSyllables(level) { level = clampLevel(level); return level === 1 ? 2 : level === 2 ? 3 : 9; }
   function memoryPairs(level) { return [3, 4, 6, 6][clampLevel(level) - 1]; }
   // placement: 4 blocks of 3 questions. Level = 1 + number of consecutive blocks passed (>=2 of 3), max 4.
