@@ -1047,7 +1047,7 @@ header.top:not(.hero){padding-top:50px!important}
     return head('ألعاب الانتباه والذاكرة', C.LEVELS[load().level], true) + `<main>
     <div class="card flat"><b>لعبة الذاكرة</b><span>طابق الصورة مع كلمتها</span><br><button class="btn" id="memStart">ابدأ</button><div id="memBox"></div></div>
     <div class="card flat"><b>لعبة الانتباه</b><span>اضغط كل الحروف المطلوبة</span><br><button class="btn" id="tgStart">ابدأ</button><div id="tgBox"></div></div>
-    <div class="card flat"><b>رتّب المقاطع</b><span>اضغط المقاطع بالترتيب الصحيح لتكوّني الكلمة</span><br><button class="btn" id="arrStart">ابدأ</button><div id="arrBox"></div></div>
+    <div class="card flat"><b>رتّب المقاطع</b><span>اضغط المقاطع بالترتيب الصحيح لتكوّن الكلمة</span><br><button class="btn" id="arrStart">ابدأ</button><div id="arrBox"></div></div>
     <div class="card flat"><b>لعبة التسلسل</b><span>شاهد الألوان وكررها بالترتيب نفسه</span><br><button class="btn" id="seqStart">ابدأ</button><div id="seqBox"></div></div>
     <div class="card flat"><b>اسمع واختر</b><span>اسمع الكلمة واختر صورتها</span><br><button class="btn" id="lcStart">ابدأ</button><div id="lcBox"></div></div>
     <div class="card flat"><b>ما الكلمة؟</b><span>شاهد الصورة واختر كلمتها</span><br><button class="btn" id="pwStart">ابدأ</button><div id="pwBox"></div></div>
@@ -1266,7 +1266,7 @@ header.top:not(.hero){padding-top:50px!important}
   // --- placement (initial reading-level assessment) ---
   let PL = null;
   V.placement = function () {
-    return head('تقييم مستوى القراءة', '١٢ سؤال قصير', true) + `<main><div class="card flat" id="plBox"></div></main>`;
+    return head('تقييم مستوى القراءة', '١٢ سؤالًا قصيرًا', true) + `<main><div class="card flat" id="plBox"></div></main>`;
   };
   function plItem(k) {
     // block k (1..4): one letter item, one word-picture item, one syllable-count item
@@ -1663,7 +1663,7 @@ header.top:not(.hero){padding-top:50px!important}
   V.rhymes = function (arg) {
     const s = S(); s.xrh = s.xrh || {};
     const r = X.RHYMES.find(x => x.id === arg);
-    if (!r) return A.head('أناشيد وقوافٍ', AR(X.RHYMES.length) + ' أنشودة قصيرة', true) + `<main><div class="note">اسمع الأنشودة ثم اقرأها وانتبه إلى الكلمات التي تنتهي بصوت واحد.</div>${X.RHYMES.map(x => `<div class="card flat" data-go="#/rhymes/${x.id}" role="button"><b>🎵 ${esc(strip(x.t))}</b><span style="color:#666;font-size:15px">${s.xrh[x.id] ? '✅ حفظتها' : 'أنشودة من أربعة أبيات'}</span></div>`).join('')}</main>`;
+    if (!r) return A.head('أناشيد وقوافٍ', AR(X.RHYMES.length) + ' أناشيد قصيرة', true) + `<main><div class="note">اسمع الأنشودة ثم اقرأها وانتبه إلى الكلمات التي تنتهي بصوت واحد.</div>${X.RHYMES.map(x => `<div class="card flat" data-go="#/rhymes/${x.id}" role="button"><b>🎵 ${esc(strip(x.t))}</b><span style="color:#666;font-size:15px">${s.xrh[x.id] ? '✅ حفظتها' : 'أنشودة من أربعة أبيات'}</span></div>`).join('')}</main>`;
     const col = s.rhColor !== false;
     return A.head(strip(r.t), 'أنشودة قصيرة', true) + `<main><div class="card flat reader" style="text-align:center;font-size:30px;line-height:2.4">${rhymeHtml(r, col)}</div>
       <div class="card flat"><button class="btn peach" data-x="rsay:${r.id}">🔊 اسمع الأنشودة</button><button class="btn light" data-x="rcol">${col ? 'إلغاء التلوين' : 'تلوين المقاطع'}</button>
@@ -1712,7 +1712,7 @@ header.top:not(.hero){padding-top:50px!important}
     return A.head('شهادة الإنجاز', 'تستحق أن تُعلَّق على الحائط', true) + `<main>
     <div class="card flat noprint"><b>اسم الطفل</b><input type="text" id="cname2" value="${esc(s.name || '')}" placeholder="اكتب الاسم" data-xin="name2"><button class="btn peach" data-x="pcert">🖨️ طباعة الشهادة</button></div>
     <div class="cert pm-target on"><div class="cert-in"><div class="cert-star">★</div><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى ${isGirl() ? 'البطلة القارئة' : 'البطل القارئ'}</p><div class="cert-name" id="certName">${esc(nm)}</div>
-    <p>تقديرًا ${isGirl() ? 'لاجتهادها' : 'لاجتهاده'} في تعلّم القراءة مع تطبيق «اقرأ معي»</p><p><b>${AR(s.stars)}</b> نجمة · <b>${AR(L.badges(s).filter(b => b.earned).length)}</b> وسامًا · <b>${AR(L.streak(s.log))}</b> أيام متتالية · ${C.LEVELS[s.level].split(':')[0]}</p><p class="cert-d">${d}</p><p class="cert-sign">توقيع ولي الأمر: ______________</p></div></div></main>`;
+    <p>تقديرًا ${isGirl() ? 'لاجتهادها' : 'لاجتهاده'} في تعلّم القراءة مع تطبيق «اقرأ معي»</p><p><b>${AR(s.stars)}</b> نجمة · <b>${AR(L.badges(s).filter(b => b.earned).length)}</b> إنجازًا · <b>${AR(L.streak(s.log))}</b> أيام متتالية · ${C.LEVELS[s.level].split(':')[0]}</p><p class="cert-d">${d}</p><p class="cert-sign">توقيع ولي الأمر: ______________</p></div></div></main>`;
   };
 
   // ---------- games 2 ----------
