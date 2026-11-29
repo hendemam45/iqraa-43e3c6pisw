@@ -755,11 +755,11 @@ header.top:not(.hero){padding-top:50px!important}
     return `<header class="hero"><div class="hero-top"><span class="hico">☰</span><svg class="hico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></div>
       <div class="hero-txt"><small>أهلًا بك</small><h1>اقرأ معي</h1><div class="pill">اقرأ بسهولة</div></div>
       <svg class="heart" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>
-      <div class="books"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div class="star">★</div>
+      <div class="books"><img alt="" src="art/i-hero.jpg"></div>
       <svg class="plant" viewBox="0 0 60 110" width="60" height="110"><path d="M30 108V40" stroke="#5E8F66" stroke-width="3" fill="none"/><ellipse cx="30" cy="22" rx="11" ry="20" fill="#7FB487"/><ellipse cx="14" cy="55" rx="10" ry="18" fill="#6FA377" transform="rotate(-30 14 55)"/><ellipse cx="46" cy="62" rx="10" ry="18" fill="#8FBF96" transform="rotate(30 46 62)"/></svg></header>
     <main>
     <div class="card flat mascot"><div class="mq">${MASCOT}</div><div><b>كُتيب ${s.equipped ? s.equipped : ''}</b><span>${esc(mascotMsg(s))}</span><div class="bar2"><i style="width:${Math.min(100, todayCount() * 10)}%"></i></div><small style="color:#777">تحدي اليوم: ${Math.min(todayCount(), 10)}/10 ${s.bonusDay === new Date().toDateString() ? '✔' : ''}</small></div></div>
-    <div class="card start" data-go="#/reader" role="button"><div class="i3 pk bigcam"><div class="cam"></div></div><div><b>صوّر صفحة واقرأها</b><span>حوّلها لنص ملوّن مقسّم لمقاطع</span><br><span class="btn go">ابدأ الآن <i>←</i></span></div></div>
+    <div class="card start" data-go="#/reader" role="button"><img class="ti big" alt="" src="art/i-cam.jpg"><div><b>صوّر صفحة واقرأها</b><span>حوّلها لنص ملوّن مقسّم لمقاطع</span><br><span class="btn go">ابدأ الآن <i>←</i></span></div></div>
     ${(() => { const w = wordOfDay(); return `<div class="card flat wod"><b>كلمة اليوم</b><div class="wodw"><span class="wode">${w[1]}</span><span class="big">${esc(w[0])}</span></div><button class="btn" id="wodSay" data-say="${esc(L.stripTashkeel(w[0]))}">🔊 اسمع</button>${s.wod === new Date().toDateString() ? '<span class="done">✔ تعلّمتها اليوم</span>' : '<button class="btn peach" data-wod="1">تعلّمتها ✔</button>'}</div>`; })()}
     ${s.placed ? '' : `<div class="card flat" style="background:#FFF1DC"><b>ابدأ بتحديد مستوى القراءة</b><span style="color:#666;font-size:15px">١٢ سؤالًا قصيرًا (٣ دقائق) لتحديد مستواك من ١ إلى ٤</span><br><button class="btn peach" data-go="#/placement">ابدأ التقييم</button></div>`}
     <div class="card flat"><b>${C.LEVELS[s.level]}</b><div class="bar2"><i style="width:${s.level * 25}%"></i></div><b style="margin-top:10px">خطة اليوم (${done}/5)</b>
@@ -767,18 +767,18 @@ header.top:not(.hero){padding-top:50px!important}
       ${plan.map(p => { const n = Math.min(todayCount(p[0]), p[2]); return `<label class="row" data-go="${p[3]}"><span>${n >= p[2] ? '✅' : '⬜'}</span><span>${p[1]}</span><span style="margin-right:auto;color:#888">${n}/${p[2]}</span></label>`; }).join('')}
       <a class="btn peach" href="${cont}">تابع من حيث توقفت</a></div>
     <div class="grid">
-      <button class="tile t-pk" data-go="#/letters">${I.pen}تمارين الحروف<small>٥ مراحل</small></button>
-      <button class="tile t-gr" data-go="#/syllables">${I.book}قراءة بالمقاطع<small>${C.LEVELS[s.level].split(':')[0]}</small></button>
-      <button class="tile t-bg" data-go="#/games">${I.tgt}ألعاب انتباه<small>وذاكرة</small></button>
-      <button class="tile t-pk" data-go="#/screening">${I.clip}فحص مبدئي<small>للأهل</small></button>
-      <button class="tile t-pk" data-go="#/phonics">${I.ear}الوعي الصوتي<small>مقاطع وأصوات</small></button>
-      <button class="tile t-gr" data-go="#/reader">${I.cam}القراءة الملونة<small>نص بمقاطع وصوت</small></button>
-      <button class="tile t-bg" data-go="#/stories">${I.book}حكايات<small>قراءة وأسئلة فهم</small></button>
-      <button class="tile t-pk" data-go="#/levels">${I.chart}رحلة المستويات<small>٤ مستويات</small></button>
-      <button class="tile t-gr" data-go="#/voice">${I.ear}انطق واسمع<small>تسجيل ومقارنة</small></button>
-      <button class="tile t-bg" data-go="#/store">${I.chart}متجر المكافآت<small>⭐ ${balance(s)}</small></button>
-      <button class="tile t-gr" data-go="#/progress">${I.chart}إنجازاتي<small>${s.stars} نجمة</small></button>
-      <button class="tile t-bg" data-go="#/parents">${I.fam}الأهل والمدرسة<small>تقرير وخطاب</small></button>
+      <button class="tile t-pk" data-go="#/letters"><img class="ti" alt="" src="art/i-letters.jpg">تمارين الحروف<small>٥ مراحل</small></button>
+      <button class="tile t-gr" data-go="#/syllables"><img class="ti" alt="" src="art/i-syll.jpg">قراءة بالمقاطع<small>${C.LEVELS[s.level].split(':')[0]}</small></button>
+      <button class="tile t-bg" data-go="#/games"><img class="ti" alt="" src="art/i-games.jpg">ألعاب انتباه<small>وذاكرة</small></button>
+      <button class="tile t-pk" data-go="#/screening"><img class="ti" alt="" src="art/i-screen.jpg">فحص مبدئي<small>للأهل</small></button>
+      <button class="tile t-pk" data-go="#/phonics"><img class="ti" alt="" src="art/i-phon.jpg">الوعي الصوتي<small>مقاطع وأصوات</small></button>
+      <button class="tile t-gr" data-go="#/reader"><img class="ti" alt="" src="art/i-reader.jpg">القراءة الملونة<small>نص بمقاطع وصوت</small></button>
+      <button class="tile t-bg" data-go="#/stories"><img class="ti" alt="" src="art/i-stories.jpg">حكايات<small>قراءة وأسئلة فهم</small></button>
+      <button class="tile t-pk" data-go="#/levels"><img class="ti" alt="" src="art/i-levels.jpg">رحلة المستويات<small>٤ مستويات</small></button>
+      <button class="tile t-gr" data-go="#/voice"><img class="ti" alt="" src="art/i-voice.jpg">انطق واسمع<small>تسجيل ومقارنة</small></button>
+      <button class="tile t-bg" data-go="#/store"><img class="ti" alt="" src="art/i-store.jpg">متجر المكافآت<small>⭐ ${balance(s)}</small></button>
+      <button class="tile t-gr" data-go="#/progress"><img class="ti" alt="" src="art/i-progress.jpg">إنجازاتي<small>${s.stars} نجمة</small></button>
+      <button class="tile t-bg" data-go="#/parents"><img class="ti" alt="" src="art/i-parents.jpg">الأهل والمدرسة<small>تقرير وخطاب</small></button>
     </div>
     <div class="note">💡 نصيحة للأهل: ${esc(tip)}</div></main>`;
   };
@@ -1512,7 +1512,7 @@ header.top:not(.hero){padding-top:50px!important}
     };
   }
   // --- mascot and daily word ---
-  const MASCOT = '<svg viewBox="0 0 80 84" width="68" height="72" aria-hidden="true"><ellipse cx="40" cy="78" rx="24" ry="4" fill="#0002"/><rect x="14" y="14" width="52" height="58" rx="10" fill="#5E9A67"/><rect x="20" y="20" width="40" height="46" rx="6" fill="#FFF8EA"/><path d="M40 20v46" stroke="#cfe0cf" stroke-width="2"/><path d="M52 14v24l5-4 5 4V14z" fill="#F08C58"/><path d="M26 32h9M26 41h9M26 50h9M45 32h9M45 41h9" stroke="#d8c9a8" stroke-width="3" stroke-linecap="round"/><path d="M30 76l-2 6M50 76l2 6" stroke="#45704B" stroke-width="4" stroke-linecap="round"/><path d="M14 40l-8 -8M66 40l8 -10" stroke="#45704B" stroke-width="4" stroke-linecap="round"/><path d="M12 12l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#FFD27A" transform="translate(48 -10) scale(.9)"/></svg>';
+  const MASCOT = '<img alt="" src="art/i-mascot.jpg" width="72" height="72" style="border-radius:20px;box-shadow:0 6px 12px #0003">';
   function mascotMsg(s) {
     const t = todayCount(), n = s.log.filter(e => e.ok).length;
     if (!n) return 'أنا كُتيّب! هيا نبدأ أول تمرين معًا.';
