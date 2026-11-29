@@ -1712,7 +1712,7 @@ header.top:not(.hero){padding-top:50px!important}
     return A.head('شهادة الإنجاز', 'تستحق أن تُعلَّق على الحائط', true) + `<main>
     <div class="card flat noprint"><b>اسم الطفل</b><input type="text" id="cname2" value="${esc(s.name || '')}" placeholder="اكتب الاسم" data-xin="name2"><button class="btn peach" data-x="pcert">🖨️ طباعة الشهادة</button></div>
     <div class="cert pm-target on"><div class="cert-in"><div class="cert-star">★</div><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى ${isGirl() ? 'البطلة القارئة' : 'البطل القارئ'}</p><div class="cert-name" id="certName">${esc(nm)}</div>
-    <p>تقديرًا ${isGirl() ? 'لاجتهادها' : 'لاجتهاده'} في تعلّم القراءة مع تطبيق «اقرأ معي»</p><p><b>${AR(s.stars)}</b> نجمة · <b>${AR(L.badges(s).filter(b => b.earned).length)}</b> إنجازًا · <b>${AR(L.streak(s.log))}</b> أيام متتالية · ${C.LEVELS[s.level].split(':')[0]}</p><p class="cert-d">${d}</p><p class="cert-sign">توقيع ولي الأمر: ______________</p></div></div></main>`;
+    <p>تقديرًا ${isGirl() ? 'لاجتهادها' : 'لاجتهاده'} في تعلّم القراءة مع تطبيق «اقرأ معي»</p><div class="cert-stats"><span>★ <b>${AR(s.stars)}</b> نجمة</span><span>🏆 <b>${AR(L.badges(s).filter(b => b.earned).length)}</b> إنجاز</span><span>📅 <b>${AR(L.streak(s.log))}</b> أيام متتالية</span><span>🎯 ${C.LEVELS[s.level].split(':')[0]}</span></div><p class="cert-d">${d}</p><p class="cert-sign">توقيع ولي الأمر: ______________</p></div></div></main>`;
   };
 
   // ---------- games 2 ----------
