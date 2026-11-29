@@ -183,7 +183,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
 /* v11: nothing hidden behind the nav, pills wrap, nav labels fit */
 #app{padding-bottom:190px!important}
 main{padding-bottom:40px}
-nav.bar{height:92px!important;padding-bottom:4px}
+nav.bar{height:calc(92px + env(safe-area-inset-bottom,0px))!important;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
 nav.bar a{line-height:1.3!important;font-size:13px;padding:2px 0;white-space:nowrap}
 nav.bar a *{line-height:1.3!important}
 .btn,.opt,.chips .btn,.seg .btn{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:center;line-height:1.7!important}
@@ -867,7 +867,7 @@ header.top:not(.hero){padding-top:50px!important}
   V.letters = function () {
     const s = load();
     return head('تمارين الحروف', C.LEVELS[s.level] + ' · المراحل المفتوحة ' + L.unlockedStages(s.level), true) + `<main>
-    <div class="card flat noprint">${C.STAGES.map((st, i) => i < L.unlockedStages(s.level) ? `<button class="btn ${i === Math.min(s.stage, L.unlockedStages(s.level) - 1) ? '' : 'light'}" data-stage="${i}">${st.name}</button>` : `<button class="btn light" disabled style="opacity:.5">🔒 ${st.name}</button>`).join('')}</div>
+    <div class="card flat noprint">${C.STAGES.map((st, i) => i < L.unlockedStages(s.level) ? `<button class="btn ${i === Math.min(s.stage, L.unlockedStages(s.level) - 1) ? '' : 'light'}" data-stage="${i}">${st.name}</button>` : `<button class="btn light" data-stage="${i}">${st.name}</button>`).join('')}</div>
     <h2>الحروف</h2><div class="card flat"><div class="grid" style="grid-template-columns:repeat(4,1fr)">${C.STAGES[Math.min(s.stage, L.unlockedStages(s.level) - 1)].letters.map(l => `<button class="opt" data-learn="${l}">${l}</button>`).join('')}</div><div id="learn"></div></div>
     <h2>اختبار</h2><div class="card flat"><div id="lq"></div></div>
     <h2>تتبّع الحرف</h2><div class="card flat"><div id="trace"></div></div></main>`;
@@ -1210,7 +1210,7 @@ header.top:not(.hero){padding-top:50px!important}
     if (arg === undefined || arg === '') {
       const SK = ['', 'جمل قصيرة بالتشكيل', 'نص قصير بالتشكيل', 'نص بدون تشكيل', 'نص أطول وفهم'];
       const order = C.STORIES.map((st, i) => i).sort((x, y) => (s.favs.includes(y) ? 1 : 0) - (s.favs.includes(x) ? 1 : 0));
-      return head('الحكايات', C.LEVELS[s.level], true) + `<main>${order.map(i => [C.STORIES[i], i]).map(([st, i]) => st.level <= s.level
+      return head('الحكايات', C.LEVELS[s.level], true) + `<main>${order.map(i => [C.STORIES[i], i]).map(([st, i]) => true
         ? `<div class="card flat" data-go="#/stories/${i}" role="button"><button class="fav" data-fav="${i}" aria-label="مفضلة">${s.favs.includes(i) ? '♥' : '♡'}</button><b>📖 ${esc(L.stripTashkeel(st.title))}</b><span style="color:#666;font-size:15px">${C.LEVELS[st.level].split(':')[0]} · ${SK[st.level]}</span></div>`
         : `<div class="card flat" style="opacity:.55"><b>🔒 ${esc(L.stripTashkeel(st.title))}</b><span style="color:#666;font-size:15px">${C.LEVELS[st.level].split(':')[0]}</span></div>`).join('')}</main>`;
     }
@@ -1317,7 +1317,7 @@ header.top:not(.hero){padding-top:50px!important}
       const syl = { 1: 'كلمات قصيرة بالتشكيل', 2: 'كلمات بالشدة والسكون', 3: 'كلمات بدون تشكيل', 4: 'كلمات وجمل بدون تشكيل وبدون تلوين' }[n];
       return `<ul style="padding-right:20px;line-height:1.9"><li>الحروف: ${L.unlockedStages(n)} مراحل مفتوحة (${C.STAGES.slice(0, L.unlockedStages(n)).reduce((t, x) => t + x.letters.length, 0)} حرفًا)</li><li>القراءة بالمقاطع: ${syl} (${w} كلمة${n === 4 ? ' + ' + C.SENTENCES.length + ' جملة' : ''})</li><li>تمارين جديدة: ${drills.join(' + ')}</li><li>ألعاب: ذاكرة ${L.memoryPairs(n)} أزواج + تسلسل ${n + 1} ألوان + ترتيب مقاطع + استماع + صورة وكلمة + البحث عن كلمة</li><li>حكايات: ${stories} + أسئلة فهم</li></ul>`;
     };
-    return head('رحلة المستويات', C.LEVELS[s.level], true) + `<main>${[1, 2, 3, 4].map(n => `<div class="card flat lvl ${n === s.level ? 'cur' : ''}"><b>${n === s.level ? '⭐ ' : n < s.level ? '✅ ' : '🔒 '}${C.LEVELS[n]}</b>${info(n)}${n <= s.levelMax ? `<button class="btn light" data-lvl="${n}">ابدأ هذا المستوى</button>` : '<span style="color:#888;font-size:14px">يفتح بالتقدم أو بنتيجة التقييم</span>'}</div>`).join('')}
+    return head('رحلة المستويات', C.LEVELS[s.level], true) + `<main>${[1, 2, 3, 4].map(n => `<div class="card flat lvl ${n === s.level ? 'cur' : ''}"><b>${n === s.level ? '⭐ ' : '✅ '}${C.LEVELS[n]}</b>${info(n)}${true ? `<button class="btn light" data-lvl="${n}">ابدأ هذا المستوى</button>` : '<span style="color:#888;font-size:14px">يفتح بالتقدم أو بنتيجة التقييم</span>'}</div>`).join('')}
       <div class="note">الانتقال بين المستويات تلقائي: ٨ من ١٠ إجابات صحيحة يصعّد، و٥ أو أقل ينزّل خطوة. للأهل تغيير المستوى يدويًا من شاشة التقدم.</div></main>`;
   };
 
@@ -1331,7 +1331,7 @@ header.top:not(.hero){padding-top:50px!important}
       <p>تغيير المستوى يدويًا (للأهل):</p>${[1, 2, 3, 4].map(n => `<button class="btn ${n === s.level ? '' : 'light'}" data-lvl="${n}">${n}</button>`).join('')}<br>
       <button class="btn peach" data-go="#/placement">إعادة تقييم المستوى</button>
       <h2>نجوم إنجازاتي ⭐ (${L.badges(s).filter(b => b.earned).length}/${L.badges(s).length}) · أيام متتالية: ${L.streak(s.log)}</h2>
-      <div class="medals">${L.badges(s).map(b => `<div class="medal ${b.earned ? 'on' : ''}"><div class="mdl">${b.earned ? '🏅' : '🔒'}</div><small><b>${esc(b.name)}</b><br>${esc(b.desc)}</small></div>`).join('')}</div>
+      <div class="medals">${L.badges(s).map(b => `<div class="medal ${b.earned ? 'on' : ''}"><div class="mdl">${b.earned ? '🏅' : '☆'}</div><small><b>${esc(b.name)}</b><br>${esc(b.desc)}</small></div>`).join('')}</div>
       <button class="btn" data-go="#/parents">تقرير الأهل</button></div></main>`;
   };
 
