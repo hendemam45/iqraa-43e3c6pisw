@@ -941,7 +941,7 @@ header.top:not(.hero){padding-top:50px!important}
     const f = L.letterForms(l);
     const ex = C.WORDS[1].concat(C.WORDS[2]).filter(w => L.stripTashkeel(w[0]).includes(l)).slice(0, 4);
     document.getElementById('learn').innerHTML = `<p>${ex.map(w => w[1] + ' ' + w[0]).join(' · ')}</p><table><tr><th>منفصل</th><th>أول</th><th>وسط</th><th>آخر</th></tr><tr>${['isolated', 'initial', 'medial', 'final'].map(k => `<td style="font-size:34px">${f[k]}</td>`).join('')}</tr></table><button class="btn peach" id="lsay">🔊 اسمع</button>`;
-    document.getElementById('lsay').onclick = () => speak(l);
+    document.getElementById('lsay').onclick = () => speak(l); speak(l);
     bindTrace(l);
   }
 
