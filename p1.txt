@@ -1047,7 +1047,7 @@ header.top:not(.hero){padding-top:50px!important}
     return head('ألعاب الانتباه والذاكرة', C.LEVELS[load().level], true) + `<main>
     <div class="card flat"><b>لعبة الذاكرة</b><span>طابق الصورة مع كلمتها</span><br><button class="btn" id="memStart">ابدأ</button><div id="memBox"></div></div>
     <div class="card flat"><b>لعبة الانتباه</b><span>اضغط كل الحروف المطلوبة</span><br><button class="btn" id="tgStart">ابدأ</button><div id="tgBox"></div></div>
-    <div class="card flat"><b>رتّب المقاطع</b><span>اضغطي المقاطع بالترتيب الصحيح لتكوّني الكلمة</span><br><button class="btn" id="arrStart">ابدأ</button><div id="arrBox"></div></div>
+    <div class="card flat"><b>رتّب المقاطع</b><span>اضغط المقاطع بالترتيب الصحيح لتكوّني الكلمة</span><br><button class="btn" id="arrStart">ابدأ</button><div id="arrBox"></div></div>
     <div class="card flat"><b>لعبة التسلسل</b><span>شاهد الألوان وكررها بالترتيب نفسه</span><br><button class="btn" id="seqStart">ابدأ</button><div id="seqBox"></div></div>
     <div class="card flat"><b>اسمع واختر</b><span>اسمع الكلمة واختر صورتها</span><br><button class="btn" id="lcStart">ابدأ</button><div id="lcBox"></div></div>
     <div class="card flat"><b>ما الكلمة؟</b><span>شاهد الصورة واختر كلمتها</span><br><button class="btn" id="pwStart">ابدأ</button><div id="pwBox"></div></div>
