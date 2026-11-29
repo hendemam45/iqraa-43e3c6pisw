@@ -182,7 +182,7 @@
 })();
 </script><script>(function(){
   var A=window.__app,V=A.V,C=window.Content,esc=A.esc;
-  var st=document.createElement('style');st.textContent='main::after{content:"";display:block;height:120px}#app{padding-bottom:calc(210px + env(safe-area-inset-bottom,0px))!important}.hico,.heart{cursor:pointer}.mrow{display:flex;gap:8px;align-items:center;justify-content:space-between}.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mgrid .btn{width:100%}.cert-name{min-width:220px;min-height:48px}.cert-in{padding:26px 16px 30px}.cert-in p{margin:10px 0;line-height:1.9}';document.head.appendChild(st);
+  var st=document.createElement('style');st.textContent='main::after{content:"";display:block;height:120px}#app{padding-bottom:calc(210px + env(safe-area-inset-bottom,0px))!important}.hico,.heart{cursor:pointer}.mrow{display:flex;gap:8px;align-items:center;justify-content:space-between}.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mgrid .btn{width:100%}.cert-name{min-width:220px;min-height:48px}.cert-in{padding:26px 16px 30px}.cert-in p{margin:10px 0;line-height:1.9}.cert-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.cert-stats span{background:#fff;border:2px solid #E8C99A;border-radius:999px;padding:6px 14px;font-size:15px;color:#45704B;box-shadow:0 2px 0 #E8C99A}.cert{margin:14px 0 36px}.cert-sign{margin-top:26px!important;padding-top:6px}';document.head.appendChild(st);
   function top(t,sub){return '<header class="top"><button class="back" data-go="#/home">‹ رجوع</button><small>'+sub+'</small><h1>'+t+'</h1></header>';}
   V.menu=function(){
     var items=[['#/home','الرئيسية'],['#/letters','الحروف'],['#/syllables','المقاطع'],['#/phonics','الأصوات'],['#/reader','صوّر صفحة واقرأها'],['#/stories','القصص'],['#/rhymes','الأناشيد'],['#/games','الألعاب'],['#/games2','ألعاب إضافية'],['#/activities','مكتبة الأنشطة'],['#/album','ألبوم الملصقات'],['#/plan','خطة الأسابيع'],['#/placement','تحديد المستوى'],['#/progress','الإنجازات'],['#/certificate','الشهادة'],['#/guide','دليل الأهل'],['#/parents','صفحة الأهل'],['#/settings','الإعدادات'],['#/e-home','English']].filter(function(x){var n=x[0].slice(2);return V[n];});
@@ -312,6 +312,8 @@
     for(var i=0;i<RULES.length&&!m;i++)if(RULES[i][0].test(t))m=RULES[i];
     if(!m){var b=norm(text).toLowerCase();for(var j=0;j<RULES.length&&!m;j++)if(RULES[j][0].test(b))m=RULES[j];}
     if(!m)m=[0,'book','sky'];
+    var AF={"ant": "1-s-ant.jpg", "clock": "10-s-clock.jpg", "cow": "11-s-cow.jpg", "crow": "12-s-crow.jpg", "desert": "13-s-desert.jpg", "dog": "14-s-dog.jpg", "dolphin": "15-s-dolphin.jpg", "donkey": "16-s-donkey.jpg", "dove": "17-s-dove.jpg", "drop": "18-s-drop.jpg", "duck": "19-s-duck.jpg", "bear": "2-s-bear.jpg", "elephant": "20-s-elephant.jpg", "fish": "21-s-fish.jpg", "garden": "22-s-garden.jpg", "giraffe": "23-s-giraffe.jpg", "hedgehog": "24-s-hedgehog.jpg", "hen": "25-s-hen.jpg", "hive": "26-s-hive.jpg", "horse": "27-s-horse.jpg", "lamp": "28-s-lamp.jpg", "lion": "29-s-lion.jpg", "bird": "3-s-bird.jpg", "moon": "30-s-moon.jpg", "parrot": "31-s-parrot.jpg", "polar": "32-s-polar.jpg", "rabbit": "33-s-rabbit.jpg", "rain": "34-s-rain.jpg", "river": "35-s-river.jpg", "school": "36-s-school.jpg", "sea": "37-s-sea.jpg", "seasons": "38-s-seasons.jpg", "seed": "39-s-seed.jpg", "book": "4-s-book.jpg", "sheep": "40-s-sheep.jpg", "sun": "41-s-sun.jpg", "turtle": "42-s-turtle.jpg", "whale": "43-s-whale.jpg", "wolf": "44-s-wolf.jpg", "butterfly": "5-s-butterfly.jpg", "camel": "6-s-camel.jpg", "cat": "7-s-cat.jpg", "caterpillar": "8-s-caterpillar.jpg", "clinic": "9-s-clinic.jpg", "tree": "39-s-seed.jpg"};
+    if(AF[m[1]])return '<div class="simg" role="img" aria-label="صورة القصة"><img src="art/'+AF[m[1]]+'" alt="" decoding="async"></div>';
     var sc=SCENE[m[2]]||SCENE.sky,night=m[2]==='night';
     var bg='<rect width="300" height="190" fill="'+sc[0]+'"/>';
     if(m[2]==='sea')bg='<rect width="300" height="190" fill="#bfe6f7"/>';
@@ -323,7 +325,7 @@
     var body=(M[m[1]]||M.book)();
     return '<div class="simg" role="img" aria-label="رسمة القصة"><svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">'+bg+deco+gr+water+body+'</svg></div>';
   };
-  var st=document.createElement('style');st.textContent='.simg{margin:10px 0;border-radius:22px;overflow:hidden;box-shadow:0 4px 0 #d9ccb0,0 8px 16px #0002;border:3px solid #fff;background:#fff}.simg svg{display:block;width:100%;height:auto}';document.head.appendChild(st);
+  var st=document.createElement('style');st.textContent='.simg{margin:10px 0;border-radius:22px;overflow:hidden;box-shadow:0 4px 0 #d9ccb0,0 8px 16px #0002;border:3px solid #fff;background:#fff}.simg svg{display:block;width:100%;height:auto}.simg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e8efe3}';document.head.appendChild(st);
   function wrap(name,get){var o=V[name];if(!o)return;V[name]=function(arg){var h=o.apply(this,arguments);if(arg===undefined||arg===null||arg==='')return h;var s=get(+arg);if(!s)return h;return h.replace('<main>','<main>'+window.__storyArt(s.title,s.text));};}
   wrap('stories',function(i){return C.STORIES[i];});
   wrap('e-stories',function(i){return C.X&&C.X.EN&&C.X.EN.STORIES[i];});
