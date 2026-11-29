@@ -731,7 +731,7 @@ header.top:not(.hero){padding-top:50px!important}
     fam: '<div class="i3 bg"><span class="chart">♥</span></div>'
   };
   function head(title, sub, back) {
-    return `<header class="top">${back ? '<button class="back" data-go="#/home">‹ رجوع</button>' : ''}<small>${sub || ''}</small><h1>${title}</h1>${back ? '' : '<div class="pill">Read Easy</div>'}</header>`;
+    return `<header class="top">${back ? '<button class="back" data-go="#/home">‹ رجوع</button>' : ''}<small>${sub || ''}</small><h1>${title}</h1>${back ? '' : '<div class="pill">اقرأ بسهولة</div>'}</header>`;
   }
   function navHtml(r) {
     const it = [['#/home', '⌂', 'الرئيسية', 'home'], ['#/exercises', '✎', 'تمارين', 'exercises'], ['#/progress', '★', 'إنجازات', 'progress'], ['#/parents', '♥', 'الأهل', 'parents']];
@@ -753,7 +753,7 @@ header.top:not(.hero){padding-top:50px!important}
     const tip = C.TIPS[new Date().getDate() % C.TIPS.length];
     const cont = s.lastRoute && s.lastRoute !== '#/home' ? s.lastRoute : '#/syllables';
     return `<header class="hero"><div class="hero-top"><span class="hico">☰</span><svg class="hico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></div>
-      <div class="hero-txt"><small>أهلًا بك</small><h1>اقرأ معي</h1><div class="pill">Read Easy</div></div>
+      <div class="hero-txt"><small>أهلًا بك</small><h1>اقرأ معي</h1><div class="pill">اقرأ بسهولة</div></div>
       <svg class="heart" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>
       <div class="books"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div class="star">★</div>
       <svg class="plant" viewBox="0 0 60 110" width="60" height="110"><path d="M30 108V40" stroke="#5E8F66" stroke-width="3" fill="none"/><ellipse cx="30" cy="22" rx="11" ry="20" fill="#7FB487"/><ellipse cx="14" cy="55" rx="10" ry="18" fill="#6FA377" transform="rotate(-30 14 55)"/><ellipse cx="46" cy="62" rx="10" ry="18" fill="#8FBF96" transform="rotate(30 46 62)"/></svg></header>
