@@ -361,7 +361,7 @@
     const sl = EN.STORIES.map((x, i) => [x, i]).filter(x => x[0].level <= Math.max(2, s.level || 1));
     const sd = sl[dayIdx() % sl.length], r = EN.RHYMES[dayIdx() % EN.RHYMES.length], act = EN.ACT[dayIdx() % EN.ACT.length];
     const n = Math.min(A.todayCount(), 10);
-    return `<header class="top"><small>${s.name ? 'Hello, ' + esc(s.name) : 'Welcome'}</small><h1>${NAME}</h1><div class="pill">Let us read together</div></header><main>
+    return `<header class="top"><small>${s.name ? 'Hello, ' + esc(s.name) : 'Welcome'}</small><h1>${NAME}</h1><div class="pill">Start the Reading Adventure</div></header><main>
     ${card(`<b>Today's challenge: ${n}/10</b><div class="bar2"><i style="width:${n * 10}%"></i></div><span style="color:#666;font-size:15px">Every right answer earns a star. You have ${s.stars} ⭐</span>`)}
     ${card(`<b>Word of the day</b><div class="wodw"><span class="wode">${w.e}</span><span class="big">${esc(w.w)}</span></div>${sayBtn(w.w)}`, 'wod')}
     ${card(`<b>📖 Story of the day: ${esc(sd[0].title)}</b><br><button class="btn peach" data-go="#/e-stories/${sd[1]}">Read the story</button>`)}
