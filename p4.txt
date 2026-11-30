@@ -10,7 +10,7 @@ function sizeOf(im){var r=im.getBoundingClientRect?im.getBoundingClientRect():{w
 function swap(im){try{if(!im||im.tagName!=='IMG'||im.getAttribute('data-iqx'))return;var a=(im.getAttribute('alt')||'').replace(/\uFE0F/g,'').trim();var u=M[a];if(!u)return;var s=sizeOf(im);if(!s||s>LIM)return;im.setAttribute('data-iqx','1');im.removeAttribute('srcset');im.src=u;im.style.width=s+'px';im.style.height=s+'px';im.style.objectFit='contain';}catch(e){}}
 function scan(root){try{if(!root)return;if(root.nodeType===1){if(root.tagName==='IMG')swap(root);if(root.querySelectorAll)Array.prototype.forEach.call(root.querySelectorAll('img.emj'),swap);}}catch(e){}}
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,TITLE:1,NOSCRIPT:1};
-function gimg(ch,fs){var u=M[G[ch]];if(!u)return null;var im=document.createElement('img');im.className='iqg';im.alt='';im.setAttribute('aria-hidden','true');im.setAttribute('data-iqx','1');im.src=u;var px=Math.max(13,Math.round(fs*1.15));im.style.cssText='width:'+px+'px;height:'+px+'px;vertical-align:-0.17em;display:inline-block;margin:0 1px';return im;}
+function gimg(ch,fs){var u=M[ch]||M[G[ch]];if(!u)return null;var im=document.createElement('img');im.className='iqg';im.alt='';im.setAttribute('aria-hidden','true');im.setAttribute('data-iqx','1');im.src=u;var px=Math.max(13,Math.round(fs*1.15));im.style.cssText='width:'+px+'px;height:'+px+'px;vertical-align:-0.17em;display:inline-block;margin:0 1px';return im;}
 function glyphs(root){try{
   if(!root||!document.createTreeWalker)return;
   if(root.nodeType===1&&root.tagName==='IMG')return;
