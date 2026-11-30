@@ -34,7 +34,7 @@ function digits(root){try{
  if(!root||!document.createTreeWalker)return;
  var D2='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),arr=[],n;
- while((n=w.nextNode())){var v=n.nodeValue;if(v&&/^[0-9]{1,4}$/.test(v.trim()))arr.push(n);}
+ while((n=w.nextNode())){var v=n.nodeValue;if(v&&/[0-9]/.test(v)&&/^[0-9\s+\-=?\u061F\u00D7\u00F7%\u00B7.,\/]+$/.test(v.trim())&&v.trim().length<24)arr.push(n);}
  arr.forEach(function(t){var p=t.parentNode;if(!p||!p.closest)return;if(p.closest('script,style,textarea,input,option,title,[data-keep]'))return;
   t.nodeValue=t.nodeValue.replace(/[0-9]/g,function(c){return D2[+c];});});
 }catch(e){}}
