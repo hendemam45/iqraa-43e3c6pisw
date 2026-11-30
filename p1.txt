@@ -1512,7 +1512,7 @@ header.top:not(.hero){padding-top:50px!important}
     };
   }
   // --- mascot and daily word ---
-  const MASCOT = '<img alt="" src="art/180-i-mascot.png" width="72" height="72" style="border-radius:20px;box-shadow:0 6px 12px #0003">';
+  const MASCOT = '<img alt="" src="art/180-i-mascot.png" width="72" height="72" style="object-fit:contain">';
   function mascotMsg(s) {
     const t = todayCount(), n = s.log.filter(e => e.ok).length;
     if (!n) return 'أنا كُتيّب! هيا نبدأ أول تمرين معًا.';
