@@ -105,7 +105,7 @@
       <button class="tile t-gr" data-go="#/activities">${icon('gr', '🧸')}أنشطة بلا شاشة<small>${AR(X.ACT.length)} نشاطًا</small></button>
       <button class="tile t-bg" data-go="#/guide">${icon('bg', '📘')}دليل الأهل<small>إرشادات وأسئلة</small></button>
       <button class="tile t-gr" data-go="#/certificate">${icon('gr', '⭐')}شهادة الإنجاز<small>للطباعة</small></button>`;
-    return (h.replace(/(<\/div>)(\s*<div class="note">💡)/, tiles + '$1$2')).replace('</main>', '<p style="text-align:center;font-size:13px;color:#6E7F72;line-height:1.9;padding:6px 0 0">إعداد ومراجعة د. هند أحمد • طبيبة تخاطب</p></main>');
+    return h.replace(/(<\/div>)(\s*<div class="note">💡)/, tiles + '$1$2');
 
   };
   const BGS = [['أبيض', '#ffffff'], ['كريمي', '#FFF6DF'], ['أصفر فاتح', '#FFF9B8'], ['أزرق فاتح', '#DDF0FF'], ['وردي فاتح', '#FFE6EF'], ['أخضر فاتح', '#E3F6E3']];
