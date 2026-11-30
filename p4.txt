@@ -28,7 +28,17 @@ function glyphs(root){try{
   });
 }catch(e){}}
 var busy=false;
-function all(root){scan(root);glyphs(root);}
+
+function digits(root){try{
+ if(document.documentElement.lang==='en')return;
+ if(!root||!document.createTreeWalker)return;
+ var D2='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),arr=[],n;
+ while((n=w.nextNode())){var v=n.nodeValue;if(v&&/^[0-9]{1,4}$/.test(v.trim()))arr.push(n);}
+ arr.forEach(function(t){var p=t.parentNode;if(!p||!p.closest)return;if(p.closest('script,style,textarea,input,option,title,[data-keep]'))return;
+  t.nodeValue=t.nodeValue.replace(/[0-9]/g,function(c){return D2[+c];});});
+}catch(e){}}
+function all(root){scan(root);glyphs(root);digits(root);}
 try{
 var mo=new MutationObserver(function(ms){if(busy)return;busy=true;try{ms.forEach(function(m){if(m.type==='characterData'){if(m.target&&m.target.parentNode)glyphs(m.target.parentNode);}else if(m.addedNodes)Array.prototype.forEach.call(m.addedNodes,function(nd){if(nd.nodeType===1){all(nd);}else if(nd.nodeType===3&&nd.parentNode){glyphs(nd.parentNode);}});});}finally{busy=false;}});
 mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
