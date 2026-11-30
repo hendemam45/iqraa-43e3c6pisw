@@ -762,7 +762,7 @@ header.top:not(.hero){padding-top:50px!important}
     <div class="card start" data-go="#/reader" role="button"><i class="tw" style="font-style:normal"><img alt="" src="art/1-i-cam.jpg"></i><div><b>صوّر صفحة واقرأها</b><span>حوّلها لنص ملوّن مقسّم لمقاطع</span><br><span class="btn go">ابدأ الآن <i>←</i></span></div></div>
     ${(() => { const w = wordOfDay(); return `<div class="card flat wod"><b>كلمة اليوم</b><div class="wodw"><span class="wode">${w[1]}</span><span class="big">${esc(w[0])}</span></div><button class="btn" id="wodSay" data-say="${esc(L.stripTashkeel(w[0]))}">🔊 اسمع</button>${s.wod === new Date().toDateString() ? '<span class="done">✔ تعلّمتها اليوم</span>' : '<button class="btn peach" data-wod="1">تعلّمتها ✔</button>'}</div>`; })()}
     ${s.placed ? '' : `<div class="card flat" style="background:#FFF1DC"><b>ابدأ بتحديد مستوى القراءة</b><span style="color:#666;font-size:15px">١٢ سؤالًا قصيرًا (٣ دقائق) لتحديد مستواك من ١ إلى ٤</span><br><button class="btn peach" data-go="#/placement">ابدأ التقييم</button></div>`}
-    <div class="card flat"><b>${C.LEVELS[s.level]}</b><div class="bar2"><i style="width:${s.level * 25}%"></i></div><b style="margin-top:10px">خطة اليوم (${done}/5)</b>
+    <div class="card flat"><b>${['','🐢','🚲','🚗','🚀'][s.level]} ${C.LEVELS[s.level]}</b><div class="bar2"><i style="width:${s.level * 25}%"></i></div><b style="margin-top:10px">خطة اليوم (${done}/5)</b>
       <div class="bar2"><i style="width:${Math.round(done * 100 / 5)}%"></i></div>
       ${plan.map(p => { const n = Math.min(todayCount(p[0]), p[2]); return `<label class="row" data-go="${p[3]}"><span>${n >= p[2] ? '✅' : '⬜'}</span><span>${p[1]}</span><span style="margin-right:auto;color:#888">${n}/${p[2]}</span></label>`; }).join('')}
       <a class="btn peach" href="${cont}">تابع من حيث توقفت</a></div>
@@ -1255,7 +1255,7 @@ header.top:not(.hero){padding-top:50px!important}
       const r = L.screening(SC.a, C.SCREEN_Q);
       load().screen = { t: Date.now(), score: r.score, band: r.band, focus: r.focus }; save();
       el.innerHTML = `<h2>النتيجة: ${r.score} من ${r.max}</h2><p>${esc(C.BANDS[r.band])}</p>
-      <h2>خطة مقترحة</h2>${r.focus.length ? '<ul style="padding-right:20px">' + r.focus.map(f => `<li>${esc(C.PLAN[f])}</li>`).join('') + '</ul>' : '<p>لا توجد نقاط ضعف ظاهرة. تابع القراءة الملونة وألعاب الانتباه.</p>'}
+      <h2>خطة مقترحة</h2>${r.focus.length ? '<ul style="padding-right:20px">' + r.focus.map(f => `<li>${esc(C.PLAN[f])}</li>`).join('') + '</ul>' : '<p>⭐ لا توجد نقاط ضعف ظاهرة. تابع القراءة الملونة وألعاب الانتباه.</p>'}
       <div class="note">هذا الفحص للتوعية فقط ولا يُغني عن تقييم الطبيب أو الأخصائي.</div>
       <button class="btn light" id="scAgain">إعادة الفحص</button>`;
       document.getElementById('scAgain').onclick = () => { SC = null; renderSC(); };
@@ -1405,7 +1405,7 @@ header.top:not(.hero){padding-top:50px!important}
     <div class="card flat"><div class="stats"><div><b>${s.level}/٤</b><small>المستوى</small></div><div><b>${w.total}</b><small>محاولة هذا الأسبوع</small></div><div><b>${minutesSpent(s.log, Date.now() - 7 * 864e5)}</b><small>دقيقة تقريبًا</small></div><div><b>${L.streak(s.log)}</b><small>أيام متتالية</small></div></div></div>
     <div class="card flat"><b>آخر ٧ أيام</b><div class="bars">${days.map(n => `<i style="height:${Math.round(8 + n * 60 / mx)}px" title="${n}"></i>`).join('')}</div></div>
     <div class="card flat"><b>المهارات هذا الأسبوع</b><table class="tbl">${rows.map(r => `<tr><td>${r.name}</td><td>${r.n}</td><td>${r.n ? r.acc + '%' : '-'}</td><td class="st ${r.state === 'يحتاج تدريبًا' ? 'bad' : r.state === 'جيد' ? 'good' : ''}">${r.state}</td></tr>`).join('')}</table></div>
-    <div class="card flat"><b>الحروف المتقنة (${letters.length})</b><p>${letters.length ? letters.join(' ') : 'لا يوجد بعد. الحرف يُعدّ متقنًا بعد ٣ إجابات صحيحة بدقة ٨٠٪.'}</p><b>الكلمات المتقنة (${words.length})</b><p>${words.slice(0, 20).map(esc).join('، ') || 'لا يوجد بعد'}</p><b>تحتاج تدريبًا</b><p>${weak.slice(0, 15).map(esc).join('، ') || 'لا يوجد'}</p></div>
+    <div class="card flat"><b>الحروف المتقنة (${letters.length})</b><p>${letters.length ? letters.join(' ') : '🔭 لا يوجد بعد. الحرف يُعدّ متقنًا بعد ٣ إجابات صحيحة بدقة ٨٠٪.'}</p><b>الكلمات المتقنة (${words.length})</b><p>${words.slice(0, 20).map(esc).join('، ') || 'لا يوجد بعد'}</p><b>تحتاج تدريبًا</b><p>${weak.slice(0, 15).map(esc).join('، ') || 'لا يوجد'}</p></div>
     <div class="card flat"><b>عرض الأخصائي</b><p style="font-size:15px;color:#555">المستوى الحالي ${C.LEVELS[s.level]}. أعلى مستوى وصل إليه الطفل: ${s.levelMax || 1}. تقييم المستوى: ${s.placed ? 'تم (المستوى ' + s.placed.level + ')' : 'لم يتم'}. الفحص المبدئي: ${s.screen ? 'تم' : 'لم يتم'}. تمارين النطق المسجلة: ${s.voiceN}. هذه أرقام تدريب فقط وليست تشخيصًا.</p></div>
     <div class="card flat noprint"><button class="btn" id="dcopy">نسخ التقرير</button><button class="btn peach" id="dshare">مشاركة</button><button class="btn light" onclick="window.print()">طباعة / حفظ PDF</button><div class="note" id="dmsg" hidden></div></div>
     <pre class="letter print-only" id="dprint">${esc(dashText())}</pre></main>`;
@@ -1711,7 +1711,7 @@ header.top:not(.hero){padding-top:50px!important}
     const d = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
     return A.head('شهادة الإنجاز', 'تستحق أن تُعلَّق على الحائط', true) + `<main>
     <div class="card flat noprint"><b>اسم الطفل</b><input type="text" id="cname2" value="${esc(s.name || '')}" placeholder="اكتب الاسم" data-xin="name2"><button class="btn peach" data-x="pcert">🖨️ طباعة الشهادة</button></div>
-    <div class="cert pm-target on"><div class="cert-in"><div class="cert-star">★</div><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى ${isGirl() ? 'البطلة القارئة' : 'البطل القارئ'}</p><div class="cert-name" id="certName">${esc(nm)}</div>
+    <div class="cert pm-target on"><div class="cert-in"><div class="cert-star">🏆</div><h2>شهادة تقدير</h2><p>تُمنح هذه الشهادة إلى ${isGirl() ? 'البطلة القارئة' : 'البطل القارئ'}</p><div class="cert-name" id="certName">${esc(nm)}</div>
     <p>تقديرًا ${isGirl() ? 'لاجتهادها' : 'لاجتهاده'} في تعلّم القراءة مع تطبيق «اقرأ معي»</p><div class="cert-stats"><span>★ <b>${AR(s.stars)}</b> نجمة</span><span>🏆 <b>${AR(L.badges(s).filter(b => b.earned).length)}</b> إنجاز</span><span>📅 <b>${AR(L.streak(s.log))}</b> أيام متتالية</span><span>🎯 ${C.LEVELS[s.level].split(':')[0]}</span></div><p class="cert-d">${d}</p><p class="cert-sign">توقيع ولي الأمر: ______________</p></div></div></main>`;
   };
 
