@@ -68,6 +68,32 @@
   };
   window.__clipPlan=plan;
 })();
+</script><script>/* Dialect clips: Egyptian and Gulf recordings keyed by the Fusha clip id; falls back to the Fusha clip. */
+(function(){
+  var IDX={"126-ar-word-068_eg": [0, 10605], "127-ar-word-069_eg": [10605, 10461], "127-ar-word-069_gu": [21066, 9165], "133-ar-word-075_eg": [30231, 9741], "133-ar-word-075_gu": [39972, 9885], "136-ar-word-078_eg": [49857, 7581], "137-ar-word-079_eg": [57438, 10893], "137-ar-word-079_gu": [68331, 8733], "145-ar-word-087_eg": [77064, 9021], "147-ar-word-089_eg": [86085, 9453], "148-ar-word-090_eg": [95538, 10461], "148-ar-word-090_gu": [105999, 10605], "149-ar-word-091_eg": [116604, 9165], "150-ar-word-092_eg": [125769, 10461], "156-ar-word-098_eg": [136230, 8445], "156-ar-word-098_gu": [144675, 11613], "158-ar-word-100_eg": [156288, 11325], "16-ar-word-007_eg": [167613, 9021], "160-ar-word-102_eg": [176634, 9885], "160-ar-word-102_gu": [186519, 9885], "161-ar-word-103_eg": [196404, 9021], "161-ar-word-103_gu": [205425, 9165], "165-ar-word-107_eg": [214590, 8733], "167-ar-word-109_eg": [223323, 8301], "167-ar-word-109_gu": [231624, 8733], "168-ar-word-110_eg": [240357, 9165], "170-ar-word-112_eg": [249522, 10605], "170-ar-word-112_gu": [260127, 9021], "173-ar-word-115_eg": [269148, 11181], "177-ar-word-119_eg": [280329, 9165], "179-ar-word-121_eg": [289494, 9165], "179-ar-word-121_gu": [298659, 10173], "180-ar-word-122_eg": [308832, 9021], "193-ar-word-135_eg": [317853, 8733], "193-ar-word-135_gu": [326586, 10461], "226-ar-word-168_eg": [337047, 10173], "226-ar-word-168_gu": [347220, 9453], "227-ar-word-169_eg": [356673, 9021], "232-ar-word-174_eg": [365694, 9165], "237-ar-word-179_eg": [374859, 11181], "238-ar-word-180_eg": [386040, 10893], "239-ar-word-181_eg": [396933, 10173], "242-ar-word-184_eg": [407106, 8301], "242-ar-word-184_gu": [415407, 9885], "245-ar-word-187_eg": [425292, 9453], "250-ar-word-192_eg": [434745, 10173], "255-ar-word-197_eg": [444918, 7581], "256-ar-sentence-076_eg": [452499, 18813], "256-ar-sentence-076_gu": [471312, 21405], "257-ar-sentence-077_eg": [492717, 21405], "257-ar-sentence-077_gu": [514122, 20253], "258-ar-sentence-078_eg": [534375, 22701], "258-ar-sentence-078_gu": [557076, 23853], "259-ar-sentence-079_eg": [580929, 23853], "259-ar-sentence-079_gu": [604782, 24573], "260-ar-sentence-080_eg": [629355, 16653], "260-ar-sentence-080_gu": [646008, 19245], "261-ar-sentence-081_eg": [665253, 25725], "261-ar-sentence-081_gu": [690978, 20253], "262-ar-sentence-082_eg": [711231, 24573], "262-ar-sentence-082_gu": [735804, 23565], "263-ar-sentence-083_eg": [759369, 19965], "263-ar-sentence-083_gu": [779334, 19101], "264-ar-sentence-084_eg": [798435, 20973], "264-ar-sentence-084_gu": [819408, 20541], "265-ar-sentence-085_eg": [839949, 19965], "265-ar-sentence-085_gu": [859914, 20685], "266-ar-sentence-086_eg": [880599, 19245], "266-ar-sentence-086_gu": [899844, 20973], "267-ar-sentence-087_eg": [920817, 15213], "267-ar-sentence-087_gu": [936030, 15933], "268-ar-sentence-088_eg": [951963, 19245], "268-ar-sentence-088_gu": [971208, 21261], "269-ar-sentence-089_eg": [992469, 20685], "269-ar-sentence-089_gu": [1013154, 19101], "32-ar-word-023_eg": [1032255, 8301], "37-ar-word-028_eg": [1040556, 10461], "477-ar-word-094_eg": [1051017, 9165], "848-ar__misc-001_eg": [1060182, 20973], "848-ar__misc-001_gu": [1081155, 18525], "849-ar__misc-002_eg": [1099680, 10893], "849-ar__misc-002_gu": [1110573, 10173]},BIN='245-iq_dclips.bin',buf=null,urls={},orig=window.__clip,cur=null,tk=0;
+  function load(){if(buf)return Promise.resolve(buf);return fetch(BIN).then(function(r){return r.arrayBuffer()}).then(function(b){buf=b;return b;});}
+  load().catch(function(){});
+  function url(k){if(urls[k])return urls[k];var e=IDX[k];urls[k]=URL.createObjectURL(new Blob([buf.slice(e[0],e[0]+e[1])],{type:'audio/mpeg'}));return urls[k];}
+  var os=window.__clipStop;window.__clipStop=function(){if(cur){try{cur.pause();}catch(e){}cur=null;}if(os)os();};
+  window.__clip=function(text,onend,l,fallback){
+    if(cur){try{cur.pause();}catch(e){}cur=null;}
+    if(l==='ar'&&orig&&window.__clipPlan){
+      var d='eg';try{d=window.__app.load().vAr||'eg';}catch(e){}
+      if(d!=='fusha'){
+        var ids=window.__clipPlan(text,'ar'),k=ids&&ids.length===1?ids[0]+(d==='gulf'?'_gu':'_eg'):null;
+        if(k&&IDX[k]&&buf){
+          try{os();}catch(e){}
+          var a=new Audio(url(k));cur=a;
+          a.onended=function(){cur=null;if(onend)onend();};
+          a.onerror=function(){orig(text,onend,l,fallback);};
+          var p=a.play();if(p&&p.catch)p.catch(function(){orig(text,onend,l,fallback);});
+          return true;
+        }
+      }
+    }
+    return orig(text,onend,l,fallback);
+  };
+})();
 </script><script>(function(){
   var A=window.__app; 
   function en(){try{return A.load().lang==='en'||/#\/e-/.test(location.hash)}catch(e){return /#\/e-/.test(location.hash)}}
