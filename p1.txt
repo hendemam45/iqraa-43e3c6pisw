@@ -1663,7 +1663,7 @@ header.top:not(.hero){padding-top:50px!important}
   V.rhymes = function (arg) {
     const s = S(); s.xrh = s.xrh || {};
     const r = X.RHYMES.find(x => x.id === arg);
-    if (!r) return A.head('أناشيد وقوافٍ', AR(X.RHYMES.length) + ' أناشيد قصيرة', true) + `<main><div class="note">اسمع الأنشودة ثم اقرأها وانتبه إلى الكلمات التي تنتهي بصوت واحد.</div>${X.RHYMES.map(x => `<div class="card flat" data-go="#/rhymes/${x.id}" role="button"><b>🎵 ${esc(strip(x.t))}</b><span style="color:#666;font-size:15px">${s.xrh[x.id] ? '✅ حفظتها' : 'أنشودة من أربعة أبيات'}</span></div>`).join('')}</main>`;
+    if (!r) return A.head('أناشيد وقوافٍ', AR(X.RHYMES.length) + ' أناشيد قصيرة', true) + `<main><div class="note">اسمع الأنشودة ثم اقرأها وانتبه إلى الكلمات التي تنتهي بصوت واحد.</div>${X.RHYMES.map(x => `<div class="card flat" data-go="#/rhymes/${x.id}" role="button"><b>${({sun:'☀',rain:'🌧',rabbit:'🐰',bee:'🐝',letters:'✏',school:'🏫',book:'📖',clean:'🧼',sea:'🌊'})[x.id]||'🎵'} ${esc(strip(x.t))}</b><span style="color:#666;font-size:15px">${s.xrh[x.id] ? '✅ حفظتها' : 'أنشودة من أربعة أبيات'}</span></div>`).join('')}</main>`;
     const col = s.rhColor !== false;
     return A.head(strip(r.t), 'أنشودة قصيرة', true) + `<main><div class="card flat reader" style="text-align:center;font-size:30px;line-height:2.4">${rhymeHtml(r, col)}</div>
       <div class="card flat"><button class="btn peach" data-x="rsay:${r.id}">🔊 اسمع الأنشودة</button><button class="btn light" data-x="rcol">${col ? 'إلغاء التلوين' : 'تلوين المقاطع'}</button>
@@ -1702,7 +1702,7 @@ header.top:not(.hero){padding-top:50px!important}
     return NOGEN(A.head('دليل الأهل', 'ما تحتاج إلى معرفته وفعله', true) + `<main>
     <div class="note">هذا الدليل للتوعية والإرشاد العام، ولا يغني عن تقييم الطبيب.</div>
     ${X.GUIDE.map((g, i) => `<details class="card flat" ${i === 0 ? 'open' : ''}><summary style="font-weight:700;color:#45704B;font-size:19px;cursor:pointer">${AR(i + 1)}. ${g[0]}</summary><ul style="padding-right:22px;line-height:2;margin-top:8px">${g[1].map(t => `<li>${t}</li>`).join('')}</ul></details>`).join('')}
-    <button class="btn light" onclick="document.body.classList.add('pg');window.print()">🖨️ طباعة الدليل</button></main>`);
+    <button class="btn light" onclick="document.body.classList.add('pg');window.print()">🖨️ طباعة الدليل</button><div style="height:70px"></div></main>`);
   };
 
   // ---------- certificate ----------
