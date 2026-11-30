@@ -38,7 +38,29 @@ function digits(root){try{
  arr.forEach(function(t){var p=t.parentNode;if(!p||!p.closest)return;if(p.closest('script,style,textarea,input,option,title,[data-keep]'))return;
   t.nodeValue=t.nodeValue.replace(/[0-9]/g,function(c){return D2[+c];});});
 }catch(e){}}
-function all(root){scan(root);glyphs(root);digits(root);}
+
+function emoglyphs(root){try{
+ if(!root||!document.createTreeWalker)return;
+ if(root.nodeType===1&&root.tagName==='IMG')return;
+ var K=Object.keys(M).sort(function(a,b){return b.length-a.length;});
+ var R2=new RegExp('('+K.map(function(k){return k.replace(/[.*+?^${}()|[\]\\\/-]/g,'\\$&');}).join('|')+')','g');
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),arr=[],n;
+ while((n=w.nextNode())){if(n.nodeValue&&n.nodeValue.search(R2)>-1)arr.push(n);}
+ arr.forEach(function(t){
+  var p=t.parentNode;if(!p||SKIP[p.nodeName])return;
+  if(p.closest&&p.closest('script,style,textarea,option,title,svg'))return;
+  var fs=16;try{fs=parseFloat(getComputedStyle(p).fontSize)||16;}catch(e){}
+  if(fs>26)return;
+  var v=t.nodeValue,frag=document.createDocumentFragment(),last=0,m,any=false;R2.lastIndex=0;
+  while((m=R2.exec(v))){var u=M[m[1]];if(!u)continue;any=true;if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));
+   var im=document.createElement('img');im.className='iqg';im.alt='';im.setAttribute('aria-hidden','true');im.setAttribute('data-iqx','1');im.src=u;
+   var px=Math.max(13,Math.round(fs*1.1));im.style.cssText='width:'+px+'px;height:'+px+'px;vertical-align:-0.15em;display:inline-block;margin:0 1px';frag.appendChild(im);last=m.index+m[1].length;}
+  if(!any)return;
+  if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));
+  try{p.replaceChild(frag,t);}catch(e){}
+ });
+}catch(e){}}
+function all(root){scan(root);glyphs(root);emoglyphs(root);digits(root);}
 try{
 var mo=new MutationObserver(function(ms){if(busy)return;busy=true;try{ms.forEach(function(m){if(m.type==='characterData'){if(m.target&&m.target.parentNode)glyphs(m.target.parentNode);}else if(m.addedNodes)Array.prototype.forEach.call(m.addedNodes,function(nd){if(nd.nodeType===1){all(nd);}else if(nd.nodeType===3&&nd.parentNode){glyphs(nd.parentNode);}});});}finally{busy=false;}});
 mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
