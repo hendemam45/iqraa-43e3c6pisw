@@ -31,9 +31,10 @@ var busy=false;
 function all(root){scan(root);glyphs(root);}
 try{
 var mo=new MutationObserver(function(ms){if(busy)return;busy=true;try{ms.forEach(function(m){if(m.type==='characterData'){if(m.target&&m.target.parentNode)glyphs(m.target.parentNode);}else if(m.addedNodes)Array.prototype.forEach.call(m.addedNodes,function(nd){if(nd.nodeType===1){all(nd);}else if(nd.nodeType===3&&nd.parentNode){glyphs(nd.parentNode);}});});}finally{busy=false;}});
-mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 all(document.body);
-[60,250,700,1600,3000].forEach(function(t){setTimeout(function(){all(document.body);},t);});
+[60,250,700,1600,3000,5000].forEach(function(t){setTimeout(function(){all(document.body);},t);});
+setInterval(function(){try{all(document.body);}catch(e){}},1200);
 }catch(e){}
 })();
 </script>
