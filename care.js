@@ -112,7 +112,7 @@ var U6=["وقت لعب هادئ مع ماما أو بابا.", "ماما تتك�
 var LVW=["ماما", "بابا", "مي", "كلب", "بسة", "أكل", "نام", "تعال", "هات", "خلصت"];
 function playClip(u){var a=new Audio(u);a.__crKeep=0;a.play().catch(function(){})}
 function u6HTML(c){var d=c.d==='gu'?'gu':c.d==='eg'?'eg':'ar';var h='<div class="cr-c"><h3>جلسة الوالدين (دون ٦ سنوات)</h3><p class="cr-note">الوالد يقود الجلسة، والطفل يلعب ويسمع.</p>';U6.forEach(function(t,i){h+='<div class="cr-row" style="justify-content:space-between"><span>'+ar(i+1)+'. '+t+'</span><button class="cr-b s" data-u6="u6/'+UM['s'+(i+1)+'_'+d]+'-u6s'+(i+1)+'_'+d+'.mp3">استمع</button></div>'});return h+'</div>'}
-function lvHTML(){var h='<div class="cr-c"><h3>كلمات بالشامية</h3><p class="cr-note">اضغط لتسمع الكلمة، ثم شجّع طفلك على تكرارها.</p><div class="cr-row">';LVW.forEach(function(w,i){h+='<button class="cr-chip" style="min-width:90px;font-size:20px" data-lv="lv/lv_'+('0'+(i+1)).slice(-2)+'.mp3">'+w+'</button>'});return h+'</div></div>'}
+function lvHTML(){var h='<div class="cr-c"><h3>كلمات بالشامية</h3><p class="cr-note">اضغط لتسمع الكلمة، ثم شجّع طفلك على تكرارها.</p><div class="cr-row">';LVW.forEach(function(w,i){h+='<button class="cr-chip" style="min-width:90px;font-size:20px" data-lv="lv/'+((APP==='buthoor'?28:18)+i+1)+'-lv_'+('0'+(i+1)).slice(-2)+'.mp3">'+w+'</button>'});return h+'</div></div>'}
 var APPS=[['iqraa-43e3c6pisw','اقرأ معي'],['tawasol-7ng2bykon13','تواصل طفلي'],['buthoor-zfi2j0arvsn','بذور الكلام'],['qamoos-k5fle03xe7t','قاموس طفلي'],['taleeq-kmwkw6pxh6n','طليق']];
 function hubHTML(){var c=child(),h='<div class="cr-c"><h3>تطبيقاتنا</h3><p class="cr-note">ملف الطفل وتقدمه مشتركان بين كل التطبيقات على هذا الجهاز.'+(c?' الطفل الحالي: '+esc(c.name):'')+'</p>';
 APPS.forEach(function(a){var cur=P.indexOf(a[0].split('-')[0])>-1;h+='<a class="cr-b'+(cur?' s':'')+'" style="display:block;text-align:center;text-decoration:none" href="../'+a[0]+'/">'+a[1]+(cur?' (الحالي)':'')+'</a>'});return h+'</div>'}
@@ -330,6 +330,7 @@ var n=document.createElement('div');n.style.cssText='position:fixed;top:66px;lef
 n.innerHTML='<span>خطة اليوم لـ'+esc(c.name)+' جاهزة في ركن الأسرة (٥ إلى ١٠ دقائق).</span> <button class="cr-b s" style="min-height:44px">لاحقًا</button>';n.querySelector('button').onclick=function(){n.remove()};document.body.appendChild(n);setTimeout(function(){n.remove()},9000)}
 
 function init(){fab();setTimeout(remind,2500)}
+;(function(){try{if(!('serviceWorker' in navigator))return;if(APP==='qamoos'||APP==='taleeq'||APP==='tawasol'){navigator.serviceWorker.register('cr-sw.js').catch(function(){})}}catch(e){}})();
 window.__care={open:open,S:function(){return S}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
