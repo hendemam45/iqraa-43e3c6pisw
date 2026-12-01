@@ -106,6 +106,13 @@ function recDel(id,cb){idb(function(db){if(!db)return cb&&cb();var t=db.transact
 function recClear(cb){idb(function(db){if(!db)return cb&&cb();var t=db.transaction('rec','readwrite');t.objectStore('rec').clear();t.oncomplete=function(){cb&&cb()}})}
 
 
+
+var UM={"s1_eg": 1, "s1_ar": 2, "s1_gu": 3, "s2_ar": 4, "s2_eg": 5, "s2_gu": 6, "s3_ar": 7, "s3_eg": 8, "s3_gu": 9, "s4_ar": 10, "s4_eg": 11, "s4_gu": 12, "s5_ar": 13, "s5_eg": 14, "s5_gu": 15, "s6_ar": 16, "s6_eg": 17, "s6_gu": 18};
+var U6=["وقت لعب هادئ مع ماما أو بابا.", "ماما تتكلم ببطء، وأنا أسمع.", "ننتظر قليلًا ثم نتكلم.", "نقرأ قصة قصيرة معًا.", "نحكي عن يومنا بهدوء.", "أحسنت! نلعب لعبة أخيرة."];
+var LVW=["ماما", "بابا", "مي", "كلب", "بسة", "أكل", "نام", "تعال", "هات", "خلصت"];
+function playClip(u){var a=new Audio(u);a.__crKeep=0;a.play().catch(function(){})}
+function u6HTML(c){var d=c.d==='gu'?'gu':c.d==='eg'?'eg':'ar';var h='<div class="cr-c"><h3>جلسة الوالدين (دون ٦ سنوات)</h3><p class="cr-note">الوالد يقود الجلسة، والطفل يلعب ويسمع.</p>';U6.forEach(function(t,i){h+='<div class="cr-row" style="justify-content:space-between"><span>'+ar(i+1)+'. '+t+'</span><button class="cr-b s" data-u6="u6/'+UM['s'+(i+1)+'_'+d]+'-u6s'+(i+1)+'_'+d+'.mp3">استمع</button></div>'});return h+'</div>'}
+function lvHTML(){var h='<div class="cr-c"><h3>كلمات بالشامية</h3><p class="cr-note">اضغط لتسمع الكلمة، ثم شجّع طفلك على تكرارها.</p><div class="cr-row">';LVW.forEach(function(w,i){h+='<button class="cr-chip" style="min-width:90px;font-size:20px" data-lv="lv/lv_'+('0'+(i+1)).slice(-2)+'.mp3">'+w+'</button>'});return h+'</div></div>'}
 var APPS=[['iqraa-43e3c6pisw','اقرأ معي'],['tawasol-7ng2bykon13','تواصل طفلي'],['buthoor-zfi2j0arvsn','بذور الكلام'],['qamoos-k5fle03xe7t','قاموس طفلي'],['taleeq-kmwkw6pxh6n','طليق']];
 function hubHTML(){var c=child(),h='<div class="cr-c"><h3>تطبيقاتنا</h3><p class="cr-note">ملف الطفل وتقدمه مشتركان بين كل التطبيقات على هذا الجهاز.'+(c?' الطفل الحالي: '+esc(c.name):'')+'</p>';
 APPS.forEach(function(a){var cur=P.indexOf(a[0].split('-')[0])>-1;h+='<a class="cr-b'+(cur?' s':'')+'" style="display:block;text-align:center;text-decoration:none" href="../'+a[0]+'/">'+a[1]+(cur?' (الحالي)':'')+'</a>'});return h+'</div>'}
@@ -131,6 +138,7 @@ var ov=null,tab='plan',gateOK=false,mr=null,chunks=[];
 var TABS=[['plan','الخطة اليومية'],['kids','الأطفال'],['prog','التقدم'],['rec','التسجيلات']];
 if(APP==='taleeq')TABS.splice(2,0,['stut','تتبع التلعثم']);
 if(APP==='buthoor'||APP==='tawasol')TABS.splice(2,0,['art','مخارج الحروف']);
+if(APP==='tawasol'||APP==='buthoor')TABS.push(['lv','كلمات شامية']);
 TABS.push(['fam','جلسة العائلة'],['sea','كلمات موسمية'],['cert','شهادة الأسبوع'],['hub','تطبيقاتنا'],['rep','تقرير للطبيب'],['set','الإعدادات'],['priv','الخصوصية']);
 
 function fab(){
@@ -167,6 +175,7 @@ function body(){
 var c=child();
 if(tab==='kids')return kidsHTML();
 if(tab==='hub')return hubHTML();
+if(tab==='lv')return lvHTML();
 if(tab==='sea')return seaHTML();
 if(tab==='set')return setHTML();
 if(tab==='priv')return privHTML();
@@ -196,7 +205,8 @@ var pl=planFor(c.m),tot=0,d=today(),done=S.log.filter(function(l){return l.k===c
 var h='<div class="cr-c"><h3>خطة اليوم لـ'+esc(c.name)+' ('+ageTxt(c.m)+')</h3><p class="cr-note">مشاهدة وتفاعل مشترك مع الوالد، دون فرض ودون مؤقتات. اللهجة: '+esc(c.dn)+'. الهدف: '+esc(c.goal)+'.</p>';
 pl.forEach(function(s,i){var m=s[1];tot+=m;var ok=done.some(function(l){return l.i===i});h+='<label class="cr-chk"><input type="checkbox" data-st="'+i+'" data-m="'+m+'"'+(ok?' checked':'')+'><span>'+s[0]+'</span></label>'});
 h+='<p>المجموع: نحو '+ar(tot)+' دقائق.</p>';
-if(APP==='taleeq'&&c.m<72)h+='<div class="cr-note">للأطفال دون ٦ سنوات: الأولوية للعب الهادئ مع الوالد.</div>';
+if(APP==='taleeq'&&c.m<72)h+=u6HTML(c);
+if(false)h+='<div class="cr-note">للأطفال دون ٦ سنوات: الأولوية للعب الهادئ مع الوالد.</div>';
 h+='<button class="cr-b" id="cr-story">'+(APP==='buthoor'?'أنشودة اليوم':'قصة اليوم')+'</button>';
 h+='<p class="cr-note">إن لم يرغب الطفل اليوم فتوقف، وجرّب غدًا بنشاط أخف. لا عقاب ولا حساب للأخطاء.</p></div>';return h}
 
@@ -262,6 +272,7 @@ function tgl(id,k){if(q(id))q(id).onclick=function(){S[k]=!S[k];save();applySens
 if(q('#cr-bd2'))q('#cr-bd2').onclick=function(){S.bed=!S.bed;if(S.bed){S.sensory=true;S.slow=true}save();applySens();render()};
 tgl('#cr-sn','sensory');tgl('#cr-sl','slow');tgl('#cr-mu','mute');
 if(q('#cr-wipe'))q('#cr-wipe').onclick=function(){if(confirm('سيتم حذف كل البيانات والتسجيلات نهائيًا. متابعة؟')){S={sensory:false,slow:false,mute:false,children:[],cur:0,log:[],track:[],sound:{},flags:{}};save();applySens();recClear(function(){render()})}};
+ov.querySelectorAll('[data-u6],[data-lv]').forEach(function(b){b.onclick=function(){playClip(b.dataset.u6||b.dataset.lv)}});
 if(q('#cr-story'))q('#cr-story').onclick=function(){close();if(APP==='tawasol'&&window.go)window.go('s15');else location.hash=({iqraa:'#/stories',qamoos:'#/story',taleeq:'#/stories',buthoor:'#/rhymes'})[APP]};
 if(q('#cr-rep'))q('#cr-rep').onclick=report;
 ov.querySelectorAll('[data-sea]').forEach(function(b){b.onclick=function(){seaSel=b.dataset.sea;render()}});
