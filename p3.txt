@@ -370,4 +370,10 @@
   mo.observe(document.body,{childList:true,subtree:true,characterData:true});
   run(document.body);
 })();
+</script><script>/* Hide the letter-tracing card until a letter is picked. */
+(function(){
+  function syncT(){var t=document.getElementById('trace');if(!t)return;var card=t.closest('.card');var h=card?card.previousElementSibling:null;var empty=!t.firstChild;
+    if(card)card.style.display=empty?'none':'';if(h&&h.tagName==='H2')h.style.display=empty?'none':'';}
+  new MutationObserver(syncT).observe(document.body,{childList:true,subtree:true});syncT();
+})();
 </script></body></html>
