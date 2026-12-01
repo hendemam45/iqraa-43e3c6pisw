@@ -46,11 +46,11 @@ var css='#cr-fab{position:fixed;top:10px;left:10px;z-index:99990;width:48px;heig
 '.cr-chk{display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:6px 0;border-bottom:1px solid #eef2f0}.cr-chk input{width:26px;height:26px;flex:0 0 auto;margin-top:6px}'+
 '.cr-tog{display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:10px}'+
 'html.cr-sens *{animation:none!important;transition:none!important;scroll-behavior:auto!important}'+
-'html.cr-sens body{filter:saturate(.6) contrast(.95) brightness(1.02)}'+
+'html.cr-bed body{filter:sepia(.35) saturate(.5) brightness(.75)!important}html.cr-sens body{filter:saturate(.6) contrast(.95) brightness(1.02)}'+
 '@media print{body>*:not(#cr-print){display:none!important}#cr-print{display:block!important}}'+
 '#cr-print{display:none;direction:rtl;font-family:inherit;padding:20px;line-height:1.8}#cr-print table{border-collapse:collapse;width:100%}#cr-print td,#cr-print th{border:1px solid #888;padding:4px 8px;text-align:right}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-function applySens(){document.documentElement.classList.toggle('cr-sens',!!S.sensory)}
+function applySens(){document.documentElement.classList.toggle('cr-sens',!!S.sensory);document.documentElement.classList.toggle('cr-bed',!!S.bed)}
 applySens();
 
 /* ---------- audio: slow listen + uniform volume + mute effects ---------- */
@@ -105,12 +105,33 @@ function recPut(o,cb){idb(function(db){if(!db)return cb&&cb();var t=db.transacti
 function recDel(id,cb){idb(function(db){if(!db)return cb&&cb();var t=db.transaction('rec','readwrite');t.objectStore('rec').delete(id);t.oncomplete=function(){cb&&cb()}})}
 function recClear(cb){idb(function(db){if(!db)return cb&&cb();var t=db.transaction('rec','readwrite');t.objectStore('rec').clear();t.oncomplete=function(){cb&&cb()}})}
 
+
+var APPS=[['iqraa-43e3c6pisw','اقرأ معي'],['tawasol-7ng2bykon13','تواصل طفلي'],['buthoor-zfi2j0arvsn','بذور الكلام'],['qamoos-k5fle03xe7t','قاموس طفلي'],['taleeq-kmwkw6pxh6n','طليق']];
+function hubHTML(){var c=child(),h='<div class="cr-c"><h3>تطبيقاتنا</h3><p class="cr-note">ملف الطفل وتقدمه مشتركان بين كل التطبيقات على هذا الجهاز.'+(c?' الطفل الحالي: '+esc(c.name):'')+'</p>';
+APPS.forEach(function(a){var cur=P.indexOf(a[0].split('-')[0])>-1;h+='<a class="cr-b'+(cur?' s':'')+'" style="display:block;text-align:center;text-decoration:none" href="../'+a[0]+'/">'+a[1]+(cur?' (الحالي)':'')+'</a>'});return h+'</div>'}
+var SEA={'رمضان':['هلال','فانوس','تمر','صيام','إفطار','سحور','مسجد','دعاء'],'المدرسة':['كتاب','قلم','حقيبة','مدرسة','معلمة','صديق','فصل','كراسة'],'الطعام':['خبز','لبن','تفاحة','موز','ماء','أرز','بيضة','جبن']};
+var seaSel='رمضان';
+function seaHTML(){var h='<div class="cr-c"><h3>كلمات موسمية</h3><p class="cr-note">اختر مجموعة، وانطق الكلمة بصوتك أمام الطفل ثم اطلب منه إعادتها، أو سجّل صوتك من تبويب "جلسة العائلة".</p><div class="cr-row">';
+Object.keys(SEA).forEach(function(k){h+='<button class="cr-chip'+(k===seaSel?' on':'')+'" data-sea="'+k+'">'+k+'</button>'});
+h+='</div><div class="cr-row" style="margin-top:10px">';SEA[seaSel].forEach(function(w){h+='<div class="cr-c" style="flex:1 1 40%;text-align:center;font-size:26px;margin:4px">'+w+'</div>'});return h+'</div></div>'}
+function famHTML(c){return '<div class="cr-c"><h3>جلسة العائلة</h3><p>يسجّل الأب أو الأخ أو أي فرد من العائلة كلمات بصوته، ثم يسمعها '+esc(c.name)+' ويكرّرها. التسجيلات على هذا الجهاز فقط.</p><input class="cr-in" id="cr-rl" placeholder="الكلمة أو الجملة"><input class="cr-in" id="cr-who" placeholder="من يسجّل؟ (مثال: بابا، أخي أحمد)"><div class="cr-row"><button class="cr-b" id="cr-rs">ابدأ التسجيل</button><button class="cr-b s" id="cr-rp" disabled>إنهاء وحفظ</button><button class="cr-b s" id="cr-pa">تشغيل كل تسجيلات العائلة</button></div><div id="cr-rm" class="cr-note"></div></div><div id="cr-rlist"></div>'}
+function weekStats(c){var now=Date.now(),days={},tot=0;S.log.forEach(function(l){if(l.k!==c.id)return;var t=new Date(l.d.replace(/-/g,'/')).getTime();if(now-t<=7*864e5+864e5){days[l.d]=1;tot+=l.m}});return {d:Object.keys(days).length,m:tot}}
+function certHTML(c){var w=weekStats(c);return '<div class="cr-c"><h3>شهادة الأسبوع</h3><p>هذا الأسبوع: '+ar(w.d)+' أيام ممارسة، '+ar(w.m)+' دقيقة.</p><canvas id="cr-cv" width="800" height="560" style="width:100%;border-radius:12px;background:#fff"></canvas><div class="cr-row"><button class="cr-b" id="cr-sh">مشاركة على واتساب</button><button class="cr-b s" id="cr-dl">حفظ الصورة</button></div><div id="cr-cm" class="cr-note"></div></div>'}
+function drawCert(c){var cv=ov.querySelector('#cr-cv');if(!cv)return null;var g=cv.getContext('2d'),w=weekStats(c);g.fillStyle='#fffaf0';g.fillRect(0,0,800,560);g.strokeStyle='#2f7f79';g.lineWidth=10;g.strokeRect(20,20,760,520);g.textAlign='center';g.direction='rtl';g.fillStyle='#2f7f79';g.font='bold 54px sans-serif';g.fillText('شهادة تشجيع',400,120);
+g.fillStyle='#27403d';g.font='bold 48px sans-serif';g.fillText(c.name,400,220);g.font='34px sans-serif';g.fillText('أكمل '+ar(w.d)+' أيام ممارسة هذا الأسبوع',400,300);g.fillText('بإجمالي '+ar(w.m)+' دقيقة',400,355);
+for(var i=0;i<Math.min(7,Math.max(w.d,0));i++){g.fillStyle='#e9a93a';g.beginPath();var cx=190+i*70,cy=430;for(var k=0;k<10;k++){var r=k%2?12:28,a=Math.PI/5*k-Math.PI/2;g.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}g.closePath();g.fill()}
+g.fillStyle='#5a706c';g.font='24px sans-serif';g.fillText(NAMES[APP]+' - '+new Date().toLocaleDateString('ar-EG'),400,505);return cv}
+function certBind(c){var cv=drawCert(c);if(!cv)return;var q=function(s){return ov.querySelector(s)};
+function blob(cb){cv.toBlob(cb,'image/png')}
+q('#cr-dl').onclick=function(){blob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='certificate.png';a.click()})};
+q('#cr-sh').onclick=function(){blob(function(b){var f=new File([b],'certificate.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'شهادة '+c.name+' هذا الأسبوع'}).catch(function(){})}else{q('#cr-cm').innerHTML='المشاركة المباشرة غير متاحة هنا. احفظ الصورة ثم أرسلها على واتساب.'}})}}
+var bedT=null;
 /* ---------- UI ---------- */
 var ov=null,tab='plan',gateOK=false,mr=null,chunks=[];
 var TABS=[['plan','الخطة اليومية'],['kids','الأطفال'],['prog','التقدم'],['rec','التسجيلات']];
 if(APP==='taleeq')TABS.splice(2,0,['stut','تتبع التلعثم']);
 if(APP==='buthoor'||APP==='tawasol')TABS.splice(2,0,['art','مخارج الحروف']);
-TABS.push(['rep','تقرير للطبيب'],['set','الإعدادات'],['priv','الخصوصية']);
+TABS.push(['fam','جلسة العائلة'],['sea','كلمات موسمية'],['cert','شهادة الأسبوع'],['hub','تطبيقاتنا'],['rep','تقرير للطبيب'],['set','الإعدادات'],['priv','الخصوصية']);
 
 function fab(){
 if(document.getElementById('cr-fab'))return;
@@ -145,6 +166,8 @@ function noKid(){return '<div class="cr-c"><p>أضف طفلًا أولًا من 
 function body(){
 var c=child();
 if(tab==='kids')return kidsHTML();
+if(tab==='hub')return hubHTML();
+if(tab==='sea')return seaHTML();
 if(tab==='set')return setHTML();
 if(tab==='priv')return privHTML();
 if(!c)return noKid();
@@ -152,6 +175,8 @@ if(tab==='plan')return planHTML(c);
 if(tab==='prog')return progHTML(c);
 if(tab==='stut')return stutHTML(c);
 if(tab==='art')return artHTML(c);
+if(tab==='fam')return famHTML(c);
+if(tab==='cert')return certHTML(c);
 if(tab==='rec')return '<div class="cr-c"><h3>تسجيلات '+esc(c.name)+'</h3><p>سجّل كلمة بصوتك أنت (أو صوت الأخصائي) بلهجة البيت، واحفظها، أو سجّل صوت الطفل لمقارنة التقدم عبر الوقت. التسجيلات على هذا الجهاز فقط.</p><input class="cr-in" id="cr-rl" placeholder="اسم التسجيل أو الكلمة"><div class="cr-row"><select class="cr-in" id="cr-rk" style="width:auto"><option value="m">صوت الوالد/الأخصائي</option><option value="c">صوت الطفل</option></select><button class="cr-b" id="cr-rs">ابدأ التسجيل</button><button class="cr-b s" id="cr-rp" disabled>إنهاء وحفظ</button></div><div id="cr-rm" class="cr-note"></div></div><div id="cr-rlist"></div>';
 if(tab==='rep')return repHTML(c);
 return ''}
@@ -207,7 +232,7 @@ return h}
 
 function setHTML(){
 function tg(id,t,on,sub){return '<div class="cr-tog"><div><b>'+t+'</b><div class="cr-note">'+sub+'</div></div><button class="cr-chip'+(on?' on':'')+'" id="'+id+'">'+(on?'مفعّل':'متوقف')+'</button></div>'}
-return '<div class="cr-c"><h3>الراحة الحسية</h3>'+tg('cr-sn','وضع حسّي هادئ',S.sensory,'يوقف الحركات والانتقالات ويخفف الألوان')+tg('cr-sl','استماع بطيء',S.slow,'تشغيل الأصوات بسرعة أبطأ قليلًا')+tg('cr-mu','كتم المؤثرات',S.mute,'يمنع المؤثرات الصوتية القصيرة، وتبقى أصوات الكلمات')+'</div><div class="cr-c"><h3>الاشتراك</h3><p>جميع محتويات هذا التطبيق مجانية بالكامل في هذه النسخة، ولا يُطلب بطاقة بنكية، ولا توجد إعلانات.</p></div>'}
+return '<div class="cr-c"><h3>الراحة الحسية</h3>'+tg('cr-sn','وضع حسّي هادئ',S.sensory,'يوقف الحركات والانتقالات ويخفف الألوان')+tg('cr-sl','استماع بطيء',S.slow,'تشغيل الأصوات بسرعة أبطأ قليلًا')+tg('cr-bd2','وضع النوم الهادئ',S.bed,'ألوان خافتة، بدون حركة، وأصوات أبطأ')+tg('cr-mu','كتم المؤثرات',S.mute,'يمنع المؤثرات الصوتية القصيرة، وتبقى أصوات الكلمات')+'</div><div class="cr-c"><h3>الاشتراك</h3><p>جميع محتويات هذا التطبيق مجانية بالكامل في هذه النسخة، ولا يُطلب بطاقة بنكية، ولا توجد إعلانات.</p></div>'}
 
 function privHTML(){return '<div class="cr-c"><h3>الخصوصية</h3><ul><li>كل البيانات والتسجيلات تُحفظ على هذا الجهاز فقط.</li><li>لا تُرسل أي بيانات أو أصوات إلى أي خادم، ولا تُباع، ولا تُستعمل لتدريب أي نموذج.</li><li>لا إعلانات ولا أدوات تتبع.</li><li>الميكروفون يُستعمل فقط عند ضغطك على زر التسجيل، والتسجيلات تُحذف بزر الحذف.</li><li>يلزم إذن ولي الأمر قبل أي بيانات للطفل، وهذه المنطقة محمية ببوابة للكبار.</li></ul></div><div class="cr-c"><h3>تنبيه طبي</h3><p>التطبيق لا يغني عن تقييم الدكتور.</p></div><div class="cr-c"><h3>حذف كل البيانات</h3><button class="cr-b w" id="cr-wipe">حذف كل بيانات ركن الأسرة</button></div>'}
 
@@ -233,9 +258,13 @@ ov.querySelectorAll('[data-snd]').forEach(function(b){b.onclick=function(){var i
 if(q('#cr-pn'))q('#cr-pn').onclick=function(){var id=child().id,s=S.sound[id]||{s:SOUNDS[0],p:0};s.p=Math.min(PYR.length-1,s.p+1);S.sound[id]=s;save();render()};
 if(q('#cr-pb'))q('#cr-pb').onclick=function(){var id=child().id,s=S.sound[id]||{s:SOUNDS[0],p:0};s.p=Math.max(0,s.p-1);S.sound[id]=s;save();render()};
 function tgl(id,k){if(q(id))q(id).onclick=function(){S[k]=!S[k];save();applySens();render()}}
+if(q('#cr-bd2'))q('#cr-bd2').onclick=function(){S.bed=!S.bed;if(S.bed){S.sensory=true;S.slow=true}save();applySens();render()};
 tgl('#cr-sn','sensory');tgl('#cr-sl','slow');tgl('#cr-mu','mute');
 if(q('#cr-wipe'))q('#cr-wipe').onclick=function(){if(confirm('سيتم حذف كل البيانات والتسجيلات نهائيًا. متابعة؟')){S={sensory:false,slow:false,mute:false,children:[],cur:0,log:[],track:[],sound:{},flags:{}};save();applySens();recClear(function(){render()})}};
 if(q('#cr-rep'))q('#cr-rep').onclick=report;
+ov.querySelectorAll('[data-sea]').forEach(function(b){b.onclick=function(){seaSel=b.dataset.sea;render()}});
+if(q('#cr-cv'))certBind(child());
+if(q('#cr-pa'))q('#cr-pa').onclick=function(){recAll(function(a){var l=a.filter(function(r){return r.k===child().id&&r.kind==='f'}).sort(function(x,y){return x.t-y.t}),i=0;function nx(){if(i>=l.length)return;var au=new Audio(URL.createObjectURL(l[i++].blob));au.__crKeep=1;au.onended=nx;au.play()}nx()})};
 if(q('#cr-rs'))recUI();
 if(q('#cr-rlist'))recList();}
 
@@ -244,14 +273,14 @@ var q=function(s){return ov.querySelector(s)};
 q('#cr-rs').onclick=function(){
 if(!navigator.mediaDevices||!window.MediaRecorder){q('#cr-rm').textContent='التسجيل غير متاح على هذا المتصفح.';return}
 navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){chunks=[];mr=new MediaRecorder(s);mr.ondataavailable=function(e){chunks.push(e.data)};
-mr.onstop=function(){s.getTracks().forEach(function(t){t.stop()});var bl=new Blob(chunks,{type:mr.mimeType||'audio/webm'});var lbl=(q('#cr-rl')||{}).value||'تسجيل';var kd=(q('#cr-rk')||{}).value||'m';recPut({id:'r'+Date.now(),k:child().id,lbl:lbl,kind:kd,t:Date.now(),blob:bl},function(){q('#cr-rm').textContent='تم الحفظ.';recList()})};
+mr.onstop=function(){s.getTracks().forEach(function(t){t.stop()});var bl=new Blob(chunks,{type:mr.mimeType||'audio/webm'});var lbl=(q('#cr-rl')||{}).value||'تسجيل';var kd=q('#cr-rk')?q('#cr-rk').value:'f';if(q('#cr-who')&&q('#cr-who').value)lbl=lbl+' - '+q('#cr-who').value;recPut({id:'r'+Date.now(),k:child().id,lbl:lbl,kind:kd,t:Date.now(),blob:bl},function(){q('#cr-rm').textContent='تم الحفظ.';recList()})};
 mr.start();q('#cr-rm').textContent='جارٍ التسجيل...';q('#cr-rs').disabled=true;q('#cr-rp').disabled=false}).catch(function(){q('#cr-rm').textContent='لم يُسمح بالميكروفون. يمكنك تفعيله من إعدادات المتصفح ثم المحاولة، والتطبيق يعمل بدونه.'})};
 q('#cr-rp').onclick=function(){if(mr&&mr.state==='recording')mr.stop();q('#cr-rs').disabled=false;q('#cr-rp').disabled=true}}
 function recList(){recAll(function(a){var el=ov&&ov.querySelector('#cr-rlist');if(!el)return;var c=child();a=a.filter(function(r){return r.k===c.id}).sort(function(x,y){return x.t-y.t});
 var h='';var kids=a.filter(function(r){return r.kind==='c'});
 if(kids.length>1)h+='<div class="cr-c"><h3>مقارنة قبل وبعد</h3><p class="cr-note">أول تسجيل لصوت الطفل مقابل آخر تسجيل.</p><div class="cr-row"><button class="cr-b s" data-pl="'+kids[0].id+'">أول تسجيل</button><button class="cr-b" data-pl="'+kids[kids.length-1].id+'">آخر تسجيل</button></div></div>';
 h+='<div class="cr-c"><h3>الحفظ</h3>';if(!a.length)h+='<p class="cr-note">لا تسجيلات بعد.</p>';
-a.forEach(function(r){h+='<div class="cr-row" style="justify-content:space-between"><span>'+esc(r.lbl)+' <span class="cr-note">('+(r.kind==='c'?'الطفل':'الوالد')+' - '+new Date(r.t).toLocaleDateString('ar-EG')+')</span></span><span>'+(r.kind==='c'?'<select class="cr-in" style="width:auto;min-height:44px" data-rt="'+r.id+'"><option value="">تقدير يدوي</option>'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(S.rate&&S.rate[r.id]==n?' selected':'')+'>'+ar(n)+' من ٥</option>'}).join('')+'</select>':'')+'<button class="cr-b s" data-pl="'+r.id+'">تشغيل</button><button class="cr-b w" data-rd="'+r.id+'">حذف</button></span></div>'});
+a.forEach(function(r){h+='<div class="cr-row" style="justify-content:space-between"><span>'+esc(r.lbl)+' <span class="cr-note">('+(r.kind==='c'?'الطفل':r.kind==='f'?'العائلة':'الوالد')+' - '+new Date(r.t).toLocaleDateString('ar-EG')+')</span></span><span>'+(r.kind==='c'?'<select class="cr-in" style="width:auto;min-height:44px" data-rt="'+r.id+'"><option value="">تقدير يدوي</option>'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(S.rate&&S.rate[r.id]==n?' selected':'')+'>'+ar(n)+' من ٥</option>'}).join('')+'</select>':'')+'<button class="cr-b s" data-pl="'+r.id+'">تشغيل</button><button class="cr-b w" data-rd="'+r.id+'">حذف</button></span></div>'});
 h+='</div>';el.innerHTML=h;
 var by={};a.forEach(function(r){by[r.id]=r});
 el.querySelectorAll('[data-pl]').forEach(function(b){b.onclick=function(){var r=by[b.dataset.pl];if(r){var au=new Audio(URL.createObjectURL(r.blob));au.__crKeep=1;au.play()}}});
