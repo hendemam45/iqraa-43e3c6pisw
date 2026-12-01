@@ -1,4 +1,4 @@
-<script>
+
 /* iqfx: session chain, mouth animation, album recorder, sticker rewards, WhatsApp report, karaoke */
 (function(){
 if(window.__iqfx)return; window.__iqfx=1;
@@ -280,4 +280,3 @@ setInterval(function(){
   try{gameEndCheck();}catch(e){}
 },700);
 })();
-</script>
