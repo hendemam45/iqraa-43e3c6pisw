@@ -184,7 +184,7 @@ if(V.parents){var _vp=V.parents; V.parents=function(a){var h=_vp(a);
 
 /* ---------- F6: karaoke verse highlighting ---------- */
 var mapP=null;
-function getMap(){if(!mapP){mapP=fetch('map.json').then(function(r){return r.json();}).catch(function(){return {};});}return mapP;}
+function getMap(){if(!mapP){mapP=fetch('audio/ar/map.json').then(function(r){return r.json();}).catch(function(){return {};});}return mapP;}
 var karaTimer=null;
 function karaStop(){if(karaTimer){clearInterval(karaTimer);karaTimer=null;} document.querySelectorAll('.rl.iqk').forEach(function(el){el.classList.remove('iqk');});}
 var _chant=window.__chant;
@@ -192,7 +192,7 @@ window.__chant=function(lines,isEn){
   var verses=document.querySelectorAll('p.rl');
   if(isEn||!verses.length||verses.length!==lines.length||!window.__clipPlan){karaStop();if(_chant)_chant(lines,isEn);return;}
   var joined=lines.join('. ');
-  var ids; try{ids=window.__clipPlan(joined);}catch(e){ids=null;}
+  var ids; try{ids=window.__clipPlan(joined,'ar');}catch(e){ids=null;}
   if(!ids||ids.length!==1){karaStop();if(_chant)_chant(lines,isEn);return;}
   getMap().then(function(mp){
     var file=mp[ids[0]];
