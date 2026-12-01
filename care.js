@@ -197,6 +197,7 @@ var h='<div class="cr-c"><h3>خطة اليوم لـ'+esc(c.name)+' ('+ageTxt(c.m
 pl.forEach(function(s,i){var m=s[1];tot+=m;var ok=done.some(function(l){return l.i===i});h+='<label class="cr-chk"><input type="checkbox" data-st="'+i+'" data-m="'+m+'"'+(ok?' checked':'')+'><span>'+s[0]+'</span></label>'});
 h+='<p>المجموع: نحو '+ar(tot)+' دقائق.</p>';
 if(APP==='taleeq'&&c.m<72)h+='<div class="cr-note">للأطفال دون ٦ سنوات: الأولوية للعب الهادئ مع الوالد.</div>';
+h+='<button class="cr-b" id="cr-story">'+(APP==='buthoor'?'أنشودة اليوم':'قصة اليوم')+'</button>';
 h+='<p class="cr-note">إن لم يرغب الطفل اليوم فتوقف، وجرّب غدًا بنشاط أخف. لا عقاب ولا حساب للأخطاء.</p></div>';return h}
 
 function stutHTML(c){
@@ -261,6 +262,7 @@ function tgl(id,k){if(q(id))q(id).onclick=function(){S[k]=!S[k];save();applySens
 if(q('#cr-bd2'))q('#cr-bd2').onclick=function(){S.bed=!S.bed;if(S.bed){S.sensory=true;S.slow=true}save();applySens();render()};
 tgl('#cr-sn','sensory');tgl('#cr-sl','slow');tgl('#cr-mu','mute');
 if(q('#cr-wipe'))q('#cr-wipe').onclick=function(){if(confirm('سيتم حذف كل البيانات والتسجيلات نهائيًا. متابعة؟')){S={sensory:false,slow:false,mute:false,children:[],cur:0,log:[],track:[],sound:{},flags:{}};save();applySens();recClear(function(){render()})}};
+if(q('#cr-story'))q('#cr-story').onclick=function(){close();if(APP==='tawasol'&&window.go)window.go('s15');else location.hash=({iqraa:'#/stories',qamoos:'#/story',taleeq:'#/stories',buthoor:'#/rhymes'})[APP]};
 if(q('#cr-rep'))q('#cr-rep').onclick=report;
 ov.querySelectorAll('[data-sea]').forEach(function(b){b.onclick=function(){seaSel=b.dataset.sea;render()}});
 if(q('#cr-cv'))certBind(child());
