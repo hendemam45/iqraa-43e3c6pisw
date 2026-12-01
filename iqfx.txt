@@ -10,8 +10,8 @@ function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 /* ---------- shared styles ---------- */
 var st=document.createElement('style');
 st.textContent=''
-+'.iqses-chip{position:fixed;bottom:84px;left:12px;right:12px;z-index:900;background:linear-gradient(135deg,#FFF6DF,#FFE9B8);border:2px solid #F2C14E;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(120,90,20,.25);display:flex;align-items:center;gap:8px;font-family:inherit}'
-+'.iqses-chip b{font-size:15px;color:#6b5310;flex:1}'
++'.iqses-chip{position:fixed;bottom:84px;left:12px;right:12px;z-index:900;background:linear-gradient(135deg,#FFF6DF,#FFE9B8);border:2px solid #F2C14E;border-radius:16px;padding:8px 12px;box-shadow:0 6px 18px rgba(120,90,20,.25);display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:inherit}'
++'.iqses-chip b{font-size:14px;color:#6b5310;flex:1 1 100%;margin-bottom:2px}'
 +'.iqses-chip button{flex:0 0 auto}'
 +'.iqmouth{margin-top:10px}'
 +'.iqmouth svg{display:block;margin:6px auto;max-width:100%}'
@@ -46,7 +46,7 @@ function sesChip(){
   var s=sesGet(); if(!s)return;
   if(!document.querySelector('main'))return;
   var d=document.createElement('div'); d.className='iqses-chip'; d.id='iqses-chip';
-  d.innerHTML='<b>جلسة اليوم · الخطوة '+arD(s.i+1)+' من '+arD(STEPS.length)+': '+STEPS[s.i][1]+'</b><button class="btn peach" style="padding:6px 14px;font-size:15px" data-iqses="next">أنجزتها</button><button class="btn light" style="padding:6px 10px;font-size:14px" data-iqses="stop">إيقاف</button>';
+  d.innerHTML='<b>جلسة اليوم · الخطوة '+arD(s.i+1)+' من '+arD(STEPS.length)+': '+STEPS[s.i][1]+'</b><button class="btn peach" style="padding:6px 16px;font-size:15px" data-iqses="next">أنجزتها</button><button class="btn light" style="padding:6px 12px;font-size:14px" data-iqses="stop">إيقاف</button>';
   document.body.appendChild(d);
 }
 function sesAdvance(){
