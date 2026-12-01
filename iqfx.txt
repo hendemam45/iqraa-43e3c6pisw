@@ -132,7 +132,7 @@ function openRec(word,artHtml){
   closeRec();
   var s=load(); var micOk=s.pref&&s.pref.micOK;
   var o=document.createElement('div'); o.className='iqovl'; o.id='iqrec-ovl';
-  var inner=(artHtml?'<p style="margin:4px" class="iqart">'+artHtml+'</p>':'')<p class="big" style="font-size:38px;margin:4px">'+escH(word)+'</p>';
+  var inner=(artHtml?'<p style="margin:4px" class="iqart">'+artHtml+'</p>':'')+'<p class="big" style="font-size:38px;margin:4px">'+escH(word)+'</p>';
   if(!micOk){inner+='<p style="color:#666;font-size:15px">التسجيل يحتاج إلى موافقة ولي الأمر من إعدادات الأهل. يبقى التسجيل على الجهاز فقط.</p><button class="btn" data-iqsay="'+escH(word)+'">اسمع الكلمة</button><button class="btn light" data-iqrec="close">إغلاق</button>';}
   else{inner+='<button class="btn" data-iqsay="'+escH(word)+'">اسمع الكلمة</button> <button class="btn peach" data-iqrec="rec">سجّل صوتك</button> <button class="btn light" data-iqrec="stop" hidden id="iqrecStop">إيقاف</button><div style="margin-top:8px"><button class="btn light" data-iqrec="play" hidden id="iqrecPlay">اسمع تسجيلك</button> <button class="btn light" data-iqrec="again" hidden id="iqrecAgain">إعادة</button></div><p class="note" style="margin-top:8px">اسمع الكلمة ثم سجّل صوتك وقارن بنفسك. لا يُرسل التسجيل ولا يُحفظ.</p><button class="btn light" data-iqrec="close">إغلاق</button>';}
   o.innerHTML='<div class="card">'+inner+'</div>';
