@@ -273,6 +273,9 @@ document.addEventListener('click',function(e){
     return;}
 },true);
 
+/* ---------- apply wrappers to the already-rendered view ---------- */
+try{A.route();}catch(e){}
+
 /* ---------- polling loop ---------- */
 setInterval(function(){
   try{sesChip();}catch(e){}
