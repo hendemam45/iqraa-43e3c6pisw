@@ -15,7 +15,7 @@ var DIAL=[['eg','مصرية'],['gu','خليجية'],['lv','شامية'],['ar','�
 var LS=window.localStorage;
 function ld(k,d){try{var v=LS.getItem('care.'+k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{LS.setItem('care.'+k,JSON.stringify(v))}catch(e){}}
-var S=ld('s',{sensory:false,slow:false,mute:false,children:[],cur:0,log:[],track:[],sound:{},flags:{}});
+var S=ld('s',{sensory:false,slow:false,mute:false,children:[],cur:0,log:[],track:[],sound:{},flags:{},rate:{}});
 function save(){sv('s',S)}
 function child(){return S.children[S.cur]||null}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
@@ -87,19 +87,6 @@ taleeq:[
 function planFor(m){var p=(PLAN[APP]||PLAN.tawasol);return p[Math.min(band(m),p.length-1)]}
 
 /* ---------- red flags ---------- */
-var FLAGS=[
-['لا يناغي ولا يشير أو يقلّد الأصوات عند عمر ١٢ شهرًا','فوري'],
-['لا ينطق أي كلمة معبّرة عند عمر ١٦ شهرًا','فوري'],
-['لا يجمع كلمتين معًا أو لديه أقل من ٥٠ كلمة عند عمر ٢٤ شهرًا','فوري'],
-['كلامه غير مفهوم لمعظم الغرباء عند عمر ٣ سنوات فأكثر','فوري'],
-['فقد كلمات أو مهارات اجتماعية كانت لديه (تراجع في الكلام أو التواصل)','فوري'],
-['لا يستجيب لاسمه أو يُشك في سمعه','فوري'],
-['لا ينظر إلى الوجوه ولا يشارك الاهتمام بالإشارة','فوري'],
-['تلعثم مستمر أكثر من ٦ أشهر، أو مع توتر في الوجه والجسم أو تجنّب الكلام','فوري'],
-['بدأ التلعثم فجأة مع أي ضعف أو تغيّر عصبي أو بعد إصابة','فوري'],
-['صعوبة في البلع أو سيلان لعاب مستمر أو صوت مبحوح مستمر','فوري'],
-['بعد سن ٧ سنوات لا يربط الحروف بأصواتها ويتعثر في القراءة رغم التدريب','مراجعة']];
-function flagRows(){var h='';FLAGS.forEach(function(f,i){h+='<label class="cr-chk"><input type="checkbox" data-fl="'+i+'"'+(S.flags[i]?' checked':'')+'><span>'+f[0]+'</span></label>'});return h}
 
 /* ---------- letters ---------- */
 var LET=[['ب م و','الشفتان: تنطبقان في ب وم، وتستديران في و'],['ف','الأسنان العليا تلمس الشفة السفلى والهواء يمر بينهما'],['ث ذ ظ','طرف اللسان بين الأسنان الأمامية قليلًا'],['ت د ط ض','مقدمة اللسان تلمس اللثة خلف الثنايا العليا ثم تنفلت'],['ن','مثل ت لكن الصوت يخرج من الأنف'],['س ص ز','طرف اللسان خلف الثنايا السفلى والهواء يمر في خط ضيق'],['ش ج ي','وسط اللسان يرتفع نحو سقف الفم الصلب'],['ل','طرف اللسان يلمس اللثة العليا والهواء يخرج من جانبي اللسان'],['ر','طرف اللسان يهتز قرب اللثة العليا'],['ك','مؤخرة اللسان تلمس سقف الفم الرخو ثم تنفلت'],['ق','أقصى اللسان قرب اللهاة (في بعض اللهجات ينطق همزة أو g)'],['غ خ','مؤخرة اللسان تقترب من اللهاة والهواء يحتك'],['ع ح','الحلق يضيق قليلًا والهواء يمر'],['ه ء','الصوت من الحنجرة دون حركة ظاهرة للسان']];
@@ -107,8 +94,8 @@ var PYR=['تمييز السمع: هل الصوتان متشابهان؟','الص
 var SOUNDS=['ب','ت','د','ك','ق','س','ش','ر','ل','ف','ج','ث'];
 
 /* ---------- stutter guide ---------- */
-var STUT_U6=['خصّص ٥ دقائق يوميًا للعب يقوده الطفل، وصف ما يفعله بهدوء دون أسئلة.','تكلّم أنت ببطء وجمل قصيرة، وانتظر ثانيتين قبل أن ترد.','لا تكمل كلماته ولا تطلب منه أن يبطئ أو يتنفس أو يعيد.','قلّل الأسئلة المتتابعة، واجعل أفراد الأسرة يتبادلون الكلام دون مقاطعة.','حافظ على روتين نوم وأكل ثابت، وقلّل المواقف المتعجلة.','سجّل في الدفتر: المواقف التي زاد فيها التلعثم، دون إخبار الطفل.','إن استمر التلعثم أكثر من ٦ أشهر أو ظهر توتر فاعرض الطفل على الطبيب.'];
-var STUT_O6=['تحدّث مع الطفل عن التلعثم بهدوء وبصورة طبيعية؛ هو جزء من طريقة كلامه وليس عيبًا.','شجّعه على عدم تجنّب الكلمات أو المواقف، وعلى استعمال الكلمة التي أرادها لا بديلها.','جرّب مع الطبيب أدوات لطيفة: بداية لينة للكلمة، إطالة خفيفة للمقطع الأول، وقفات بين الجمل.','لا تطلب كلامًا "سلسًا"؛ المطلوب كلام مريح وتواصل مستمر.','اجعل المدرسة على علم بأسلوب مساعدته، وبألا يُعاقب أو يُستعجل أمام زملائه.','قيّم بنفسك دون ضغط بعد الجلسة وسجّل مدى الراحة.'];
+var STUT_U6=['خصّص ٥ دقائق يوميًا للعب يقوده الطفل.','تكلّم ببطء وبجمل قصيرة، وانتظر قبل أن ترد.','لا تكمل كلماته ولا تطلب منه أن يعيد.'];
+var STUT_O6=['اجعل الحديث عن كلامه هادئًا وطبيعيًا.','شجّعه على قول ما يريد دون تجنّب.','سجّل شعوره بعد الجلسة دون ضغط.'];
 var TRIG=['الكلام السريع','الأسئلة المتتابعة','الحماس','التعب','الغرباء','الكلام أمام آخرين','المقاطعة'];
 
 /* ---------- IndexedDB for recordings ---------- */
@@ -123,7 +110,7 @@ var ov=null,tab='plan',gateOK=false,mr=null,chunks=[];
 var TABS=[['plan','الخطة اليومية'],['kids','الأطفال'],['prog','التقدم'],['rec','التسجيلات']];
 if(APP==='taleeq')TABS.splice(2,0,['stut','تتبع التلعثم']);
 if(APP==='buthoor'||APP==='tawasol')TABS.splice(2,0,['art','مخارج الحروف']);
-TABS.push(['flag','علامات الخطر'],['rep','تقرير للطبيب'],['set','الإعدادات'],['priv','الخصوصية']);
+TABS.push(['rep','تقرير للطبيب'],['set','الإعدادات'],['priv','الخصوصية']);
 
 function fab(){
 if(document.getElementById('cr-fab'))return;
@@ -134,12 +121,13 @@ b.onclick=open;document.body.appendChild(b)}
 function open(){gateOK=false;render()}
 function close(){if(ov){ov.remove();ov=null}if(mr&&mr.state==='recording')try{mr.stop()}catch(e){}}
 
+var afterGate=null,ses=false;
 function gate(){
 var a=6+Math.floor(Math.random()*5),b=6+Math.floor(Math.random()*4),c=3+Math.floor(Math.random()*6);
 var ans=a*b+c;
 mk('<div id="cr-top"><h2>بوابة الوالدين</h2><button class="cr-b s" id="cr-x">إغلاق</button></div><div id="cr-bd"><div class="cr-c"><h3>هذه المنطقة للكبار</h3><p>احسب الناتج لتفتح الإعدادات والاشتراكات والروابط:</p><p style="font-size:24px;text-align:center">'+ar(a)+' × '+ar(b)+' + '+ar(c)+' = ؟</p><input class="cr-in" id="cr-g" inputmode="numeric" placeholder="اكتب الناتج بالأرقام"><button class="cr-b" id="cr-ok">دخول</button><div id="cr-gm" class="cr-note"></div></div></div>');
-ov.querySelector('#cr-x').onclick=close;
-ov.querySelector('#cr-ok').onclick=function(){var v=ov.querySelector('#cr-g').value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});if(parseInt(v,10)===ans){gateOK=true;render()}else{ov.querySelector('#cr-gm').textContent='الناتج غير صحيح، حاول مرة أخرى.';}}}
+ov.querySelector('#cr-x').onclick=function(){afterGate=null;close()};
+ov.querySelector('#cr-ok').onclick=function(){var v=ov.querySelector('#cr-g').value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});if(parseInt(v,10)===ans){ses=true;if(afterGate){var f=afterGate;afterGate=null;close();f()}else{gateOK=true;render()}}else{ov.querySelector('#cr-gm').textContent='الناتج غير صحيح، حاول مرة أخرى.';}}}
 function mk(h){if(!ov){ov=document.createElement('div');ov.id='cr-ov';document.body.appendChild(ov)}ov.innerHTML=h}
 
 function render(){
@@ -159,7 +147,6 @@ var c=child();
 if(tab==='kids')return kidsHTML();
 if(tab==='set')return setHTML();
 if(tab==='priv')return privHTML();
-if(tab==='flag')return '<div class="cr-c"><h3>علامات تستدعي تقييمًا طبيًا</h3><p class="cr-note">علّم ما ينطبق على طفلك. هذه الأداة للتنبيه ولا تغني عن الفحص عند الطبيب.</p>'+flagRows()+'<div id="cr-fw"></div></div>';
 if(!c)return noKid();
 if(tab==='plan')return planHTML(c);
 if(tab==='prog')return progHTML(c);
@@ -184,12 +171,12 @@ var pl=planFor(c.m),tot=0,d=today(),done=S.log.filter(function(l){return l.k===c
 var h='<div class="cr-c"><h3>خطة اليوم لـ'+esc(c.name)+' ('+ageTxt(c.m)+')</h3><p class="cr-note">مشاهدة وتفاعل مشترك مع الوالد، دون فرض ودون مؤقتات. اللهجة: '+esc(c.dn)+'. الهدف: '+esc(c.goal)+'.</p>';
 pl.forEach(function(s,i){var m=s[1];tot+=m;var ok=done.some(function(l){return l.i===i});h+='<label class="cr-chk"><input type="checkbox" data-st="'+i+'" data-m="'+m+'"'+(ok?' checked':'')+'><span>'+s[0]+'</span></label>'});
 h+='<p>المجموع: نحو '+ar(tot)+' دقائق.</p>';
-if(APP==='taleeq'&&c.m<72)h+='<div class="cr-note">للأطفال دون ٦ سنوات الأولوية لتدريب الوالدين وتعديل البيئة وليس لتمارين الطفل.</div>';
+if(APP==='taleeq'&&c.m<72)h+='<div class="cr-note">للأطفال دون ٦ سنوات: الأولوية للعب الهادئ مع الوالد.</div>';
 h+='<p class="cr-note">إن لم يرغب الطفل اليوم فتوقف، وجرّب غدًا بنشاط أخف. لا عقاب ولا حساب للأخطاء.</p></div>';return h}
 
 function stutHTML(c){
 var u6=c.m<72;
-var h='<div class="cr-c"><h3>'+(u6?'دليل الوالدين (دون ٦ سنوات)':'دليل الطفل الأكبر (٦ سنوات فأكثر)')+'</h3><ul>';
+var h='<div class="cr-c"><h3>'+(u6?'إرشادات سريعة (دون ٦ سنوات)':'إرشادات سريعة (٦ سنوات فأكثر)')+'</h3><ul>';
 (u6?STUT_U6:STUT_O6).forEach(function(t){h+='<li>'+t+'</li>'});
 h+='</ul></div><div class="cr-c"><h3>تتبع ٣٠ ثانية يوميًا</h3><p class="cr-note">بعد حديث عادي مع الطفل لنحو نصف دقيقة، سجّل ما لاحظت. لا مؤقت ولا أصوات أخطاء ولا خصم نقاط.</p><p>شدة التلعثم اليوم:</p><div class="cr-row" id="cr-sev">';
 ['لا شيء','خفيف','متوسط','واضح','شديد'].forEach(function(t,i){h+='<button class="cr-chip" data-sv="'+i+'">'+t+'</button>'});
@@ -199,13 +186,13 @@ h+='</div><button class="cr-b" id="cr-ts">حفظ تقييم اليوم</button><
 
 function artHTML(c){
 var snd=S.sound[c.id]||{s:SOUNDS[0],p:0};
-var h='<div class="cr-c"><h3>مخارج الحروف (إرشاد تقريبي للأهل)</h3><p class="cr-note">الأوصاف مبسّطة وتختلف قليلًا حسب اللهجة، وتُراجع مع الطبيب قبل البدء بتدريب أي صوت.</p>';
+var h='<div class="cr-c"><h3>إرشادات وضع الفم</h3>';
 LET.forEach(function(l){h+='<div class="cr-chk"><b style="min-width:60px">'+l[0]+'</b><span>'+l[1]+'</span></div>'});
 h+='</div><div class="cr-c"><h3>هرم التدريب للصوت المختار</h3><div class="cr-row">';
 SOUNDS.forEach(function(s){h+='<button class="cr-chip'+(s===snd.s?' on':'')+'" data-snd="'+s+'">'+s+'</button>'});
 h+='</div><ol>';
 PYR.forEach(function(p,i){h+='<li style="'+(i<snd.p?'opacity:.55':i===snd.p?'font-weight:bold':'')+'">'+p+(i<snd.p?' (تم)':i===snd.p?' (الآن)':'')+'</li>'});
-h+='</ol><div class="cr-row"><button class="cr-b" id="cr-pn">أتقن المستوى الحالي، التالي</button><button class="cr-b s" id="cr-pb">رجوع مستوى</button></div><p class="cr-note">يُنتقل للمستوى التالي حين يصيب الطفل الصوت في ٨ من ١٠ محاولات في ٣ جلسات متتالية، بتقدير الوالد أو الأخصائي.</p></div>';return h}
+h+='</ol><div class="cr-row"><button class="cr-b" id="cr-pn">أتقن المستوى الحالي، التالي</button><button class="cr-b s" id="cr-pb">رجوع مستوى</button></div></div>';return h}
 
 function progHTML(c){
 var days={},i;S.log.forEach(function(l){if(l.k===c.id)days[l.d]=(days[l.d]||0)+l.m});
@@ -222,9 +209,9 @@ function setHTML(){
 function tg(id,t,on,sub){return '<div class="cr-tog"><div><b>'+t+'</b><div class="cr-note">'+sub+'</div></div><button class="cr-chip'+(on?' on':'')+'" id="'+id+'">'+(on?'مفعّل':'متوقف')+'</button></div>'}
 return '<div class="cr-c"><h3>الراحة الحسية</h3>'+tg('cr-sn','وضع حسّي هادئ',S.sensory,'يوقف الحركات والانتقالات ويخفف الألوان')+tg('cr-sl','استماع بطيء',S.slow,'تشغيل الأصوات بسرعة أبطأ قليلًا')+tg('cr-mu','كتم المؤثرات',S.mute,'يمنع المؤثرات الصوتية القصيرة، وتبقى أصوات الكلمات')+'</div><div class="cr-c"><h3>الاشتراك</h3><p>جميع محتويات هذا التطبيق مجانية بالكامل في هذه النسخة، ولا يُطلب بطاقة بنكية، ولا توجد إعلانات.</p></div>'}
 
-function privHTML(){return '<div class="cr-c"><h3>الخصوصية</h3><ul><li>كل البيانات والتسجيلات تُحفظ على هذا الجهاز فقط.</li><li>لا تُرسل أي بيانات أو أصوات إلى أي خادم، ولا تُباع، ولا تُستعمل لتدريب أي نموذج.</li><li>لا إعلانات ولا أدوات تتبع.</li><li>الميكروفون يُستعمل فقط عند ضغطك على زر التسجيل، والتسجيلات تُحذف بزر الحذف.</li><li>يلزم إذن ولي الأمر قبل أي بيانات للطفل، وهذه المنطقة محمية ببوابة للكبار.</li></ul></div><div class="cr-c"><h3>تنبيه طبي</h3><p>هذا التطبيق مساعد تدريبي منزلي ولا يشخّص ولا يغني عن تقييم الطبيب. عند وجود أي علامة خطر راجع الطبيب فورًا.</p></div><div class="cr-c"><h3>حذف كل البيانات</h3><button class="cr-b w" id="cr-wipe">حذف كل بيانات ركن الأسرة</button></div>'}
+function privHTML(){return '<div class="cr-c"><h3>الخصوصية</h3><ul><li>كل البيانات والتسجيلات تُحفظ على هذا الجهاز فقط.</li><li>لا تُرسل أي بيانات أو أصوات إلى أي خادم، ولا تُباع، ولا تُستعمل لتدريب أي نموذج.</li><li>لا إعلانات ولا أدوات تتبع.</li><li>الميكروفون يُستعمل فقط عند ضغطك على زر التسجيل، والتسجيلات تُحذف بزر الحذف.</li><li>يلزم إذن ولي الأمر قبل أي بيانات للطفل، وهذه المنطقة محمية ببوابة للكبار.</li></ul></div><div class="cr-c"><h3>تنبيه طبي</h3><p>التطبيق لا يغني عن تقييم الدكتور.</p></div><div class="cr-c"><h3>حذف كل البيانات</h3><button class="cr-b w" id="cr-wipe">حذف كل بيانات ركن الأسرة</button></div>'}
 
-function repHTML(c){return '<div class="cr-c"><h3>تقرير للطبيب بضغطة واحدة</h3><p>ينشئ ملخصًا منظمًا لـ'+esc(c.name)+': البيانات الأساسية، الممارسة، تقييمات التلعثم، وعلامات الخطر. اختر "حفظ كـ PDF" من نافذة الطباعة.</p><button class="cr-b" id="cr-rep">إنشاء التقرير</button></div>'}
+function repHTML(c){return '<div class="cr-c"><h3>تقرير للطبيب بضغطة واحدة</h3><p>ينشئ ملخصًا منظمًا لـ'+esc(c.name)+': البيانات الأساسية والممارسة والتقييمات. اختر "حفظ كـ PDF" من نافذة الطباعة.</p><button class="cr-b" id="cr-rep">إنشاء التقرير</button></div>'}
 
 function bind(){
 var q=function(s){return ov.querySelector(s)};
@@ -248,9 +235,6 @@ if(q('#cr-pb'))q('#cr-pb').onclick=function(){var id=child().id,s=S.sound[id]||{
 function tgl(id,k){if(q(id))q(id).onclick=function(){S[k]=!S[k];save();applySens();render()}}
 tgl('#cr-sn','sensory');tgl('#cr-sl','slow');tgl('#cr-mu','mute');
 if(q('#cr-wipe'))q('#cr-wipe').onclick=function(){if(confirm('سيتم حذف كل البيانات والتسجيلات نهائيًا. متابعة؟')){S={sensory:false,slow:false,mute:false,children:[],cur:0,log:[],track:[],sound:{},flags:{}};save();applySens();recClear(function(){render()})}};
-ov.querySelectorAll('[data-fl]').forEach(function(b){b.onchange=function(){S.flags[b.dataset.fl]=b.checked;save();warn()}});
-function warn(){var el=q('#cr-fw');if(!el)return;var imm=0,rv=0;FLAGS.forEach(function(f,i){if(S.flags[i]){if(f[1]==='فوري')imm++;else rv++}});el.innerHTML=imm?'<div class="cr-warn"><b>يُنصح بتقييم طبي عاجل.</b><br>وُجدت '+ar(imm)+' علامة تستدعي عرض الطفل على الطبيب في أقرب وقت. لا تنتظر نتيجة أي تطبيق.</div>':rv?'<div class="cr-warn">يُنصح بمراجعة الطبيب لتقييم صعوبات القراءة.</div>':''}
-warn();
 if(q('#cr-rep'))q('#cr-rep').onclick=report;
 if(q('#cr-rs'))recUI();
 if(q('#cr-rlist'))recList();}
@@ -267,10 +251,11 @@ function recList(){recAll(function(a){var el=ov&&ov.querySelector('#cr-rlist');i
 var h='';var kids=a.filter(function(r){return r.kind==='c'});
 if(kids.length>1)h+='<div class="cr-c"><h3>مقارنة قبل وبعد</h3><p class="cr-note">أول تسجيل لصوت الطفل مقابل آخر تسجيل.</p><div class="cr-row"><button class="cr-b s" data-pl="'+kids[0].id+'">أول تسجيل</button><button class="cr-b" data-pl="'+kids[kids.length-1].id+'">آخر تسجيل</button></div></div>';
 h+='<div class="cr-c"><h3>الحفظ</h3>';if(!a.length)h+='<p class="cr-note">لا تسجيلات بعد.</p>';
-a.forEach(function(r){h+='<div class="cr-row" style="justify-content:space-between"><span>'+esc(r.lbl)+' <span class="cr-note">('+(r.kind==='c'?'الطفل':'الوالد')+' - '+new Date(r.t).toLocaleDateString('ar-EG')+')</span></span><span><button class="cr-b s" data-pl="'+r.id+'">تشغيل</button><button class="cr-b w" data-rd="'+r.id+'">حذف</button></span></div>'});
+a.forEach(function(r){h+='<div class="cr-row" style="justify-content:space-between"><span>'+esc(r.lbl)+' <span class="cr-note">('+(r.kind==='c'?'الطفل':'الوالد')+' - '+new Date(r.t).toLocaleDateString('ar-EG')+')</span></span><span>'+(r.kind==='c'?'<select class="cr-in" style="width:auto;min-height:44px" data-rt="'+r.id+'"><option value="">تقدير يدوي</option>'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(S.rate&&S.rate[r.id]==n?' selected':'')+'>'+ar(n)+' من ٥</option>'}).join('')+'</select>':'')+'<button class="cr-b s" data-pl="'+r.id+'">تشغيل</button><button class="cr-b w" data-rd="'+r.id+'">حذف</button></span></div>'});
 h+='</div>';el.innerHTML=h;
 var by={};a.forEach(function(r){by[r.id]=r});
 el.querySelectorAll('[data-pl]').forEach(function(b){b.onclick=function(){var r=by[b.dataset.pl];if(r){var au=new Audio(URL.createObjectURL(r.blob));au.__crKeep=1;au.play()}}});
+el.querySelectorAll('[data-rt]').forEach(function(b){b.onchange=function(){S.rate=S.rate||{};if(b.value)S.rate[b.dataset.rt]=+b.value;else delete S.rate[b.dataset.rt];save()}});
 el.querySelectorAll('[data-rd]').forEach(function(b){b.onclick=function(){recDel(b.dataset.rd,recList)}})})}
 
 function report(){
@@ -280,10 +265,20 @@ var h='<h1>تقرير متابعة - '+NAMES[APP]+'</h1><p>التاريخ: '+d+'
 h+='<h2>الممارسة المنزلية</h2><table><tr><th>اليوم</th><th>الدقائق</th></tr>'+Object.keys(days).sort().map(function(k){return '<tr><td>'+k+'</td><td>'+ar(days[k])+'</td></tr>'}).join('')+'</table><p>عدد أيام الممارسة: '+ar(Object.keys(days).length)+'</p>';
 if(APP==='taleeq'){var tr=S.track.filter(function(t){return t.k===c.id});h+='<h2>تقييم التلعثم اليومي (٠-٤)</h2><table><tr><th>اليوم</th><th>الشدة</th><th>ما سبق</th></tr>'+tr.map(function(t){return '<tr><td>'+t.d+'</td><td>'+ar(t.v)+'</td><td>'+esc((t.t||[]).join('، '))+'</td></tr>'}).join('')+'</table>'}
 var sd=S.sound[c.id];if(sd)h+='<h2>الصوت المستهدف</h2><p>'+sd.s+' - المستوى: '+PYR[sd.p]+'</p>';
-var fl=FLAGS.filter(function(f,i){return S.flags[i]});h+='<h2>علامات الخطر المُعلّمة من الوالد</h2>'+(fl.length?'<ul>'+fl.map(function(f){return '<li>'+f[0]+'</li>'}).join('')+'</ul>':'<p>لا علامات مُعلّمة.</p>');
-h+='<p style="font-size:12px">هذا التقرير من تعبئة الوالد ولا يعد تشخيصًا.</p>';
+h+='<p style="font-size:12px">التطبيق لا يغني عن تقييم الدكتور.</p>';
 w.innerHTML=h;window.print()}
 
+
+/* ---------- gate for the apps' own parent/settings/plans screens ---------- */
+function askGate(cb){afterGate=cb;gateOK=false;gate()}
+if(APP==='taleeq'||APP==='qamoos'){
+ var lastOk=location.hash;
+ window.addEventListener('hashchange',function(){var h=location.hash;if(/^#\/par/.test(h)&&!ses){var t=h;location.hash=/^#\/par/.test(lastOk)?'#/':lastOk;askGate(function(){location.hash=t})}else lastOk=h});
+ if(/^#\/par/.test(location.hash)){var t0=location.hash;location.hash='#/';lastOk='#/';askGate(function(){location.hash=t0})}
+}
+if(APP==='tawasol'){
+ (function w(){if(typeof window.go!=='function'){return setTimeout(w,400)}if(window.go.__cr)return;var o=window.go;window.go=function(id){if((id==='s11'||id==='s22')&&!ses){askGate(function(){o(id)});return}return o.apply(this,arguments)};window.go.__cr=1})();
+}
 /* ---------- mute effects ---------- */
 try{var _AC=window.AudioContext||window.webkitAudioContext;if(_AC){var _o=_AC.prototype.createOscillator;_AC.prototype.createOscillator=function(){var o=_o.apply(this,arguments);if(S.mute){var _s=o.start;o.start=function(){try{_s.apply(o,[0,0,0])}catch(e){}};}return o}}}catch(e){}
 
