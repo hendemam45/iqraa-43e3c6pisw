@@ -1,0 +1,283 @@
+<script>
+/* iqfx: session chain, mouth animation, album recorder, sticker rewards, WhatsApp report, karaoke */
+(function(){
+if(window.__iqfx)return; window.__iqfx=1;
+var A=window.__app||{}; var V=A.V||{}; var load=A.load||function(){return{};}; var save=A.save||function(){};
+function arD(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+function ar2e(t){return String(t).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});}
+function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ---------- shared styles ---------- */
+var st=document.createElement('style');
+st.textContent=''
++'.iqses-chip{position:fixed;bottom:84px;left:12px;right:12px;z-index:900;background:linear-gradient(135deg,#FFF6DF,#FFE9B8);border:2px solid #F2C14E;border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(120,90,20,.25);display:flex;align-items:center;gap:8px;font-family:inherit}'
++'.iqses-chip b{font-size:15px;color:#6b5310;flex:1}'
++'.iqses-chip button{flex:0 0 auto}'
++'.iqmouth{margin-top:10px}'
++'.iqmouth svg{display:block;margin:6px auto;max-width:100%}'
++'.iqdot{animation:iqpulse 1.2s ease-in-out infinite}'
++'@keyframes iqpulse{0%,100%{opacity:.95;r:8}50%{opacity:.45;r:11}}'
++'.iqtongue{transform-origin:120px 118px;animation:iqtmove 2.4s ease-in-out infinite}'
++'@keyframes iqtmove{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-7deg)}}'
++'.iqjaw{transform-origin:60px 60px;animation:iqjawm 2.4s ease-in-out infinite}'
++'@keyframes iqjawm{0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)}}'
++'.iqrec-chip{position:absolute;top:6px;left:6px;width:34px;height:34px;border-radius:50%;border:none;background:linear-gradient(135deg,#ffd98a,#f2a94e);box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}'
++'.tile{position:relative}.iqovl .iqart img{width:84px;height:84px}'
++'.iqovl{position:fixed;inset:0;background:rgba(30,40,35,.45);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px}'
++'.iqovl .card{background:#fff;max-width:340px;width:100%;text-align:center;border-radius:18px;padding:18px}'
++'.iqstk{position:fixed;inset:0;background:rgba(30,40,35,.5);z-index:1001;display:flex;align-items:center;justify-content:center;padding:18px}'
++'.iqstk .card{background:#fffdf4;max-width:320px;width:100%;text-align:center;border-radius:20px;padding:22px;border:3px solid #F2C14E}'
++'.iqstk svg{animation:iqpop .5s ease-out}'
++'@keyframes iqpop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.15) rotate(4deg)}100%{transform:scale(1) rotate(0)}}'
++'.rl{transition:background .25s,border-radius .25s;border-radius:12px;padding:2px 6px}'
++'.rl.iqk{background:linear-gradient(90deg,#FFF0BF,#FFE49A);box-shadow:0 2px 8px rgba(220,170,40,.35)}'
++'.rl.iqk .rw{filter:none}'
++'.iqstick-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}'
++'.iqstick-row span{display:inline-block;width:44px;height:44px}';
+(document.head||document.documentElement).appendChild(st);
+
+/* ---------- F1: chained daily session ---------- */
+var SESKEY='iqses_v1';
+var STEPS=[['#/letters','تمرين الحروف'],['#/syllables','القراءة بالمقاطع'],['#/stories','حكاية وأسئلتها'],['#/games','لعبة انتباه أو ذاكرة'],['#/rhymes','أنشودة اليوم']];
+function sesGet(){try{var x=sessionStorage.getItem(SESKEY);return x?JSON.parse(x):null;}catch(e){return null;}}
+function sesSet(v){try{if(v)sessionStorage.setItem(SESKEY,JSON.stringify(v));else sessionStorage.removeItem(SESKEY);}catch(e){}}
+function sesChip(){
+  var old=document.getElementById('iqses-chip'); if(old)old.remove();
+  var s=sesGet(); if(!s)return;
+  if(!document.querySelector('main'))return;
+  var d=document.createElement('div'); d.className='iqses-chip'; d.id='iqses-chip';
+  d.innerHTML='<b>جلسة اليوم · الخطوة '+arD(s.i+1)+' من '+arD(STEPS.length)+': '+STEPS[s.i][1]+'</b><button class="btn peach" style="padding:6px 14px;font-size:15px" data-iqses="next">أنجزتها</button><button class="btn light" style="padding:6px 10px;font-size:14px" data-iqses="stop">إيقاف</button>';
+  document.body.appendChild(d);
+}
+function sesAdvance(){
+  var s=sesGet(); if(!s)return;
+  s.i++;
+  if(s.i>=STEPS.length){
+    sesSet(null); sesChip();
+    try{var st=load(); st.stars=(st.stars||0)+5; save();}catch(e){}
+    try{A.celebrate('أتممت جلسة اليوم','أنهيت الخطوات الخمس، أحسنت');}catch(e){}
+    location.hash='#/home';
+    return;
+  }
+  sesSet(s); location.hash=STEPS[s.i][0]; sesChip();
+}
+/* inject the start card on home */
+if(V.home){var _vh=V.home; V.home=function(a){var h=_vh(a);
+  var card='<div class="card flat" style="background:linear-gradient(135deg,#FFF6DF,#FFEFC2)"><b>جلسة اليوم المتصلة</b><span style="color:#666;font-size:15px">خمس خطوات قصيرة واحدة وراء الأخرى: حروف، مقاطع، حكاية، لعبة، ثم أنشودة.</span><button class="btn peach" data-iqses="start">ابدأ جلسة اليوم</button></div>';
+  return h.replace('<div class="grid">',card+'<div class="grid">');};}
+
+/* ---------- F2: mouth animation per letter ---------- */
+var MOUTH={
+ 'ا':[196,120,'الحلق','صوت حلقي عميق يخرج مع الهواء'],
+ 'ء':[196,120,'أقصى الحلق','تنغلق الحبال الصوتية ثم تنفتح'],
+ 'ه':[196,112,'أقصى الحلق','همس خفيف من أعمق الحلق'],
+ 'ع':[188,86,'وسط الحلق','يضيق الحلق ويخرج الصوت بقوة'],
+ 'ح':[188,80,'وسط الحلق','همس مع ضيق في وسط الحلق'],
+ 'غ':[178,56,'أدنى الحلق','اهتزاز عند اللهاة في أعلى الحلق'],
+ 'خ':[178,52,'أدنى الحلق','احتكاك خفيف عند اللهاة'],
+ 'ق':[168,44,'أقصى اللسان','يلامس أقصى اللسان اللهاة'],
+ 'ك':[146,42,'أقصى اللسان','يلامس أقصى اللسان سقف الحلق'],
+ 'ج':[112,40,'وسط اللسان','يلامس وسط اللسان سقف الحلق'],
+ 'ش':[112,40,'وسط اللسان','ينتشر وسط اللسان ويخرج الصوت مع هواء'],
+ 'ي':[112,44,'وسط اللسان','يقترب وسط اللسان من سقف الحلق'],
+ 'ض':[96,62,'حافة اللسان','تلامس حافة اللسان الأضراس العليا'],
+ 'ل':[56,40,'طرف اللسان','يلامس طرف اللسان لثة الأسنان العليا'],
+ 'ن':[56,40,'طرف اللسان','طرف اللسان على اللثة والصوت من الأنف'],
+ 'ر':[56,44,'طرف اللسان','يرتعش طرف اللسان قرب اللثة'],
+ 'ت':[52,40,'طرف اللسان','طرف اللسان خلف الأسنان العليا'],
+ 'د':[52,40,'طرف اللسان','طرف اللسان خلف الأسنان العليا مع صوت'],
+ 'ط':[52,40,'طرف اللسان','مثل التاء مع رفع مؤخرة اللسان'],
+ 'ص':[58,46,'طرف اللسان','طرف اللسان قرب الأسنان مع رفع المؤخرة'],
+ 'س':[58,46,'طرف اللسان','همس يخرج من فتحة ضيقة قرب الأسنان'],
+ 'ز':[58,46,'طرف اللسان','مثل السين مع اهتزاز صوتي'],
+ 'ث':[42,48,'طرف اللسان','طرف اللسان بين الأسنان العليا والسفلى'],
+ 'ذ':[42,48,'طرف اللسان','طرف اللسان بين الأسنان مع صوت'],
+ 'ظ':[42,48,'طرف اللسان','مثل الذال مع رفع مؤخرة اللسان'],
+ 'ف':[32,60,'الشفة السفلى','الشفة السفلى تلامس الأسنان العليا'],
+ 'ب':[22,58,'الشفتان','تنغلق الشفتان ثم تنفتحان مع صوت'],
+ 'م':[22,58,'الشفتان','تنغلق الشفتان والصوت من الأنف'],
+ 'و':[22,58,'الشفتان','تستدير الشفتان ويخرج الصوت']
+};
+var curLetter=null;
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-learn]'); if(t)curLetter=t.getAttribute('data-learn');
+},true);
+function mouthSVG(l){
+  var m=MOUTH[l]||MOUTH['ا'];
+  var dot='<circle class="iqdot" cx="'+m[0]+'" cy="'+m[1]+'" r="8" fill="#F2A93B" stroke="#B97A12" stroke-width="2"/>';
+  return '<svg viewBox="0 0 220 170" width="230" height="178">'
+   +'<defs><linearGradient id="iqsk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3C2"/><stop offset="1" stop-color="#F7C489"/></linearGradient>'
+   +'<linearGradient id="iqtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F58BA0"/><stop offset="1" stop-color="#D85C78"/></linearGradient></defs>'
+   +'<path d="M20 84 Q16 40 52 22 Q110 -6 168 22 Q206 42 202 84 Q206 126 168 148 Q110 174 52 148 Q16 128 20 84Z" fill="url(#iqsk)" stroke="#D89A5B" stroke-width="3"/>'
+   +'<path d="M30 66 Q110 34 196 62 Q200 74 196 80 Q110 56 34 78 Q28 74 30 66Z" fill="#fff" stroke="#cbb" stroke-width="1.5"/>'
+   +'<g class="iqjaw"><path d="M34 96 Q110 128 192 96 Q196 108 188 118 Q110 148 40 116 Q32 106 34 96Z" fill="#FDEEDC" stroke="#cbb" stroke-width="1.5"/></g>'
+   +'<path class="iqtongue" d="M60 108 Q66 84 104 80 Q150 76 176 96 Q186 108 176 118 Q130 134 84 126 Q60 120 60 108Z" fill="url(#iqtg)" stroke="#B94A62" stroke-width="2"/>'
+   +dot+'</svg>';
+}
+function learnInject(){
+  var box=document.getElementById('learn'); if(!box||!curLetter)return;
+  if(!box.textContent.trim())return;
+  if(box.querySelector('.iqmouth'))return;
+  var m=MOUTH[curLetter]; if(!m)return;
+  var d=document.createElement('div'); d.className='iqmouth';
+  d.innerHTML='<div class="card flat" style="margin-top:10px;text-align:center"><b>كيف ننطق حرف '+escH(curLetter)+'؟</b>'+mouthSVG(curLetter)
+    +'<span style="color:#6b5310;font-size:15px">المخرج: <b>'+m[2]+'</b> — '+m[3]+'</span></div>';
+  box.appendChild(d);
+}
+
+/* ---------- F3: album recorder ---------- */
+var recState=null;
+function closeRec(){if(recState){try{if(recState.rec&&recState.rec.state==='recording')recState.rec.stop();}catch(e){} try{if(recState.stream)recState.stream.getTracks().forEach(function(t){t.stop();});}catch(e){} if(recState.url)try{URL.revokeObjectURL(recState.url);}catch(e){} recState=null;} var o=document.getElementById('iqrec-ovl'); if(o)o.remove();}
+function openRec(word,artHtml){
+  closeRec();
+  var s=load(); var micOk=s.pref&&s.pref.micOK;
+  var o=document.createElement('div'); o.className='iqovl'; o.id='iqrec-ovl';
+  var inner=(artHtml?'<p style="margin:4px" class="iqart">'+artHtml+'</p>':'')<p class="big" style="font-size:38px;margin:4px">'+escH(word)+'</p>';
+  if(!micOk){inner+='<p style="color:#666;font-size:15px">التسجيل يحتاج إلى موافقة ولي الأمر من إعدادات الأهل. يبقى التسجيل على الجهاز فقط.</p><button class="btn" data-iqsay="'+escH(word)+'">اسمع الكلمة</button><button class="btn light" data-iqrec="close">إغلاق</button>';}
+  else{inner+='<button class="btn" data-iqsay="'+escH(word)+'">اسمع الكلمة</button> <button class="btn peach" data-iqrec="rec">سجّل صوتك</button> <button class="btn light" data-iqrec="stop" hidden id="iqrecStop">إيقاف</button><div style="margin-top:8px"><button class="btn light" data-iqrec="play" hidden id="iqrecPlay">اسمع تسجيلك</button> <button class="btn light" data-iqrec="again" hidden id="iqrecAgain">إعادة</button></div><p class="note" style="margin-top:8px">اسمع الكلمة ثم سجّل صوتك وقارن بنفسك. لا يُرسل التسجيل ولا يُحفظ.</p><button class="btn light" data-iqrec="close">إغلاق</button>';}
+  o.innerHTML='<div class="card">'+inner+'</div>';
+  document.body.appendChild(o);
+  recState={word:word,url:null,rec:null,stream:null};
+}
+if(V.album){var _va=V.album; V.album=function(a){var h=_va(a);
+  return h.replace(/<button class="tile t-gr" data-say="([^"]*)"><span style="font-size:44px">([^<]*)<\/span>/g,function(all,w,em){
+    return '<button class="tile t-gr" data-say="'+w+'"><span style="font-size:44px">'+em+'</span><i class="iqrec-chip" data-iqrec-open="'+w+'" title="سجّل صوتك"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#5c3d05" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#5c3d05" stroke="none"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 17v4"/></svg></i>';});};}
+
+/* ---------- F4: sticker at game-round end ---------- */
+var STICKERS=[
+ ['نجمة ذهبية','<svg viewBox="0 0 80 80"><defs><linearGradient id="stg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE49A"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs><path d="M40 6 L49 30 L74 31 L54 46 L61 71 L40 56 L19 71 L26 46 L6 31 L31 30Z" fill="url(#stg1)" stroke="#B97A12" stroke-width="3" stroke-linejoin="round"/></svg>'],
+ ['صاروخ','<svg viewBox="0 0 80 80"><path d="M40 4 Q58 22 56 44 L44 60 L36 60 L24 44 Q22 22 40 4Z" fill="#8FB6F2" stroke="#3D63B8" stroke-width="3"/><circle cx="40" cy="30" r="8" fill="#fff" stroke="#3D63B8" stroke-width="3"/><path d="M28 48 L16 62 L28 58Z" fill="#F2A93B" stroke="#B97A12" stroke-width="2"/><path d="M52 48 L64 62 L52 58Z" fill="#F2A93B" stroke="#B97A12" stroke-width="2"/><path d="M36 62 Q40 74 44 62Z" fill="#F2C14E"/></svg>'],
+ ['قوس قزح','<svg viewBox="0 0 80 80"><path d="M10 58 A30 30 0 0 1 70 58" fill="none" stroke="#E0576B" stroke-width="7"/><path d="M18 58 A22 22 0 0 1 62 58" fill="none" stroke="#F2A93B" stroke-width="7"/><path d="M26 58 A14 14 0 0 1 54 58" fill="none" stroke="#8FB6F2" stroke-width="7"/><ellipse cx="14" cy="62" rx="10" ry="7" fill="#fff" stroke="#bbb"/><ellipse cx="66" cy="62" rx="10" ry="7" fill="#fff" stroke="#bbb"/></svg>'],
+ ['فراشة','<svg viewBox="0 0 80 80"><ellipse cx="24" cy="32" rx="16" ry="18" fill="#C79BF2" stroke="#7A4FB8" stroke-width="3"/><ellipse cx="56" cy="32" rx="16" ry="18" fill="#8FD8B0" stroke="#2F8B5C" stroke-width="3"/><ellipse cx="26" cy="54" rx="12" ry="12" fill="#8FD8B0" stroke="#2F8B5C" stroke-width="3"/><ellipse cx="54" cy="54" rx="12" ry="12" fill="#C79BF2" stroke="#7A4FB8" stroke-width="3"/><rect x="36" y="18" width="8" height="46" rx="4" fill="#5b4636"/><path d="M38 18 Q32 8 26 8 M42 18 Q48 8 54 8" stroke="#5b4636" stroke-width="3" fill="none"/></svg>'],
+ ['بالون','<svg viewBox="0 0 80 80"><ellipse cx="40" cy="30" rx="22" ry="26" fill="#F28BA0" stroke="#B84A62" stroke-width="3"/><path d="M40 56 L36 64 L44 64Z" fill="#B84A62"/><path d="M40 64 Q46 70 40 78" stroke="#888" stroke-width="2.5" fill="none"/><ellipse cx="32" cy="22" rx="6" ry="9" fill="#fff" opacity=".45"/></svg>'],
+ ['تاج','<svg viewBox="0 0 80 80"><path d="M12 58 L16 26 L30 42 L40 18 L50 42 L64 26 L68 58Z" fill="#F2C14E" stroke="#B97A12" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="58" width="56" height="10" rx="4" fill="#F2A93B" stroke="#B97A12" stroke-width="2.5"/><circle cx="40" cy="12" r="5" fill="#E0576B"/><circle cx="16" cy="22" r="4" fill="#8FB6F2"/><circle cx="64" cy="22" r="4" fill="#8FD8B0"/></svg>']
+];
+var lastStickerRound=null;
+function gameEndCheck(){
+  var btns=document.querySelectorAll('[data-x^="gs:"]');
+  var endCard=null;
+  for(var i=0;i<btns.length;i++){var c=btns[i].closest('.card'); if(c&&/من ١٠/.test(c.textContent)){endCard=c;break;}}
+  if(!endCard){lastStickerRound=null;return;}
+  if(lastStickerRound===endCard)return;
+  var m=endCard.textContent.match(/([٠-٩]+) من ١٠/); if(!m)return;
+  var ok=parseInt(ar2e(m[1]),10);
+  lastStickerRound=endCard;
+  if(ok<7)return;
+  var s=load(); s.iqStickers=s.iqStickers||[];
+  var pick=STICKERS[s.iqStickers.length%STICKERS.length];
+  s.iqStickers.push(pick[0]); save();
+  var o=document.createElement('div'); o.className='iqstk'; o.id='iqstk-ovl';
+  o.innerHTML='<div class="card"><div style="width:120px;margin:0 auto">'+pick[1]+'</div><b style="font-size:22px;color:#6b5310">ملصق جديد!</b><p style="margin:6px 0">حصلت على ملصق «'+pick[0]+'» لأنك أجبت عن '+arD(ok)+' من ١٠ إجابات صحيحة.</p><p style="color:#888;font-size:14px">مجموعتك: '+arD(s.iqStickers.length)+' ملصقًا</p><button class="btn peach" data-iqstk="close">أكمل</button></div>';
+  document.body.appendChild(o);
+}
+/* gallery on games2 */
+if(V.games2){var _vg=V.games2; V.games2=function(a){var h=_vg(a);var s=load();var st2=s.iqStickers||[];
+  if(!st2.length)return h;
+  var row='<div class="card flat"><b>ملصقاتي ('+arD(st2.length)+')</b><div class="iqstick-row">'+st2.map(function(n){for(var i=0;i<STICKERS.length;i++)if(STICKERS[i][0]===n)return '<span title="'+n+'">'+STICKERS[i][1]+'</span>';return '';}).join('')+'</div></div>';
+  return h.replace('<main>','<main>'+row);};}
+
+/* ---------- F5: WhatsApp weekly report share ---------- */
+if(V.parents){var _vp=V.parents; V.parents=function(a){var h=_vp(a);
+  var btn='<button class="btn" id="iqwa">مشاركة التقرير عبر واتساب</button>';
+  if(h.indexOf('id="wcopy"')>=0){return h.replace(/<button class="btn" id="wcopy">[^<]*<\/button>/,function(x){return x+btn;});}
+  return h;};}
+
+/* ---------- F6: karaoke verse highlighting ---------- */
+var mapP=null;
+function getMap(){if(!mapP){mapP=fetch('map.json').then(function(r){return r.json();}).catch(function(){return {};});}return mapP;}
+var karaTimer=null;
+function karaStop(){if(karaTimer){clearInterval(karaTimer);karaTimer=null;} document.querySelectorAll('.rl.iqk').forEach(function(el){el.classList.remove('iqk');});}
+var _chant=window.__chant;
+window.__chant=function(lines,isEn){
+  var verses=document.querySelectorAll('p.rl');
+  if(isEn||!verses.length||verses.length!==lines.length||!window.__clipPlan){karaStop();if(_chant)_chant(lines,isEn);return;}
+  var joined=lines.join('. ');
+  var ids; try{ids=window.__clipPlan(joined);}catch(e){ids=null;}
+  if(!ids||ids.length!==1){karaStop();if(_chant)_chant(lines,isEn);return;}
+  getMap().then(function(mp){
+    var file=mp[ids[0]];
+    /* find map value: map may be key->file or id->file; plan returned an id, look up filename */
+    if(!file){for(var k in mp){if(k===ids[0]){file=mp[k];break;}}}
+    if(!file){ /* maybe ids are filenames already */ file=ids[0]; }
+    var src=/\.mp3$/.test(file)?file:('audio/ar/'+file+'.mp3');
+    var probe=new Audio(); probe.preload='metadata'; probe.src=src;
+    var started=false;
+    probe.addEventListener('loadedmetadata',function(){
+      started=true;
+      var dur=probe.duration; if(!dur||!isFinite(dur))return;
+      var lens=lines.map(function(l){return l.replace(/\s+/g,'').length;});
+      var tot=lens.reduce(function(a,b){return a+b;},0)||1;
+      var start=Date.now();
+      karaStop();
+      karaTimer=setInterval(function(){
+        var f=(Date.now()-start)/(dur*1000);
+        if(f>=1){karaStop();return;}
+        var acc=0,cur=0;
+        for(var i=0;i<lens.length;i++){acc+=lens[i]/tot; if(f<=acc){cur=i;break;} cur=i;}
+        verses.forEach(function(v,vi){v.classList.toggle('iqk',vi===cur);});
+      },150);
+      if(_chant)_chant(lines,isEn);
+    });
+    probe.addEventListener('error',function(){karaStop();if(_chant)_chant(lines,isEn);});
+    setTimeout(function(){if(!started&&!probe.duration){/* metadata stuck */}},4000);
+  }).catch(function(){karaStop();if(_chant)_chant(lines,isEn);});
+};
+var _clipStop=window.__clipStop;
+window.__clipStop=function(){karaStop(); if(_clipStop)_clipStop();};
+
+/* ---------- delegation ---------- */
+document.addEventListener('click',function(e){
+  var q=e.target.closest('[data-iqrec-open]');
+  if(q){e.stopPropagation();e.preventDefault();var tile=q.closest('button');var im=tile?tile.querySelector('img'):null;openRec(q.getAttribute('data-iqrec-open'),im?im.outerHTML:'');return;}
+  var s2=e.target.closest('[data-iqses]');
+  if(s2){var c=s2.getAttribute('data-iqses');
+    if(c==='start'){sesSet({i:0});location.hash=STEPS[0][0];sesChip();}
+    else if(c==='next'){sesAdvance();}
+    else if(c==='stop'){sesSet(null);sesChip();}
+    return;}
+  var sy=e.target.closest('[data-iqsay]');
+  if(sy){var w=sy.getAttribute('data-iqsay'); if(window.__clip)window.__clip(w); return;}
+  var r=e.target.closest('[data-iqrec]');
+  if(r){var c2=r.getAttribute('data-iqrec');
+    if(c2==='close'){closeRec();}
+    else if(c2==='rec'){
+      if(!navigator.mediaDevices||!window.MediaRecorder)return;
+      navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+        var chunks=[],rec=new MediaRecorder(stream);
+        if(recState){recState.rec=rec;recState.stream=stream;}
+        rec.ondataavailable=function(ev){chunks.push(ev.data);};
+        rec.onstop=function(){stream.getTracks().forEach(function(t){t.stop();});
+          var blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});
+          if(recState){if(recState.url)try{URL.revokeObjectURL(recState.url);}catch(e){}
+            recState.url=URL.createObjectURL(blob);
+            var p=document.getElementById('iqrecPlay'),g=document.getElementById('iqrecAgain'),sp=document.getElementById('iqrecStop');
+            if(p)p.hidden=false; if(g)g.hidden=false; if(sp)sp.hidden=true;}
+        };
+        rec.start();
+        var sp=document.getElementById('iqrecStop'); if(sp)sp.hidden=false;
+      }).catch(function(){});
+    }
+    else if(c2==='stop'){if(recState&&recState.rec&&recState.rec.state==='recording')recState.rec.stop();}
+    else if(c2==='play'){if(recState&&recState.url){new Audio(recState.url).play();}}
+    else if(c2==='again'){if(recState){if(recState.url){try{URL.revokeObjectURL(recState.url);}catch(e){}recState.url=null;} var p=document.getElementById('iqrecPlay'),g=document.getElementById('iqrecAgain'); if(p)p.hidden=true; if(g)g.hidden=true;}}
+    return;}
+  var sk=e.target.closest('[data-iqstk]');
+  if(sk){var o=document.getElementById('iqstk-ovl'); if(o)o.remove(); return;}
+  if(e.target&&e.target.id==='iqrec-ovl'){closeRec();return;}
+  if(e.target&&e.target.id==='iqwa'){
+    var rep=document.getElementById('wrep');
+    var txt=rep?rep.innerText.trim():'';
+    if(!txt){var s3=load(); txt='التقرير الأسبوعي — تطبيق اقرأ معي\nالمستوى: '+arD(s3.level||1)+' من ٤\nالنجوم: '+arD(s3.stars||0);}
+    txt+='\n\nإعداد ومراجعة د. هند أحمد • طبيبة تخاطب';
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+    return;}
+},true);
+
+/* ---------- polling loop ---------- */
+setInterval(function(){
+  try{sesChip();}catch(e){}
+  try{learnInject();}catch(e){}
+  try{gameEndCheck();}catch(e){}
+},700);
+})();
+</script>
