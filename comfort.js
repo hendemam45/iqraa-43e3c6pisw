@@ -95,7 +95,7 @@
     document.body.classList.toggle('cmf-rl', on);
     if (!on) return;
     var nv = document.querySelector('nav.bar'); mv.style.bottom = (nv ? Math.round(nv.getBoundingClientRect().height) : 0) + 'px';
-    if (sf !== lastSurf) { lastSurf = sf; cur = 0; setTimeout(reveal, 50); }
+    if (sf !== lastSurf) { lastSurf = sf; cur = 0; setTimeout(reveal, 50); setTimeout(reveal, 500); setTimeout(reveal, 1300); }
     var L = lines(sf);
     if (!L.length) { ov.style.display = 'none'; mv.style.display = 'none'; return; }
     if (cur >= L.length) cur = L.length - 1;
@@ -110,7 +110,9 @@
     var sf = surface(); if (!sf) return;
     var L = lines(sf); if (!L[cur]) return;
     var sy = window.pageYOffset, vh = window.innerHeight, t = L[cur].t - sy, b = L[cur].b - sy;
-    if (t < 70 || b > vh - 110) window.scrollTo({ top: Math.max(0, L[cur].t - vh * 0.35), behavior: 'smooth' });
+    var lim = vh - 110, mvr = document.getElementById('cmf-mv');
+    if (mvr && mvr.style.display !== 'none') lim = mvr.getBoundingClientRect().top - 14;
+    if (t < 70 || b > lim) window.scrollTo({ top: Math.max(0, L[cur].t - Math.min(vh * 0.35, Math.max(80, lim - (L[cur].b - L[cur].t) - 40))), behavior: 'smooth' });
   }
   function move(d) { var sf = surface(); if (!sf) return; var n = lines(sf).length; cur = Math.max(0, Math.min(n - 1, cur + d)); draw(); reveal(); }
   function nearest(y) {
