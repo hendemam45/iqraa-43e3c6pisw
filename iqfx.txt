@@ -285,3 +285,68 @@ setInterval(function(){
 })();
 
 ;(function(){try{var s=document.createElement('script');s.src='care.js?v=1';document.body.appendChild(s)}catch(e){}})();
+
+/* ---------- repeated reading: اقرأها تاني ---------- */
+;(function(){
+  var A=window.__app||{}, V=A.V; if(!V||window.__rr) return; window.__rr=1;
+  var load=A.load||function(){return{}}; var save=A.save||function(){};
+  function arD(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+  function fmt(ms){var t=Math.max(0,Math.round(ms/1000)),m=Math.floor(t/60),s=t%60;return arD(m)+':'+(s<10?'٠':'')+arD(s);}
+  function keyOf(t){var h=0,k=String(t||'');for(var i=0;i<k.length;i++){h=(h*31+k.charCodeAt(i))|0;}return 'k'+(h>>>0);}
+  function currentKey(){
+    var m=(location.hash||'').match(/^#\/stories\/(\d+)/);
+    if(m) return 'story'+m[1];
+    var ta=document.getElementById('rtext');
+    return keyOf(ta?ta.value:(load().readerText||''));
+  }
+  function bestLine(k){var s=load(),rec=(s.rr||{})[k];return rec&&rec.best?('<span class="rr-best">أفضل زمن لك: '+fmt(rec.best)+'</span>'):'';}
+  function card(k){
+    return '<div class="card flat noprint" id="rrCard"><b>اقرأها تاني</b>'
+      +'<p class="rr-sub">اقرأ النص بصوت واضح. الوقت يُحسب لك وحدك، ولا يُقارن بغيرك.</p>'
+      +'<div id="rrBox"><button class="btn peach" onclick="RR.start()">ابدأ القراءة</button>'+bestLine(k)+'</div></div>';
+  }
+  var st=document.createElement('style');
+  st.textContent='.rr-sub{color:#5d6b60;font-size:15px;line-height:1.9;margin:4px 0 10px}'
+   +'.rr-time{font-size:34px;font-weight:800;color:#45704B;text-align:center;direction:ltr;letter-spacing:1px;margin:2px 0 8px}'
+   +'.rr-line{font-size:15px;line-height:1.9;color:#3d4b40;text-align:center;margin:0 0 8px}'
+   +'.rr-best{display:block;text-align:center;color:#6E7F72;font-size:14px;margin-top:8px}'
+   +'#rrBox .btn{width:100%;margin-top:4px}';
+  document.head.appendChild(st);
+
+  var T=null,startAt=0,curKey='';
+  window.RR={
+    start:function(){
+      var box=document.getElementById('rrBox'); if(!box) return;
+      curKey=currentKey(); startAt=Date.now();
+      box.innerHTML='<div class="rr-time" id="rrTime">٠:٠٠</div><button class="btn light" onclick="RR.stop()">خلصت</button><p class="rr-line">الوقت يمشي… اقرأ بصوت واضح.</p>';
+      if(T) clearInterval(T);
+      T=setInterval(function(){var e=document.getElementById('rrTime');if(e)e.textContent=fmt(Date.now()-startAt);},250);
+    },
+    stop:function(){
+      if(!startAt) return;
+      var el=Date.now()-startAt; startAt=0;
+      if(T){clearInterval(T);T=null;}
+      var s=load(); s.rr=s.rr||{};
+      var rec=s.rr[curKey]||{};
+      var prev=rec.last||0, best=rec.best?Math.min(rec.best,el):el;
+      rec.last=el; rec.best=best; rec.n=(rec.n||0)+1; s.rr[curKey]=rec; save();
+      var box=document.getElementById('rrBox'); if(!box) return;
+      var line=!prev?('هذه أول قراءة لهذا النص.')
+        :(el<prev-500?('أسرع من المرة السابقة بـ'+fmt(prev-el)+'.')
+        :(el>prev+500?('أبطأ قليلًا من المرة السابقة. اقرأها مرة أخرى بهدوء.')
+        :('نفس زمن المرة السابقة تقريبًا.')));
+      box.innerHTML='<div class="rr-time">'+fmt(el)+'</div><p class="rr-line">'+line+'</p>'
+        +'<span class="rr-best">أفضل زمن لك: '+fmt(best)+'</span>'
+        +'<button class="btn peach" onclick="RR.start()">اقرأها تاني</button>';
+    }
+  };
+
+  var wR=V.reader;
+  if(wR) V.reader=function(){ var k=keyOf(load().readerText||''); return String(wR.apply(this,arguments)).replace('<div id="rout"></div>',card(k)+'<div id="rout"></div>'); };
+  var wS=V.stories;
+  if(wS) V.stories=function(arg){
+    var h=String(wS.apply(this,arguments));
+    if(arg===undefined||arg==='') return h;
+    return h.replace('<div id="rout">',card('story'+arg)+'<div id="rout">');
+  };
+})();
