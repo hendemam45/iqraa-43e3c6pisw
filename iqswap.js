@@ -1,12 +1,18 @@
 (function(){
+  if(window.__IQSWAP===3) return;
+  window.__IQSWAP = 3;
   function MAP(){ return window.__IQ3 || {}; }
+  function resolve(v){
+    var s = String(v == null ? '' : v);
+    var m = s.match(/(\d+)-(c\d{3})\.(png|jpg|jpeg|webp)/i);
+    if(!m) return null;
+    var map = MAP(), k = m[2];
+    return map[k] ? map[k] : null;
+  }
   function fix(img){
     try{
-      var s = img.getAttribute('src') || '';
-      var m = s.match(/(\d+-c(\d{3}))\.(png|jpg|jpeg|webp)/i);
-      if(!m) return;
-      var k = 'c' + m[2], map = MAP();
-      if(map[k] && img.getAttribute('src') !== map[k]){ img.setAttribute('src', map[k]); }
+      var r = resolve(img.getAttribute('src'));
+      if(r && img.getAttribute('src') !== r) img.setAttribute('src', r);
     }catch(e){}
   }
   function scan(root){
@@ -15,23 +21,26 @@
       for(var i=0;i<imgs.length;i++) fix(imgs[i]);
     }catch(e){}
   }
-  var obs = null;
-  function attach(){
-    try{
-      if(obs) obs.disconnect();
-      obs = new MutationObserver(function(muts){
-        for(var i=0;i<muts.length;i++){
-          var t = muts[i].target;
-          if(t && t.tagName === 'IMG') fix(t);
-          var added = muts[i].addedNodes || [];
-          for(var j=0;j<added.length;j++) if(added[j].nodeType === 1) scan(added[j]);
-        }
+  try{
+    var d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    if(d && d.set){
+      Object.defineProperty(HTMLImageElement.prototype, 'src', {
+        configurable:true, enumerable:d.enumerable,
+        get:function(){ return d.get.call(this); },
+        set:function(v){ var r = resolve(v); d.set.call(this, r || v); }
       });
-      obs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
-    }catch(e){}
-  }
-  attach();
-  setInterval(function(){ scan(document); }, 500);
-  document.addEventListener('click', function(){ setTimeout(function(){ scan(document); }, 120); }, true);
-  window.__IQSWAP = 1;
+    }
+  }catch(e){}
+  try{
+    var sa = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function(n, v){
+      if(this && this.tagName === 'IMG' && String(n).toLowerCase() === 'src'){
+        var r = resolve(v); if(r) v = r;
+      }
+      return sa.call(this, n, v);
+    };
+  }catch(e){}
+  scan(document);
+  setInterval(function(){ scan(document); }, 700);
+  document.addEventListener('click', function(){ setTimeout(function(){ scan(document); }, 150); }, true);
 })();
