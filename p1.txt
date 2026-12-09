@@ -1649,11 +1649,11 @@ header.top:not(.hero){padding-top:50px!important}
     const i = Math.max(0, Math.min(X.ALBUM.length - 1, +arg || 0)), cat = X.ALBUM[i];
     const total = X.ALBUM.reduce((t, c) => t + c.words.length, 0);
     return A.head('ألبوم الكلمات', AR(total) + ' كلمة مصورة', true) + `<main>
-    <div class="card flat"><div class="chips" style="justify-content:flex-start">${X.ALBUM.map((c, k) => `<button class="btn ${k === i ? '' : 'light'}" style="font-size:15px;padding:6px 14px" data-go="#/album/${k}">${c.icon} ${c.name}</button>`).join('')}</div></div>
-    <div class="card flat"><b>${cat.icon} ${cat.name} (${AR(cat.words.length)})</b><span style="color:#666;font-size:15px">اضغط على الكلمة لتسمعها، ثم اقرأها بصوتك.</span>
+    <div class="card flat"><div class="chips" style="justify-content:flex-start">${X.ALBUM.map((c, k) => `<button class="btn ${k === i ? '' : 'light'}" style="font-size:15px;padding:6px 14px" data-go="#/album/${k}">${c.name}</button>`).join('')}</div></div>
+    <div class="card flat"><b>${cat.name} (${AR(cat.words.length)})</b><span style="color:#666;font-size:15px">اضغط على الكلمة لتسمعها، ثم اقرأها بصوتك.</span>
       <div class="grid" style="margin-top:10px">${cat.words.map(w => `<button class="tile t-gr" data-say="${esc(strip(w[0]))}"><span style="font-size:44px">${w[1]}</span><b style="font-size:22px;color:#2d3b2f">${esc(w[0])}</b></button>`).join('')}</div>
-      <button class="btn" data-x="pcards:${i}">🖨️ طباعة بطاقات هذا القسم</button><button class="btn peach" data-go="#/games2">العب بالكلمات</button></div>
-    <div class="pm-target"><h2 style="text-align:center">${cat.icon} ${cat.name}</h2><div class="pcards">${cat.words.map(w => `<div class="pc"><div class="pe">${w[1]}</div><div class="pw">${esc(w[0])}</div></div>`).join('')}</div></div></main>`;
+      <button class="btn" data-x="pcards:${i}">طباعة بطاقات هذا القسم</button><button class="btn peach" data-go="#/games2">العب بالكلمات</button></div>
+    <div class="pm-target"><h2 style="text-align:center">${cat.name}</h2><div class="pcards">${cat.words.map(w => `<div class="pc"><div class="pe">${w[1]}</div><div class="pw">${esc(w[0])}</div></div>`).join('')}</div></div></main>`;
   };
 
   // ---------- rhymes ----------
