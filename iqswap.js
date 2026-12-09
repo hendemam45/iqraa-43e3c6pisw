@@ -1,7 +1,7 @@
 (function(){
-  if(window.__IQSWAP===3) return;
-  window.__IQSWAP = 3;
-  function MAP(){ return window.__IQ3 || {}; }
+  if(window.__IQSWAP===4) return;
+  window.__IQSWAP = 4;
+  function MAP(){ return window.__IQ4 || window.__IQ3 || {}; }
   function resolve(v){
     var s = String(v == null ? '' : v);
     var m = s.match(/(\d+)-(c\d{3})\.(png|jpg|jpeg|webp)/i);
