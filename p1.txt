@@ -842,7 +842,6 @@ header.top:not(.hero){padding-top:50px!important}
     on('photoBtn', 'click', () => {
       const n = document.getElementById('ocrNote');
       if (!load().pref.camOK) { n.hidden = false; n.textContent = 'تصوير الصفحة يحتاج إلى موافقة ولي الأمر. يمكن تفعيلها من: الأهل ← الإعدادات والموافقات.'; return; }
-      if (navigator.onLine === false) { n.hidden = false; n.textContent = 'قراءة الصور تحتاج إلى اتصال بالإنترنت. اتصل بالشبكة وحاول مرة أخرى، أو اكتب النص يدويًا.'; return; }
       document.getElementById('photo').click();
     });
     on('photo', 'change', e => ocr(e.target.files[0]));
@@ -850,15 +849,16 @@ header.top:not(.hero){padding-top:50px!important}
   function ocr(file) {
     if (!file) return;
     const note = document.getElementById('ocrNote'); note.hidden = false;
-    note.textContent = 'جارٍ قراءة الصورة... (تحتاج إلى الإنترنت في المرة الأولى)';
-    const run = () => window.Tesseract.recognize(file, 'ara').then(res => {
+    note.textContent = 'جارٍ قراءة الصورة...';
+    const TOPT = { workerPath: './vendor/tesseract/worker.min.js', corePath: './vendor/tesseract/core', langPath: './vendor/tesseract/lang', gzip: true };
+    const run = () => window.Tesseract.recognize(file, 'ara', TOPT).then(res => {
       document.getElementById('rtext').value = res.data.text.replace(/\n{2,}/g, '\n').trim();
       note.textContent = 'تمت القراءة. راجع النص وصحّح أي خطأ قبل القراءة.'; renderReader();
     }).catch(() => { note.textContent = 'تعذرت قراءة الصورة. اكتب النص يدويًا.'; });
     if (window.Tesseract) return run();
     const sc = document.createElement('script');
-    sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-    sc.onload = run; sc.onerror = () => { note.textContent = 'تعذر تحميل أداة قراءة الصور. تأكد من الاتصال بالإنترنت وحاول مرة أخرى بالضغط على تصوير، أو اكتب النص يدويًا.'; };
+    sc.src = './vendor/tesseract/tesseract.min.js';
+    sc.onload = run; sc.onerror = () => { note.textContent = 'تعذر تحميل أداة قراءة الصور. أعد تحميل الصفحة وحاول مرة أخرى بالضغط على تصوير، أو اكتب النص يدويًا.'; };
     document.head.appendChild(sc);
   }
 
@@ -1364,19 +1364,19 @@ header.top:not(.hero){padding-top:50px!important}
     const cp = (t) => { try { navigator.clipboard.writeText(t); } catch (e) { /* ignore */ } };
     document.getElementById('wcopy').onclick = () => cp(reportText());
     document.getElementById('scopy').onclick = () => cp(letterText());
-    document.getElementById('reset').onclick = () => { if (confirm('مسح كل البيانات؟')) { mem = null; localStorage.removeItem(KEY); route(); } };
+    document.getElementById('reset').onclick = () => { if (confirm((typeof lang === 'function' && lang() === 'en') ? 'Delete the reading progress stored by "Read Easy" on this device? Other apps are not affected. This cannot be undone.' : 'حذف تقدّم القراءة المحفوظ لتطبيق «اقرأ معي» على هذا الجهاز؟ التطبيقات الأخرى لن تتأثر. لا يمكن التراجع عن هذا.')) { mem = null; try { localStorage.removeItem('readeasy_v1'); localStorage.removeItem('iq.comfort.v1'); sessionStorage.removeItem('iqses_v1'); sessionStorage.removeItem('__rl9'); } catch (e) { /* ignore */ } route(); } };
   }
 
   // ---------- router ----------
   // ---------- extras: parent area, dashboard, settings, store, voice, privacy ----------
-  const GATED = ['parents', 'dashboard', 'settings'];
+  const GATED = ['parents', 'dashboard', 'settings', 'e-parents'];
   let gateUntil = 0, GATE = null;
   const gateOk = () => Date.now() < gateUntil;
   function gateView(target) {
     const a = 3 + Math.floor(Math.random() * 6), b = 3 + Math.floor(Math.random() * 6), ans = a + b;
     const opts = L.shuffle([ans, ans + 1, ans - 2, ans + 3]);
     GATE = { ans, target };
-    return head('منطقة الأهل', 'هذه الصفحة للكبار فقط', true) + `<main><div class="card flat"><b>سؤال سريع للتأكد من أنك ولي الأمر</b><p style="font-size:26px;text-align:center">${a} + ${b} = ؟</p><div class="opts">${opts.map(o => `<button class="opt" data-gate="${o}">${o}</button>`).join('')}</div></div></main>`;
+    return head((typeof lang === 'function' && lang() === 'en') ? 'Parents area' : 'منطقة الأهل', (typeof lang === 'function' && lang() === 'en') ? 'Adults only' : 'هذه الصفحة للكبار فقط', true) + `<main><div class="card flat"><b>${(typeof lang === 'function' && lang() === 'en') ? 'Quick check that you are the parent' : 'سؤال سريع للتأكد من أنك ولي الأمر'}</b><p style="font-size:26px;text-align:center">${a} + ${b} = ؟</p><div class="opts">${opts.map(o => `<button class="opt" data-gate="${o}">${o}</button>`).join('')}</div></div></main>`;
   }
   const SKILLS = { letters: 'تمييز الحروف', syllables: 'تركيب المقاطع وقراءة الكلمات', phonics: 'الوعي الصوتي', games: 'الانتباه والذاكرة', stories: 'فهم المقروء', reader: 'القراءة الملونة' };
   function skillRows(s) {
@@ -1444,7 +1444,7 @@ header.top:not(.hero){padding-top:50px!important}
   }
   V.privacy = function () {
     return head('سياسة الخصوصية', 'مكتوبة ببساطة', true) + `<main><div class="card flat"><ul style="padding-right:20px;line-height:2">
-      <li>التطبيق بدون حساب وبدون إعلانات وبدون روابط خارجية.</li>
+      <li>التطبيق بدون حساب وبدون إعلانات، ولا يفتح أي رابط خارجي من تلقاء نفسه.</li>
       <li>كل التقدم محفوظ على جهازك فقط. لا نجمع بيانات الطفل ولا نرسلها إلى أي خادم.</li>
       <li>الكاميرا والميكروفون مغلقان حتى يوافق ولي الأمر من إعدادات الأهل، ويمكن إيقافهما في أي وقت.</li>
       <li>تُقرأ الصور على الجهاز. في أول مرة قد يحمّل التطبيق أداة القراءة من الإنترنت دون أن يرسل الصورة.</li>

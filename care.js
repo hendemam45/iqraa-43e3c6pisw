@@ -4,6 +4,7 @@
 if(window.__care)return;window.__care=1;
 var P=location.pathname.toLowerCase();
 var APP=/iqraa/.test(P)?'iqraa':/tawasol/.test(P)?'tawasol':/buthoor/.test(P)?'buthoor':/qamoos/.test(P)?'qamoos':/taleeq/.test(P)?'taleeq':'tawasol';
+var HIT=/iqraa|tawasol|buthoor|qamoos|taleeq/.test(P);
 var NAMES={iqraa:'اقرأ معي',tawasol:'تواصل طفلي',buthoor:'بذور الكلام',qamoos:'قاموس طفلي',taleeq:'طليق'};
 var GOALS={
 iqraa:['تمييز الحروف وأصواتها','القراءة المقطعية','الفهم القرائي'],
@@ -330,7 +331,7 @@ var n=document.createElement('div');n.style.cssText='position:fixed;top:66px;lef
 n.innerHTML='<span>خطة اليوم لـ'+esc(c.name)+' جاهزة في ركن الأسرة (٥ إلى ١٠ دقائق).</span> <button class="cr-b s" style="min-height:44px">لاحقًا</button>';n.querySelector('button').onclick=function(){n.remove()};document.body.appendChild(n);setTimeout(function(){n.remove()},9000)}
 
 function init(){fab();setTimeout(remind,2500)}
-;(function(){try{if(!('serviceWorker' in navigator))return;if(APP==='qamoos'||APP==='taleeq'||APP==='tawasol'){navigator.serviceWorker.register('cr-sw.js').catch(function(){})}}catch(e){}})();
+;(function(){try{if(!('serviceWorker' in navigator))return;if(HIT&&(APP==='qamoos'||APP==='taleeq'||APP==='tawasol')){navigator.serviceWorker.register('cr-sw.js').catch(function(){})}}catch(e){}})();
 window.__care={open:open,S:function(){return S}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
