@@ -6,7 +6,7 @@ body{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;background:var(
 header.top{background:linear-gradient(#8FBF96,#6FA377);color:#fff;padding:22px 22px 40px;border-radius:0 0 34px 34px}
 header.top small{opacity:.95}header.top h1{font-size:30px;margin-top:4px;text-shadow:0 2px 0 var(--dg)}
 .pill{direction:ltr;display:inline-block;background:linear-gradient(#FFE6C0,#FFCB8A);color:#6b4a1f;border-radius:30px;padding:6px 20px;font-weight:700;margin-top:12px;box-shadow:0 4px 0 #D9A15E,0 8px 12px #0003;letter-spacing:1px}
-.back{background:none;border:0;color:#fff;font:inherit;font-size:16px;margin-bottom:6px;cursor:pointer}
+.back{background:none;border:0;color:#fff;font:inherit;font-size:16px;margin-bottom:6px;cursor:pointer;min-height:44px;min-width:44px;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center}
 main{padding:0 18px}
 .card{background:#fff;border-radius:26px;padding:18px;margin:-22px 0 16px;box-shadow:0 4px 12px #0001;display:flex;gap:16px;align-items:center}
 .card.flat{margin:14px 0;display:block}
@@ -184,7 +184,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
 #app{padding-bottom:190px!important}
 main{padding-bottom:40px}
 nav.bar{height:calc(92px + env(safe-area-inset-bottom,0px))!important;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
-nav.bar a{line-height:1.3!important;font-size:13px;padding:2px 0;white-space:nowrap}
+nav.bar a{line-height:1.3!important;font-size:13px;padding:2px 0;white-space:nowrap;min-width:44px}
 nav.bar a *{line-height:1.3!important}
 .btn,.opt,.chips .btn,.seg .btn{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:center;line-height:1.7!important}
 .chips,.seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -1722,3 +1722,6 @@ header.top:not(.hero){padding-top:50px!important}
     return A.head('ألعاب إضافية', 'أربع ألعاب جديدة للكلمات', true) + `<main><div class="note">الألعاب للتمرين والمتعة، وليست علاجًا. كل جولة عشر أسئلة.</div><div id="xg">${Object.keys(GAMES).map(k => `<div class="card flat"><b>${GAMES[k][0]} ${GAMES[k][1]}</b><span style="color:#666;font-size:15px">${GAMES[k][2]}</span><br><button class="btn peach" data-x="gs:${k}">ابدأ</button></div>`).join('')}</div></main>`;
   };
   const xg = () => document.getElementById('xg');
+
+/* accessibility: 44px minimum touch targets */
+#langpill button{min-height:44px;min-width:44px}
