@@ -557,7 +557,7 @@
     else if (cmd === 'set') { const p = arg.split(':'); const s = S(); s[p[0]] = p[1]; persist(); A.route(); }
     else if (cmd === 'rate') { const s = S(); s.pref.rate = +arg; persist(); A.route(); }
     else if (cmd === 'print') { document.body.classList.add('pm'); const off = () => { document.body.classList.remove('pm'); window.removeEventListener('afterprint', off); }; window.addEventListener('afterprint', off); setTimeout(() => { try { window.print(); } catch (x) { /* ignore */ } }, 50); }
-    else if (cmd === 'reset') { if (confirm('Clear all progress and data on this device?')) { try { localStorage.clear(); } catch (x) { /* ignore */ } location.reload(); } }
+    else if (cmd === 'reset') { if (confirm((typeof lang === 'function' && lang() === 'en') ? 'Delete the reading progress stored by "Read Easy" on this device? Other apps are not affected. This cannot be undone.' : 'حذف تقدّم القراءة المحفوظ لتطبيق «اقرأ معي» على هذا الجهاز؟ التطبيقات الأخرى لن تتأثر. لا يمكن التراجع عن هذا.')) { try { localStorage.removeItem('readeasy_v1'); localStorage.removeItem('iq.comfort.v1'); sessionStorage.removeItem('iqses_v1'); sessionStorage.removeItem('__rl9'); } catch (x) { /* ignore */ } location.reload(); } }
   });
   function sl() {
     const st = G.st, el = document.getElementById('esl'); if (!el) return;
