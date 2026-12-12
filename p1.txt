@@ -6,7 +6,7 @@ body{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;background:var(
 header.top{background:linear-gradient(#8FBF96,#6FA377);color:#fff;padding:22px 22px 40px;border-radius:0 0 34px 34px}
 header.top small{opacity:.95}header.top h1{font-size:30px;margin-top:4px;text-shadow:0 2px 0 var(--dg)}
 .pill{direction:ltr;display:inline-block;background:linear-gradient(#FFE6C0,#FFCB8A);color:#6b4a1f;border-radius:30px;padding:6px 20px;font-weight:700;margin-top:12px;box-shadow:0 4px 0 #D9A15E,0 8px 12px #0003;letter-spacing:1px}
-.back{background:none;border:0;color:#fff;font:inherit;font-size:16px;margin-bottom:6px;cursor:pointer}
+.back{background:rgba(255,255,255,.92);border:0;color:#1F4E3D;font:inherit;font-size:16px;font-weight:600;margin-bottom:6px;cursor:pointer;min-height:44px;min-width:44px;padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 main{padding:0 18px}
 .card{background:#fff;border-radius:26px;padding:18px;margin:-22px 0 16px;box-shadow:0 4px 12px #0001;display:flex;gap:16px;align-items:center}
 .card.flat{margin:14px 0;display:block}
@@ -175,6 +175,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
 #langpill{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:60;display:flex;background:#ffffffcc;border-radius:20px;box-shadow:0 2px 8px #0003;overflow:hidden;direction:ltr}
 #langpill button{border:0;background:transparent;padding:4px 14px;font-weight:700;font-size:14px;color:#45704B;line-height:1.4!important}
 #langpill button.on{background:#45704B;color:#fff}
+#langpill button{min-height:44px;min-width:44px}
 #langbtn{display:none!important}
 .medal{opacity:1!important;background:#f4efe6!important;box-shadow:none!important;border:1px solid #e6dccb}
 .medal.on{background:linear-gradient(#FFFBF0,#FFF0D6)!important;border-color:#F0D49C;box-shadow:0 4px 10px #c8903a33!important}
@@ -184,7 +185,7 @@ h1,h2,h3,b,summary,small,span,p,li,label,.btn,.tile,.pill,.opt,.card,.reader,.bi
 #app{padding-bottom:190px!important}
 main{padding-bottom:40px}
 nav.bar{height:calc(92px + env(safe-area-inset-bottom,0px))!important;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
-nav.bar a{line-height:1.3!important;font-size:13px;padding:2px 0;white-space:nowrap}
+nav.bar a{line-height:1.3!important;font-size:13px;padding:2px 0;white-space:nowrap;min-width:44px}
 nav.bar a *{line-height:1.3!important}
 .btn,.opt,.chips .btn,.seg .btn{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:center;line-height:1.7!important}
 .chips,.seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -842,7 +843,6 @@ header.top:not(.hero){padding-top:50px!important}
     on('photoBtn', 'click', () => {
       const n = document.getElementById('ocrNote');
       if (!load().pref.camOK) { n.hidden = false; n.textContent = 'تصوير الصفحة يحتاج إلى موافقة ولي الأمر. يمكن تفعيلها من: الأهل ← الإعدادات والموافقات.'; return; }
-      if (navigator.onLine === false) { n.hidden = false; n.textContent = 'قراءة الصور تحتاج إلى اتصال بالإنترنت. اتصل بالشبكة وحاول مرة أخرى، أو اكتب النص يدويًا.'; return; }
       document.getElementById('photo').click();
     });
     on('photo', 'change', e => ocr(e.target.files[0]));
@@ -1364,19 +1364,19 @@ header.top:not(.hero){padding-top:50px!important}
     const cp = (t) => { try { navigator.clipboard.writeText(t); } catch (e) { /* ignore */ } };
     document.getElementById('wcopy').onclick = () => cp(reportText());
     document.getElementById('scopy').onclick = () => cp(letterText());
-    document.getElementById('reset').onclick = () => { if (confirm('مسح كل البيانات؟')) { mem = null; localStorage.removeItem(KEY); route(); } };
+    document.getElementById('reset').onclick = () => { if (confirm((typeof lang === 'function' && lang() === 'en') ? 'Delete the reading progress stored by "Read Easy" on this device? Other apps are not affected. This cannot be undone.' : 'حذف تقدّم القراءة المحفوظ لتطبيق «اقرأ معي» على هذا الجهاز؟ التطبيقات الأخرى لن تتأثر. لا يمكن التراجع عن هذا.')) { mem = null; try { localStorage.removeItem('readeasy_v1'); localStorage.removeItem('iq.comfort.v1'); sessionStorage.removeItem('iqses_v1'); sessionStorage.removeItem('__rl9'); } catch (e) { /* ignore */ } route(); } };
   }
 
   // ---------- router ----------
   // ---------- extras: parent area, dashboard, settings, store, voice, privacy ----------
-  const GATED = ['parents', 'dashboard', 'settings'];
+  const GATED = ['parents', 'dashboard', 'settings', 'e-parents'];
   let gateUntil = 0, GATE = null;
   const gateOk = () => Date.now() < gateUntil;
   function gateView(target) {
     const a = 3 + Math.floor(Math.random() * 6), b = 3 + Math.floor(Math.random() * 6), ans = a + b;
     const opts = L.shuffle([ans, ans + 1, ans - 2, ans + 3]);
     GATE = { ans, target };
-    return head('منطقة الأهل', 'هذه الصفحة للكبار فقط', true) + `<main><div class="card flat"><b>سؤال سريع للتأكد من أنك ولي الأمر</b><p style="font-size:26px;text-align:center">${a} + ${b} = ؟</p><div class="opts">${opts.map(o => `<button class="opt" data-gate="${o}">${o}</button>`).join('')}</div></div></main>`;
+    return head((typeof lang === 'function' && lang() === 'en') ? 'Parents area' : 'منطقة الأهل', (typeof lang === 'function' && lang() === 'en') ? 'Adults only' : 'هذه الصفحة للكبار فقط', true) + `<main><div class="card flat"><b>${(typeof lang === 'function' && lang() === 'en') ? 'Quick check that you are the parent' : 'سؤال سريع للتأكد من أنك ولي الأمر'}</b><p style="font-size:26px;text-align:center">${a} + ${b} = ؟</p><div class="opts">${opts.map(o => `<button class="opt" data-gate="${o}">${o}</button>`).join('')}</div></div></main>`;
   }
   const SKILLS = { letters: 'تمييز الحروف', syllables: 'تركيب المقاطع وقراءة الكلمات', phonics: 'الوعي الصوتي', games: 'الانتباه والذاكرة', stories: 'فهم المقروء', reader: 'القراءة الملونة' };
   function skillRows(s) {
@@ -1444,7 +1444,7 @@ header.top:not(.hero){padding-top:50px!important}
   }
   V.privacy = function () {
     return head('سياسة الخصوصية', 'مكتوبة ببساطة', true) + `<main><div class="card flat"><ul style="padding-right:20px;line-height:2">
-      <li>التطبيق بدون حساب وبدون إعلانات وبدون روابط خارجية.</li>
+      <li>التطبيق بدون حساب وبدون إعلانات، ولا يفتح أي رابط خارجي من تلقاء نفسه.</li>
       <li>كل التقدم محفوظ على جهازك فقط. لا نجمع بيانات الطفل ولا نرسلها إلى أي خادم.</li>
       <li>الكاميرا والميكروفون مغلقان حتى يوافق ولي الأمر من إعدادات الأهل، ويمكن إيقافهما في أي وقت.</li>
       <li>تُقرأ الصور على الجهاز. في أول مرة قد يحمّل التطبيق أداة القراءة من الإنترنت دون أن يرسل الصورة.</li>
