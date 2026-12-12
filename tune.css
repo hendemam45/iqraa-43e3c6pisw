@@ -1,0 +1,4 @@
+/* Accessibility tuning (audit pass 3): deeper shades of the same hues, 44px targets. */
+header.top{background:linear-gradient(#5d7c62,#557e5c)!important}
+.btn.peach{color:#5a2a0c}
+.chips .btn,.seg .btn{min-height:44px}
