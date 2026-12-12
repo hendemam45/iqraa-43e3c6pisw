@@ -14,8 +14,8 @@ qamoos:['إثراء المفردات','الجمل والحوار','اللغة ا
 taleeq:['تقليل التوتر عند الكلام','الكلام بسهولة','الثقة والمشاركة']};
 var DIAL=[['eg','مصرية'],['gu','خليجية'],['lv','شامية'],['ar','فصحى']];
 var LS=window.localStorage;
-function ld(k,d){try{var v=LS.getItem('care.'+k);return v?JSON.parse(v):d}catch(e){return d}}
-function sv(k,v){try{LS.setItem('care.'+k,JSON.stringify(v))}catch(e){}}
+function ld(k,d){try{var v=LS.getItem('care.'+APP+'.'+k);if(v===null)v=LS.getItem('care.'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{LS.setItem('care.'+APP+'.'+k,JSON.stringify(v))}catch(e){}}
 var S=ld('s',{sensory:false,slow:false,mute:false,children:[],cur:0,log:[],track:[],sound:{},flags:{},rate:{}});
 function save(){sv('s',S)}
 function child(){return S.children[S.cur]||null}
@@ -100,7 +100,7 @@ var STUT_O6=['اجعل الحديث عن كلامه هادئًا وطبيعيً�
 var TRIG=['الكلام السريع','الأسئلة المتتابعة','الحماس','التعب','الغرباء','الكلام أمام آخرين','المقاطعة'];
 
 /* ---------- IndexedDB for recordings ---------- */
-function idb(cb){try{var r=indexedDB.open('care',1);r.onupgradeneeded=function(){r.result.createObjectStore('rec',{keyPath:'id'})};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+function idb(cb){try{var r=indexedDB.open('care-'+APP,1);r.onupgradeneeded=function(){r.result.createObjectStore('rec',{keyPath:'id'})};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
 function recAll(cb){idb(function(db){if(!db)return cb([]);var q=db.transaction('rec').objectStore('rec').getAll();q.onsuccess=function(){cb(q.result||[])};q.onerror=function(){cb([])}})}
 function recPut(o,cb){idb(function(db){if(!db)return cb&&cb();var t=db.transaction('rec','readwrite');t.objectStore('rec').put(o);t.oncomplete=function(){cb&&cb()}})}
 function recDel(id,cb){idb(function(db){if(!db)return cb&&cb();var t=db.transaction('rec','readwrite');t.objectStore('rec').delete(id);t.oncomplete=function(){cb&&cb()}})}
