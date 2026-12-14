@@ -857,7 +857,7 @@ header.top:not(.hero){padding-top:50px!important}
     }).catch(() => { note.textContent = 'تعذرت قراءة الصورة. اكتب النص يدويًا.'; });
     if (window.Tesseract) return run();
     const sc = document.createElement('script');
-    sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
     sc.onload = run; sc.onerror = () => { note.textContent = 'تعذر تحميل أداة قراءة الصور. تأكد من الاتصال بالإنترنت وحاول مرة أخرى بالضغط على تصوير، أو اكتب النص يدويًا.'; };
     document.head.appendChild(sc);
   }
