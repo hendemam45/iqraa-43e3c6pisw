@@ -155,7 +155,7 @@ var afterGate=null,ses=false;
 function gate(){
 var a=6+Math.floor(Math.random()*5),b=6+Math.floor(Math.random()*4),c=3+Math.floor(Math.random()*6);
 var ans=a*b+c;
-mk('<div id="cr-top"><h2>بوابة الوالدين</h2><button class="cr-b s" id="cr-x">إغلاق</button></div><div id="cr-bd"><div class="cr-c"><h3>هذه المنطقة للكبار</h3><p>احسب الناتج لتفتح الإعدادات والاشتراكات والروابط:</p><p style="font-size:24px;text-align:center">'+ar(a)+' × '+ar(b)+' + '+ar(c)+' = ؟</p><input class="cr-in" id="cr-g" inputmode="numeric" placeholder="اكتب الناتج بالأرقام"><button class="cr-b" id="cr-ok">دخول</button><div id="cr-gm" class="cr-note"></div></div></div>');
+mk('<div id="cr-top"><h2>بوابة الوالدين</h2><button class="cr-b s" id="cr-x">إغلاق</button></div><div id="cr-bd"><div class="cr-c"><h3>هذه المنطقة للكبار</h3><p>احسب الناتج لتفتح الإعدادات والروابط:</p><p style="font-size:24px;text-align:center">'+ar(a)+' × '+ar(b)+' + '+ar(c)+' = ؟</p><input class="cr-in" id="cr-g" inputmode="numeric" placeholder="اكتب الناتج بالأرقام"><button class="cr-b" id="cr-ok">دخول</button><div id="cr-gm" class="cr-note"></div></div></div>');
 ov.querySelector('#cr-x').onclick=function(){afterGate=null;close()};
 ov.querySelector('#cr-ok').onclick=function(){var v=ov.querySelector('#cr-g').value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});if(parseInt(v,10)===ans){ses=true;if(afterGate){var f=afterGate;afterGate=null;close();f()}else{gateOK=true;render()}}else{ov.querySelector('#cr-gm').textContent='الناتج غير صحيح، حاول مرة أخرى.';}}}
 function mk(h){if(!ov){ov=document.createElement('div');ov.id='cr-ov';document.body.appendChild(ov)}ov.innerHTML=h}
@@ -244,7 +244,7 @@ return h}
 
 function setHTML(){
 function tg(id,t,on,sub){return '<div class="cr-tog"><div><b>'+t+'</b><div class="cr-note">'+sub+'</div></div><button class="cr-chip'+(on?' on':'')+'" id="'+id+'">'+(on?'مفعّل':'متوقف')+'</button></div>'}
-return '<div class="cr-c"><h3>الراحة الحسية</h3>'+tg('cr-sn','وضع حسّي هادئ',S.sensory,'يوقف الحركات والانتقالات ويخفف الألوان')+tg('cr-sl','استماع بطيء',S.slow,'تشغيل الأصوات بسرعة أبطأ قليلًا')+tg('cr-bd2','وضع النوم الهادئ',S.bed,'ألوان خافتة، بدون حركة، وأصوات أبطأ')+tg('cr-mu','كتم المؤثرات',S.mute,'يمنع المؤثرات الصوتية القصيرة، وتبقى أصوات الكلمات')+'</div><div class="cr-c"><h3>الاشتراك</h3><p>جميع محتويات هذا التطبيق مجانية بالكامل في هذه النسخة، ولا يُطلب بطاقة بنكية، ولا توجد إعلانات.</p></div>'}
+return '<div class="cr-c"><h3>الراحة الحسية</h3>'+tg('cr-sn','وضع حسّي هادئ',S.sensory,'يوقف الحركات والانتقالات ويخفف الألوان')+tg('cr-sl','استماع بطيء',S.slow,'تشغيل الأصوات بسرعة أبطأ قليلًا')+tg('cr-bd2','وضع النوم الهادئ',S.bed,'ألوان خافتة، بدون حركة، وأصوات أبطأ')+tg('cr-mu','كتم المؤثرات',S.mute,'يمنع المؤثرات الصوتية القصيرة، وتبقى أصوات الكلمات')+'</div><div class="cr-c"><h3>المحتوى</h3><p>جميع محتويات هذا التطبيق مجانية بالكامل في هذه النسخة، ولا يُطلب بطاقة بنكية، ولا توجد إعلانات.</p></div>'}
 
 function privHTML(){return '<div class="cr-c"><h3>الخصوصية</h3><ul><li>كل البيانات والتسجيلات تُحفظ على هذا الجهاز فقط.</li><li>لا تُرسل أي بيانات أو أصوات إلى أي خادم، ولا تُباع، ولا تُستعمل لتدريب أي نموذج.</li><li>لا إعلانات ولا أدوات تتبع.</li><li>الميكروفون يُستعمل فقط عند ضغطك على زر التسجيل، والتسجيلات تُحذف بزر الحذف.</li><li>يلزم إذن ولي الأمر قبل أي بيانات للطفل، وهذه المنطقة محمية ببوابة للكبار.</li></ul></div><div class="cr-c"><h3>تنبيه طبي</h3><p>التطبيق لا يغني عن تقييم الدكتور.</p></div><div class="cr-c"><h3>حذف كل البيانات</h3><button class="cr-b w" id="cr-wipe">حذف كل بيانات ركن الأسرة</button></div>'}
 
