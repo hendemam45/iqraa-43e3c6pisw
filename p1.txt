@@ -1035,12 +1035,12 @@ header.top:not(.hero){padding-top:50px!important}
   function renderPQ() {
     const el = document.getElementById('pq'); if (!el) return;
     if (!PQ) newPQ();
-    if (PQ.kind === 'last') { el.innerHTML = `<p>أي صورة ينتهي اسمها بحرف:</p><div class="big">${esc(PQ.letter)}</div><div class="opts">${PQ.opts.map(o => `<button class="opt" data-ph="${o}">${o}</button>`).join('')}</div><div id="pqMsg"></div>`; return; }
+    if (PQ.kind === 'last') { el.innerHTML = `<p>أي صورة ينتهي اسمها بالصوت:</p><div class="big">${esc(PQ.letter)}</div><div class="opts">${PQ.opts.map(o => `<button class="opt" data-ph="${o}">${o}</button>`).join('')}</div><div id="pqMsg"></div>`; return; }
     if (PQ.kind === 'odd') { el.innerHTML = `<p>أي صورة يبدأ اسمها بصوت مختلف عن الباقي؟</p><div class="opts" style="grid-template-columns:repeat(3,1fr)">${PQ.items.map(x => `<button class="opt" data-ph="${x[1]}">${x[1]}</button>`).join('')}</div><div id="pqMsg"></div>`; return; }
     if (PQ.kind === 'drop') { el.innerHTML = `<p>احذف أول مقطع من الكلمة. ماذا بقي؟</p><div class="big" style="font-size:56px">${esc(PQ.w)}</div><div class="opts">${PQ.opts.map(o => `<button class="opt" style="font-size:30px" data-ph="${o}">${esc(o)}</button>`).join('')}</div><div id="pqMsg"></div>`; return; }
     el.innerHTML = PQ.kind === 'count'
       ? `<p>كم مقطعًا في هذه الكلمة؟ (صفّق مع كل مقطع)</p><div class="big" style="font-size:60px">${esc(PQ.w)}</div><div style="text-align:center"><button class="btn peach" id="pqSay">🔊 اسمع</button></div><div class="opts">${PQ.opts.map(o => `<button class="opt" data-ph="${o}">${o}</button>`).join('')}</div><div id="pqMsg"></div>`
-      : `<p>أي صورة يبدأ اسمها بحرف:</p><div class="big">${esc(PQ.letter)}</div><div class="opts">${PQ.opts.map(o => `<button class="opt" data-ph="${o}">${o}</button>`).join('')}</div><div id="pqMsg"></div>`;
+      : `<p>أي صورة يبدأ اسمها بالصوت:</p><div class="big">${esc(PQ.letter)}</div><div class="opts">${PQ.opts.map(o => `<button class="opt" data-ph="${o}">${o}</button>`).join('')}</div><div id="pqMsg"></div>`;
     const sb = document.getElementById('pqSay'); if (sb) sb.onclick = () => speak(L.stripTashkeel(PQ.w));
   }
   function answerPQ(btn) {
