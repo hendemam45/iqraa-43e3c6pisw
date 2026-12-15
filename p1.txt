@@ -850,15 +850,25 @@ header.top:not(.hero){padding-top:50px!important}
   function ocr(file) {
     if (!file) return;
     const note = document.getElementById('ocrNote'); note.hidden = false;
-    note.textContent = 'جارٍ قراءة الصورة... (تحتاج إلى الإنترنت في المرة الأولى)';
-    const run = () => window.Tesseract.recognize(file, 'ara').then(res => {
-      document.getElementById('rtext').value = res.data.text.replace(/\n{2,}/g, '\n').trim();
-      note.textContent = 'تمت القراءة. راجع النص وصحّح أي خطأ قبل القراءة.'; renderReader();
-    }).catch(() => { note.textContent = 'تعذرت قراءة الصورة. اكتب النص يدويًا.'; });
+    note.textContent = 'جارٍ قراءة الصورة...';
+    const fail = () => { note.textContent = 'قراءة الصورة مش شغالة على الجهاز ده. اكتب النص يدويًا، وكل باقي التطبيق شغال عادي.'; };
+    const run = () => {
+      if (!window.Tesseract || !window.Tesseract.createWorker) return fail();
+      let w = null;
+      const stop = () => { if (w) { try { w.terminate(); } catch (e) {} w = null; } };
+      return window.Tesseract.createWorker('ara', 1, {
+        workerPath: 'ocr/worker.min.js',
+        corePath: 'ocr',
+        langPath: 'ocr'
+      }).then(worker => { w = worker; return worker.recognize(file); }).then(res => {
+        document.getElementById('rtext').value = res.data.text.replace(/\n{2,}/g, '\n').trim();
+        note.textContent = 'تمت القراءة. راجع النص وصحّح أي خطأ قبل القراءة.'; renderReader(); stop();
+      }).catch(() => { stop(); fail(); });
+    };
     if (window.Tesseract) return run();
     const sc = document.createElement('script');
-    sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-    sc.onload = run; sc.onerror = () => { note.textContent = 'تعذر تحميل أداة قراءة الصور. تأكد من الاتصال بالإنترنت وحاول مرة أخرى بالضغط على تصوير، أو اكتب النص يدويًا.'; };
+    sc.src = 'ocr/tesseract.min.js';
+    sc.onload = run; sc.onerror = fail;
     document.head.appendChild(sc);
   }
 
@@ -1447,7 +1457,7 @@ header.top:not(.hero){padding-top:50px!important}
       <li>التطبيق بدون حساب وبدون إعلانات، ولا يفتح أي رابط خارجي من تلقاء نفسه.</li>
       <li>كل التقدم محفوظ على جهازك فقط. لا نجمع بيانات الطفل ولا نرسلها إلى أي خادم.</li>
       <li>الكاميرا والميكروفون مغلقان حتى يوافق ولي الأمر من إعدادات الأهل، ويمكن إيقافهما في أي وقت.</li>
-      <li>تُقرأ الصور على الجهاز. في أول مرة قد يحمّل التطبيق أداة القراءة من الإنترنت دون أن يرسل الصورة.</li>
+      <li>تُقرأ الصور على الجهاز. أداة قراءة الصور مضمّنة داخل التطبيق ولا تُحمّل من الإنترنت، ولا تُرسل الصورة إلى أي جهة.</li>
       <li>يُحفظ التسجيل على هذا الجهاز فقط حتى تمسحه، ولا يُرسل إلى أي جهة؛ ولا يخرج من الجهاز إلا لو ضغطتِ «إرسال للأهل» واخترتِ المستلم بنفسك. التطبيق لا يقيّم النطق.</li>
       <li>يمكنك مسح كل بيانات الطفل في أي وقت من إعدادات الأهل.</li>
       <li>الفحص المبدئي للتوعية وليس تشخيصًا، ولا يغني عن تقييم الطبيب.</li>
