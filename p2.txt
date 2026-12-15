@@ -136,7 +136,7 @@
   const wrapProgress = V.progress;
   V.progress = function () { return wrapProgress().replace('<button class="btn" data-go="#/parents">تقرير الأهل</button>', '<button class="btn" data-go="#/parents">تقرير الأهل</button><button class="btn peach" data-go="#/certificate">⭐ شهادة الإنجاز</button>'); };
   const wrapPriv = V.privacy;
-  V.privacy = function () { return wrapPriv().replace('المحتوى الحالي عينة للمراجعة مع الدكتور، والفحص المبدئي للتوعية وليس تشخيصًا.', 'الفحص المبدئي للتوعية وليس تشخيصًا، ولا يغني عن تقييم الطبيب.'); };
+  V.privacy = function () { return wrapPriv(); };
   const wrapEx = V.exercises;
   V.exercises = function () { return wrapEx().replace('</div></main>', '<button class="btn" data-go="#/album">ألبوم الكلمات</button><button class="btn" data-go="#/rhymes">أناشيد</button><button class="btn" data-go="#/games2">ألعاب إضافية</button></div></main>'); };
 
