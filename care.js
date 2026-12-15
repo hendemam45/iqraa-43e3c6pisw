@@ -337,3 +337,19 @@ function init(){fab();setTimeout(remind,2500)}
 window.__care={open:open,S:function(){return S}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* polish: إتاحة ولمس موحّد — لا اتصال خارجي ولا تسجيلات */
+(function(){try{
+ var css=':focus-visible{outline:3px solid #1f6b49;outline-offset:2px;border-radius:6px}'
+  +'button,a[href],[role="button"],input,select,textarea{min-height:44px}'
+  +'@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}';
+ var st=document.createElement('style');st.id='cr-polish';st.textContent=css;(document.head||document.documentElement).appendChild(st);
+ function label(){document.querySelectorAll('button,a').forEach(function(b){
+   if(b.getAttribute('aria-label')||(b.textContent||'').trim())return;
+   var id=(b.id||'')+' '+(b.className||'');
+   if(/back|رجوع/i.test(id))b.setAttribute('aria-label','رجوع');
+ });}
+ function haptic(e){try{var t=e.target.closest&&e.target.closest('.good,.ok,[data-correct]');if(t&&navigator.vibrate)navigator.vibrate(8);}catch(x){}}
+ document.addEventListener('click',haptic,{passive:true});
+ [400,1500,3000].forEach(function(ms){setTimeout(label,ms)});
+}catch(e){}})();
