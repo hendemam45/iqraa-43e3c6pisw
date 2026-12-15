@@ -362,6 +362,7 @@ header.top:not(.hero){padding-top:50px!important}
 </script><script>(function (root) {
   'use strict';
   // ALL content below is SAMPLE content for review by the doctor before release.
+  /* TODO(اق-07): ترتيب الحروف مؤقت — الترتيب النهائي قرار هند. الترتيب الحالي يبدأ بالأكثر تكرارًا في كلمات الأطفال وأسهل كتابةً. */
   const STAGES = [
     { name: 'المرحلة ١', letters: 'ا ب ت م ن'.split(' ') },
     { name: 'المرحلة ٢', letters: 'ل ك و ي ر ز د ذ'.split(' ') },
@@ -878,7 +879,7 @@ header.top:not(.hero){padding-top:50px!important}
     const s = load();
     return head('تمارين الحروف', C.LEVELS[s.level] + ' · المراحل المفتوحة ' + L.unlockedStages(s.level), true) + `<main>
     <div class="card flat noprint">${C.STAGES.map((st, i) => i < L.unlockedStages(s.level) ? `<button class="btn ${i === Math.min(s.stage, L.unlockedStages(s.level) - 1) ? '' : 'light'}" data-stage="${i}">${st.name}</button>` : `<button class="btn light" data-stage="${i}">${st.name}</button>`).join('')}</div>
-    <h2>الحروف</h2><div class="card flat"><div class="grid" style="grid-template-columns:repeat(4,1fr)">${C.STAGES[Math.min(s.stage, L.unlockedStages(s.level) - 1)].letters.map(l => `<button class="opt" data-learn="${l}">${l}</button>`).join('')}</div><div id="learn"></div></div>
+    <h2>الحروف</h2><p class="note">اسم الحرف غير صوته: «باء» اسمه، و«ب» صوته. التمارين تطلب الصوت، والتهجئة تستخدم الاسم.</p><div class="card flat"><div class="grid" style="grid-template-columns:repeat(4,1fr)">${C.STAGES[Math.min(s.stage, L.unlockedStages(s.level) - 1)].letters.map(l => `<button class="opt" data-learn="${l}">${l}</button>`).join('')}</div><div id="learn"></div></div>
     <h2>اختبار</h2><div class="card flat"><div id="lq"></div></div>
     <h2>تتبّع الحرف</h2><div class="card flat"><div id="trace"></div></div></main>`;
   };
