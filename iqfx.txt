@@ -333,7 +333,7 @@ setInterval(function(){
       var box=document.getElementById('rrBox'); if(!box) return;
       var line=!prev?('هذه أول قراءة لهذا النص.')
         :(el<prev-500?('أسرع من المرة السابقة بـ'+fmt(prev-el)+'.')
-        :(el>prev+500?('أبطأ قليلًا من المرة السابقة. اقرأها مرة أخرى بهدوء.')
+        :(el>prev+500?('قرأت النص كله، وهذا أهم شيء. كانت هذه المرة أبطأ قليلًا، وهذا يحدث لكل قارئ. نقرأها مرة أخرى بهدوء.')
         :('نفس زمن المرة السابقة تقريبًا.')));
       box.innerHTML='<div class="rr-time">'+fmt(el)+'</div><p class="rr-line">'+line+'</p>'
         +'<span class="rr-best">أفضل زمن لك: '+fmt(best)+'</span>'
