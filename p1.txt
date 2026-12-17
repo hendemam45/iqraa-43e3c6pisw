@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#6FA377"><title>اقرأ معي</title><style>:root{--beige:#F6EBDA;--green:#6FA377;--dg:#45704B;--peach:#F08C58;--ink:#2d3b2f}
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#6FA377"><title>اقرأ معي</title><style>button,a[href],[role=button]{min-width:44px;min-height:44px}:root{--beige:#F6EBDA;--green:#6FA377;--dg:#45704B;--peach:#F08C58;--ink:#2d3b2f}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{font-family:'Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;background:var(--beige);color:var(--ink);font-size:18px;display:flex;justify-content:center}
