@@ -83,7 +83,7 @@
         var ids=window.__clipPlan(text,'ar'),k=ids&&ids.length===1?ids[0]+(d==='gulf'?'_gu':'_eg'):null;
         if(k&&IDX[k]&&buf){
           try{os();}catch(e){}
-          var a=new Audio(url(k));cur=a;
+          var a=new Audio(url(k));cur=a;try{var _rt=(window.__rT&&window.__rT.k===k)?window.__rT.t:0;if(_rt>0){a.addEventListener('loadedmetadata',function(){try{a.currentTime=_rt}catch(e){}});}a.addEventListener('timeupdate',function(){if(cur===a)window.__rT={k:k,t:a.currentTime};});a.addEventListener('ended',function(){window.__rT=null;});}catch(e){}
           a.onended=function(){cur=null;if(onend)onend();};
           a.onerror=function(){orig(text,onend,l,fallback);};
           var p=a.play();if(p&&p.catch)p.catch(function(){orig(text,onend,l,fallback);});
