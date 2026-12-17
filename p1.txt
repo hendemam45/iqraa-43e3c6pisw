@@ -1436,7 +1436,7 @@ header.top:not(.hero){padding-top:50px!important}
   function bindDashboard() {
     const msg = t => { const m = document.getElementById('dmsg'); m.hidden = false; m.textContent = t; };
     document.getElementById('dcopy').onclick = () => { try { navigator.clipboard.writeText(dashText()).then(() => msg('تم النسخ')).catch(() => msg('تعذر النسخ. استخدمي المشاركة أو الطباعة. تقدّم طفلك محفوظ.')); } catch (e) { msg('تعذر النسخ. استخدمي المشاركة أو الطباعة. تقدّم طفلك محفوظ.'); } };
-    document.getElementById('dshare').onclick = () => { if (navigator.share) navigator.share({ title: 'تقرير اقرأ معي', ic: '📊', text: dashText() }).catch(() => {}); else msg('المشاركة غير متاحة على هذا الجهاز، استخدم النسخ'); };
+    document.getElementById('dshare').onclick = () => { if (navigator.share) navigator.share({ title: 'تقرير اقرأ معي', ic: '📊', text: dashText() }).catch(() => {}); else msg('المشاركة غير متاحة على هذا الجهاز. استخدمي نسخ التقرير. تقدّم طفلك محفوظ.'); };
   }
   const PREFS_FS = [['صغير', 0.9], ['عادي', 1], ['كبير', 1.15], ['كبير جدًا', 1.3]], PREFS_RATE = [['بطيء', 0.6], ['عادي', 0.8], ['أسرع', 1.0]];
   V.settings = function () {
@@ -1456,7 +1456,7 @@ header.top:not(.hero){padding-top:50px!important}
     const msg = t => { const m = document.getElementById('bkMsg'); m.hidden = false; m.textContent = t; };
     document.getElementById('rateTest').onclick = () => speak('اقرأ معي');
     document.getElementById('bkExport').onclick = () => { const t = JSON.stringify(load()); document.getElementById('bkText').value = t; try { navigator.clipboard.writeText(t); msg('تم نسخ الكود. احفظه في مكان آمن (رسالة إلى نفسك مثلًا).'); } catch (e) { msg('انسخ الكود من الخانة.'); } };
-    document.getElementById('bkFile').onclick = () => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(load())], { type: 'application/json' })); a.download = 'read-easy-backup.json'; a.click(); msg('جارٍ التنزيل. إن لم يبدأ فاستخدم نسخ الكود.'); } catch (e) { msg('التنزيل غير متاح، استخدم نسخ الكود.'); } };
+    document.getElementById('bkFile').onclick = () => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(load())], { type: 'application/json' })); a.download = 'read-easy-backup.json'; a.click(); msg('جارٍ التنزيل. إن لم يبدأ فاستخدم نسخ الكود.'); } catch (e) { msg('التنزيل غير متاح على هذا الجهاز. استخدمي نسخ التقرير أو الطباعة. تقدّم طفلك محفوظ.'); } };
     document.getElementById('bkImport').onclick = () => {
       let o = null; try { o = JSON.parse(document.getElementById('bkText').value); } catch (e) { /* ignore */ }
       if (!o || typeof o.stars !== 'number' || !Array.isArray(o.log)) { msg('الكود غير صحيح. تأكد من نسخه كاملًا.'); return; }
@@ -1533,7 +1533,7 @@ header.top:not(.hero){padding-top:50px!important}
       if (!VOICE.blob || !navigator.share) return;
       if (!confirm('إرسال التسجيل للأهل؟ ولي الأمر هو من يختار المستلم.')) return;
       const f = new File([VOICE.blob], 'reading.webm', { type: VOICE.blob.type });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(() => {}); else say('المشاركة غير متاحة على هذا الجهاز.');
+      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(() => {}); else say('المشاركة غير متاحة على هذا الجهاز. استخدمي نسخ التقرير. تقدّم طفلك محفوظ.');
     };
   }
   // --- mascot and daily word ---
