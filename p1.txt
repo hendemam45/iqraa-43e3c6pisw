@@ -1504,7 +1504,7 @@ header.top:not(.hero){padding-top:50px!important}
     return head_ + `<main><div class="card flat" id="vBox"><p class="big" style="font-size:64px;text-align:center">${w[1]}</p><p class="big" style="font-size:44px;text-align:center">${esc(w[0])}</p>
       <button class="btn" id="vHear">🔊 اسمع الكلمة</button><button class="btn peach" id="vRec">⏺ سجّل صوتك</button><button class="btn light" id="vStop" hidden>⏹ إيقاف</button>
       <button class="btn light" id="vPlay" hidden>▶ اسمع تسجيلك</button><button class="btn light" id="vShare" hidden>إرسال للأهل</button><button class="btn light" id="vDel" hidden>🗑 مسح التسجيل</button><button class="btn" id="vNext">كلمة أخرى</button>
-      <div class="note" id="vMsg">اسمع الكلمة، ثم سجّل صوتك، ثم قارن بينهما بالاستماع. التطبيق لا يقيّم النطق، والحكم لولي الأمر أو للطبيب. يُحفظ التسجيل على هذا الجهاز فقط حتى تمسحه، ولا يُرسل إلى أي جهة.</div></div></main>`;
+      <div class="note" id="vMsg" style="margin-bottom:26px">اسمع الكلمة، ثم سجّل صوتك، ثم قارن بينهما بالاستماع. التطبيق لا يقيّم النطق، والحكم لولي الأمر أو للطبيب. يُحفظ التسجيل على هذا الجهاز فقط حتى تمسحه، ولا يُرسل إلى أي جهة.</div></div></main>`;
   };
   function bindVoice() {
     const $ = id => document.getElementById(id), say = t => { const m = $('vMsg'); if (m) m.textContent = t; };
