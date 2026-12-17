@@ -1435,7 +1435,7 @@ header.top:not(.hero){padding-top:50px!important}
   };
   function bindDashboard() {
     const msg = t => { const m = document.getElementById('dmsg'); m.hidden = false; m.textContent = t; };
-    document.getElementById('dcopy').onclick = () => { try { navigator.clipboard.writeText(dashText()); msg('تم النسخ'); } catch (e) { msg('تعذر النسخ. استخدمي المشاركة أو الطباعة.'); } };
+    document.getElementById('dcopy').onclick = () => { try { navigator.clipboard.writeText(dashText()); msg('تم النسخ'); } catch (e) { msg('تعذر النسخ. استخدمي المشاركة أو الطباعة. تقدّم طفلك محفوظ.'); } };
     document.getElementById('dshare').onclick = () => { if (navigator.share) navigator.share({ title: 'تقرير اقرأ معي', ic: '📊', text: dashText() }).catch(() => {}); else msg('المشاركة غير متاحة على هذا الجهاز، استخدم النسخ'); };
   }
   const PREFS_FS = [['صغير', 0.9], ['عادي', 1], ['كبير', 1.15], ['كبير جدًا', 1.3]], PREFS_RATE = [['بطيء', 0.6], ['عادي', 0.8], ['أسرع', 1.0]];
@@ -1524,10 +1524,10 @@ header.top:not(.hero){padding-top:50px!important}
           const s = load(); s.voiceN += 1; save(); say('تم التسجيل. اسمع تسجيلك وقارنه بالنموذج.');
         };
         rec.start(); $('vRec').hidden = true; $('vStop').hidden = false; say('جارٍ التسجيل... اضغط إيقاف عند الانتهاء.');
-      }).catch(() => say('تعذر تشغيل الميكروفون. اسمحي للمتصفح باستخدامه من إعداداته، وجرّبي تاني.'));
+      }).catch(() => say('تعذر تشغيل الميكروفون. اسمحي به من إعدادات المتصفح. تقدّم طفلك محفوظ.'));
     };
     $('vStop').onclick = () => { if (REC && REC.rec.state === 'recording') REC.rec.stop(); };
-    $('vPlay').onclick = () => { if (VOICE.url) new Audio(VOICE.url).play().catch(() => say('تعذر تشغيل التسجيل.')); };
+    $('vPlay').onclick = () => { if (VOICE.url) new Audio(VOICE.url).play().catch(() => say('تعذر تشغيل التسجيل. جرّبي تاني. تقدّم طفلك محفوظ.')); };
     $('vDel').onclick = () => { if (VOICE.url) URL.revokeObjectURL(VOICE.url); VOICE.url = null; VOICE.blob = null; $('vPlay').hidden = true; $('vDel').hidden = true; $('vShare').hidden = true; say('تم مسح التسجيل.'); };
     $('vShare').onclick = () => {
       if (!VOICE.blob || !navigator.share) return;
