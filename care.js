@@ -359,7 +359,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  var shown=false;
  function show(){try{if(shown)return;shown=true;var d=document.createElement('div');d.setAttribute('role','alert');
   d.style.cssText='position:fixed;left:50%;bottom:calc(66px + 20px);transform:translateX(-50%);background:#fff;color:#1f2d27;border:1px solid #e2d8c0;border-radius:14px;padding:12px 18px;font:600 14px/1.6 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:9999;max-width:86vw;text-align:center';
-  d.textContent='حصل خطأ بسيط. جرّبي تحديث الصفحة لو الشاشة مش بتتحرك.';
+  d.textContent='حصل خطأ بسيط. جرّبي تحديث الصفحة لو الشاشة مش بتتحرك. تقدّم طفلك محفوظ.';
   (document.body||document.documentElement).appendChild(d);
   setTimeout(function(){try{d.remove()}catch(e){}},6000)}catch(e){}}
  window.addEventListener('error',show);
