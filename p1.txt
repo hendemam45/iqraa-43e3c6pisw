@@ -718,7 +718,8 @@ header.top:not(.hero){padding-top:50px!important}
       return !!v;
     } catch (e) { if (onend) onend(); return false; }
   }
-  function stopSpeak() { try { if (window.AndroidTTS) { window.__ttsDone = null; window.AndroidTTS.stop(); } else speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+  function stopSpeak() { window.__readStop = true; try { if (window.__clipStop) window.__clipStop(); } catch (e) { /* ignore */ }
+    try { if (window.AndroidTTS) { window.__ttsDone = null; window.AndroidTTS.stop(); } else speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
   function sylHtml(word) {
     return word.syl.map((s, i) => `<span class="s${i % 4}">${esc(s)}</span>`).join('');
   }
@@ -819,12 +820,23 @@ header.top:not(.hero){padding-top:50px!important}
     stopSpeak();
     const ws = Array.from(document.querySelectorAll('#rout .w'));
     if (!ws.length) return;
-    let i = 0, noVoice = false;
+    const key = ((document.getElementById('rtext') || {}).value || ws.map(w => w.textContent).join(' ')) + '|' + ws.length;
+    let start = 0, seekT = 0;
+    try { if (window.__readPos && window.__readPos.k === key && window.__readPos.i < ws.length) { start = window.__readPos.i; seekT = window.__readPos.t || 0; } } catch (e) { /* ignore */ }
+    window.__readStop = false;
+    let i = start, noVoice = false;
     const next = () => {
+      if (window.__readStop) return;
       ws.forEach(w => w.classList.remove('hl'));
-      if (i >= ws.length) { record('reader', true); return; }
-      const w = ws[i++]; w.classList.add('hl');
-      const ok = speak(w.textContent, next);
+      if (i >= ws.length) { window.__readPos = null; record('reader', true); return; }
+      const idx = i, w = ws[i++]; w.classList.add('hl');
+      window.__readPos = { k: key, i: idx, t: 0 };
+      const ok = speak(w.textContent, () => { if (!window.__readStop) next(); });
+      if (seekT > 0 && window.__seqCur && window.__seqCur.el) {
+        const el = window.__seqCur.el, o = seekT; seekT = 0;
+        if (el.readyState >= 1) { try { el.currentTime = o; } catch (e) { /* ignore */ } }
+        else el.addEventListener('loadedmetadata', () => { try { el.currentTime = o; } catch (e) { /* ignore */ } });
+      }
       if (!ok) noVoice = true;
     };
     next();
