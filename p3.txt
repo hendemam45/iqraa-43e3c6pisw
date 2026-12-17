@@ -49,17 +49,22 @@
       var ws=pk.split(' ');for(var j=0;j<ws.length;j++){if(!m[ws[j]])return null;ids.push(m[ws[j]]);}}
     return ids.length?ids:null;
   }
-  function stop(){tok++;if(cur){try{cur.pause();}catch(e){}cur=null;}}
+  function stop(){try{if(window.__seqCur&&window.__seqCur.el===cur){window.__seq={k:window.__seqCur.k,i:window.__seqCur.i,t:cur.currentTime||0};}}catch(e){}
+    tok++;if(cur){try{cur.pause();}catch(e){}cur=null;}}
   window.__clipStop=stop;
   /* returns true if clips will play; calls fallback() if a clip fails to load */
   window.__clip=function(text,onend,l,fallback){
     var ids=plan(text,l);if(!ids)return false;
-    stop();var my=tok,i=0,pause=(ids.length>1?260:0);
+    var _sig=ids.join(','),_st=0,_off=0;
+    try{if(window.__seq&&window.__seq.k===_sig){_st=window.__seq.i||0;_off=window.__seq.t||0;}}catch(e){}
+    stop();var my=tok,i=_st,pause=(ids.length>1?260:0);
     var rate=1;try{rate=Math.min(1.15,Math.max(0.7,(window.__app.load().pref.rate||1)));}catch(e){}
     function next(){
       if(my!==tok)return;
-      if(i>=ids.length){cur=null;if(onend)onend();return;}
+      if(i>=ids.length){cur=null;window.__seq=null;if(onend)onend();return;}
       var a=new Audio('audio/'+l+'/'+ids[i++]+'.mp3');cur=a;a.playbackRate=rate>1?1:1;
+      if(_off>0&&i===_st+1){var _o=_off;_off=0;a.addEventListener('loadedmetadata',function(){try{a.currentTime=_o}catch(e){}});}
+      window.__seqCur={k:_sig,i:i-1,el:a};
       a.onended=function(){setTimeout(next,pause);};
       a.onerror=function(){if(my!==tok)return;tok++;cur=null;if(fallback)fallback();};
       var p=a.play();if(p&&p.catch)p.catch(function(){if(my!==tok)return;tok++;cur=null;if(fallback)fallback();});
