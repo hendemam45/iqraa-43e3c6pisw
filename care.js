@@ -134,7 +134,7 @@ g.fillStyle='#5a706c';g.font='24px sans-serif';g.fillText(NAMES[APP]+' - '+new D
 function certBind(c){var cv=drawCert(c);if(!cv)return;var q=function(s){return ov.querySelector(s)};
 function blob(cb){cv.toBlob(cb,'image/png')}
 q('#cr-dl').onclick=function(){blob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='certificate.png';a.click()})};
-q('#cr-sh').onclick=function(){blob(function(b){var f=new File([b],'certificate.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'شهادة '+c.name+' هذا الأسبوع'}).catch(function(){})}else{q('#cr-cm').innerHTML='المشاركة المباشرة غير متاحة هنا. احفظ الصورة ثم أرسلها على واتساب.'}})}}
+q('#cr-sh').onclick=function(){blob(function(b){var f=new File([b],'certificate.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'شهادة '+c.name+' هذا الأسبوع'}).catch(function(){})}else{q('#cr-cm').innerHTML='المشاركة المباشرة غير متاحة هنا. احفظ الصورة ثم أرسلها على واتساب. تقدّم طفلك محفوظ.'}})}}
 var bedT=null;
 /* ---------- UI ---------- */
 var ov=null,tab='plan',gateOK=false,mr=null,chunks=[];
