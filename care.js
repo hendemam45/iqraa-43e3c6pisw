@@ -295,7 +295,7 @@ q('#cr-rp').onclick=function(){if(mr&&mr.state==='recording')mr.stop();q('#cr-rs
 function recList(){recAll(function(a){var el=ov&&ov.querySelector('#cr-rlist');if(!el)return;var c=child();a=a.filter(function(r){return r.k===c.id}).sort(function(x,y){return x.t-y.t});
 var h='';var kids=a.filter(function(r){return r.kind==='c'});
 if(kids.length>1)h+='<div class="cr-c"><h3>مقارنة قبل وبعد</h3><p class="cr-note">أول تسجيل لصوت الطفل مقابل آخر تسجيل.</p><div class="cr-row"><button class="cr-b s" data-pl="'+kids[0].id+'">أول تسجيل</button><button class="cr-b" data-pl="'+kids[kids.length-1].id+'">آخر تسجيل</button></div></div>';
-h+='<div class="cr-c"><h3>الحفظ</h3>';if(!a.length)h+='<p class="cr-note">لا تسجيلات بعد.</p>';
+h+='<div class="cr-c"><h3>الحفظ</h3>';if(!a.length)h+='<p class="cr-note">لا يوجد تسجيل بعد. سجّلي من ركن الأسرة الأول، ثم دعي طفلك يقلّد الكلمات.</p>';
 a.forEach(function(r){h+='<div class="cr-row" style="justify-content:space-between"><span>'+esc(r.lbl)+' <span class="cr-note">('+(r.kind==='c'?'الطفل':r.kind==='f'?'العائلة':'الوالد')+' - '+new Date(r.t).toLocaleDateString('ar-EG')+')</span></span><span>'+(r.kind==='c'?'<select class="cr-in" style="width:auto;min-height:44px" data-rt="'+r.id+'"><option value="">تقدير يدوي</option>'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(S.rate&&S.rate[r.id]==n?' selected':'')+'>'+ar(n)+' من ٥</option>'}).join('')+'</select>':'')+'<button class="cr-b s" data-pl="'+r.id+'">تشغيل</button><button class="cr-b w" data-rd="'+r.id+'">حذف</button></span></div>'});
 h+='</div>';el.innerHTML=h;
 var by={};a.forEach(function(r){by[r.id]=r});
